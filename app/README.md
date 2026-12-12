@@ -15,7 +15,7 @@ Não há pontuação, rankings, conquistas ou certificações no fluxo. Telas e 
 
 ## Loja oficial
 
-O CTA **Baixar na loja oficial** (barra lateral, página inicial e rodapé) leva à Central de Downloads em `https://download.caracore.com.br/download.html#rebeldia`, onde o livro aparece junto com os demais produtos da Cara Core. O destino é externo: leitura, reflexão e projetos continuam locais e offline, e o CTA só precisa de rede quando aberto.
+O CTA **Baixar na loja oficial** (barra lateral, página inicial e rodapé) leva à Central de Downloads em `https://download.caracore.com.br/download.html#rebeldia`, onde o livro aparece junto com os demais produtos da Cara Core. Na página inicial, **Baixar o PDF (18,2 MB)** abre o arquivo oficial em `https://eng.caracore.com.br/romance_instrutivo.pdf`, o mesmo publicado na loja. Os destinos são externos: leitura, reflexão e projetos continuam locais e offline, e os botões só precisam de rede quando abertos.
 
 ## Execução
 

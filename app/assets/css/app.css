@@ -579,6 +579,8 @@ html.reduce-motion *, html.reduce-motion *::before, html.reduce-motion *::after 
 :root[data-theme="light"] .sidebar-cta small { color: #52667a; }
 :root[data-theme="light"] .footer-download span { color: #52667a; }
 :root[data-theme="light"] .download-panel p { color: #52667a; }
+:root[data-theme="light"] .button-outline { border-color: #aac4d6; color: #102033; }
+:root[data-theme="light"] .button-outline:hover { background: #e8f3fa; color: #102033; }
 
 @media (max-width: 1040px) {
   :root { --sidebar-width: 215px; }
@@ -673,6 +675,9 @@ html.reduce-motion *, html.reduce-motion *::before, html.reduce-motion *::after 
 .download-panel { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.9rem 1.5rem; margin-top: 1rem; }
 .download-panel h2 { margin: 0.3rem 0 0.4rem; }
 .download-panel p { max-width: 640px; margin: 0; color: var(--text-muted); line-height: 1.6; }
+.download-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.button-outline { border-color: #2a5a78; background: transparent; color: #cfe4f1; }
+.button-outline:hover { border-color: var(--caracore-cyan); background: #17334a; color: #fff; }
 .connection-status { padding: 0.65rem clamp(1.2rem, 4vw, 3.2rem); border-bottom: 1px solid var(--border); color: var(--text-soft); font-size: 0.8rem; }
 .journey-panel h2 { margin-top: 0; }
 .journey-panel p, .project-origin p { line-height: 1.65; overflow-wrap: anywhere; }
