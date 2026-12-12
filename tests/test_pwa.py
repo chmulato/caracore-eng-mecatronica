@@ -250,6 +250,28 @@ class JourneyTests(unittest.TestCase):
                 "() => document.documentElement.scrollWidth <= innerWidth"
             ), f"Horizontal overflow in {chapter['id']} at 320px")
 
+    def test_download_cta_points_to_official_store(self):
+        self.open()
+        footer_cta = self.page.locator(".footer-download a")
+        expect(footer_cta).to_be_visible()
+        expect(footer_cta).to_have_attribute(
+            "href", "https://download.caracore.com.br/download.html#rebeldia"
+        )
+        expect(footer_cta).to_have_attribute("rel", "noopener")
+        expect(footer_cta).to_contain_text("loja oficial")
+        expect(self.page.locator(".sidebar-cta")).to_have_attribute(
+            "href", "https://download.caracore.com.br/download.html#rebeldia"
+        )
+        expect(self.page.locator(
+            '.download-panel a[href="https://download.caracore.com.br/download.html#rebeldia"]'
+        )).to_be_visible()
+        expect(self.page.locator("#offline-status")).to_have_text(
+            "Pronto para usar offline", timeout=20000
+        )
+        self.context.set_offline(True)
+        self.page.reload()
+        expect(self.page.locator(".footer-download a")).to_be_visible()
+
     def test_offline_cache_is_scoped_and_published_copy_works(self):
         self.open()
         expect(self.page.locator("#offline-status")).to_have_text(
@@ -260,8 +282,8 @@ class JourneyTests(unittest.TestCase):
             "Pronto para usar offline", timeout=20000
         )
         names = self.page.evaluate("() => caches.keys()")
-        self.assertTrue(any("/app/:v9" in name and "/docs/" not in name for name in names))
-        self.assertTrue(any("/docs/app/:v9" in name for name in names))
+        self.assertTrue(any("/app/:v10" in name and "/docs/" not in name for name in names))
+        self.assertTrue(any("/docs/app/:v10" in name for name in names))
         self.context.set_offline(True)
         self.open("#/livro?c=01_cascavel_z80", published=True)
         expect(self.page.locator("#chapter-body")).to_contain_text("Z80")

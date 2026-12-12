@@ -13,6 +13,10 @@ Cada capítulo tem sua própria reflexão, seleção de conceitos, conexão e ra
 
 Não há pontuação, rankings, conquistas ou certificações no fluxo. Telas e catálogos de fases anteriores permanecem nos arquivos por compatibilidade, mas suas rotas estão desativadas e não são carregadas nem necessárias ao funcionamento offline. Dados antigos não são removidos; projetos anteriores continuam editáveis.
 
+## Loja oficial
+
+O CTA **Baixar na loja oficial** (barra lateral, página inicial e rodapé) leva à Central de Downloads em `https://download.caracore.com.br/download.html#rebeldia`, onde o livro aparece junto com os demais produtos da Cara Core. O destino é externo: leitura, reflexão e projetos continuam locais e offline, e o CTA só precisa de rede quando aberto.
+
 ## Execução
 
 Sem frameworks, CDN, conta ou servidor de aplicação. Na raiz:
