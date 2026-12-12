@@ -640,7 +640,7 @@ def main():
                     <div class="ecosystem-links"><a href="https://oidc.caracore.com.br/" target="_blank" rel="noopener noreferrer">Conhecer o Reino OIDC ↗</a></div>
                 </article>
             </div>
-            <p class="ecosystem-more"><a href="https://www.caracore.com.br/portfolio.html">Ver todos os produtos</a> · <a href="https://www.caracore.com.br/ecossistema#roadmap">Ecossistema Cara Core Informática</a></p>
+            <p class="ecosystem-more"><a href="https://www.caracore.com.br/portfolio.html">Ver todos os produtos</a> · <a href="https://www.caracore.com.br/ecosistema.html#roadmap">Ecossistema Cara Core Informática</a></p>
         </section>"""
     for idx, cap in enumerate(capitulos):
         slug = chapter_slugs[idx]
@@ -686,6 +686,7 @@ def main():
         '            <li><a href="#creditos">Sobre o autor e créditos</a></li>',
         '            <li class="nav-divider" aria-hidden="true"></li>',
         '            <li><a class="nav-external" href="https://www.caracore.com.br/" target="_blank" rel="noopener">Cara Core Informática ↗</a></li>',
+        '            <li><a class="nav-external" href="https://download.caracore.com.br/download.html#rebeldia" target="_blank" rel="noopener">Central de Downloads ↗</a></li>',
         '            <li><a class="nav-external" href="https://www.caracore.com.br/portfolio.html" target="_blank" rel="noopener">Outros produtos ↗</a></li>',
     ])
 
@@ -740,8 +741,9 @@ def main():
             <nav class="footer-links" aria-label="Links do ecossistema">
                 <a href="https://eng.caracore.com.br/">eng.caracore.com.br</a>
                 <a href="app/">Universo Rebeldia (app)</a>
+                <a href="https://download.caracore.com.br/download.html#rebeldia">Central de Downloads</a>
                 <a href="https://www.caracore.com.br/portfolio.html">Portfólio</a>
-                <a href="https://www.caracore.com.br/ecossistema#roadmap">Ecossistema</a>
+                <a href="https://www.caracore.com.br/ecosistema.html#roadmap">Ecossistema</a>
             </nav>
             <p class="footer-status">
                 <span class="status-badge status-available">Livro · Disponível</span>

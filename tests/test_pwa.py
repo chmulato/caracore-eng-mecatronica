@@ -5,6 +5,7 @@ Run: python -m unittest discover -s tests -v
 """
 
 import functools
+import hashlib
 import json
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -291,8 +292,8 @@ class JourneyTests(unittest.TestCase):
             "Pronto para usar offline", timeout=20000
         )
         names = self.page.evaluate("() => caches.keys()")
-        self.assertTrue(any("/app/:v11" in name and "/docs/" not in name for name in names))
-        self.assertTrue(any("/docs/app/:v11" in name for name in names))
+        self.assertTrue(any("/app/:v12" in name and "/docs/" not in name for name in names))
+        self.assertTrue(any("/docs/app/:v12" in name for name in names))
         self.context.set_offline(True)
         self.open("#/livro?c=01_cascavel_z80", published=True)
         expect(self.page.locator("#chapter-body")).to_contain_text("Z80")
@@ -301,6 +302,52 @@ class JourneyTests(unittest.TestCase):
         response = self.page.goto(f"{self.origin}/app/index.html?source=installed#/dashboard")
         self.assertEqual(200, response.status)
         expect(self.page.locator("#journey-resume")).to_be_visible()
+
+
+class LinkIntegrityTests(unittest.TestCase):
+    STORE = "https://download.caracore.com.br/download.html#rebeldia"
+    ECOSYSTEM = "https://www.caracore.com.br/ecosistema.html#roadmap"
+    BROKEN_ECOSYSTEM = "https://www.caracore.com.br/ecossistema#roadmap"
+    PDF = "https://eng.caracore.com.br/romance_instrutivo.pdf"
+
+    def test_links_download_and_published_mirror(self):
+        app_index = (ROOT / "app" / "index.html").read_text(encoding="utf-8")
+        site = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
+        app_pages = "".join(
+            path.read_text(encoding="utf-8")
+            for path in sorted((ROOT / "app" / "pages").glob("*.html"))
+        )
+        generator = (ROOT / "compile_html.py").read_text(encoding="utf-8")
+        for name, text in (
+            ("app/index.html", app_index),
+            ("app/pages", app_pages),
+            ("docs/index.html", site),
+            ("compile_html.py", generator),
+        ):
+            self.assertNotIn(self.BROKEN_ECOSYSTEM, text, f"{name} aponta para o ecossistema inexistente")
+        self.assertIn(self.ECOSYSTEM, app_index)
+        self.assertIn(self.ECOSYSTEM, app_pages)
+        self.assertEqual(2, site.count(self.ECOSYSTEM))
+        self.assertGreaterEqual(app_index.count(self.STORE), 2)
+        self.assertGreaterEqual(site.count(self.STORE), 1)
+        self.assertIn(self.PDF, (
+            ROOT / "app" / "pages" / "dashboard.html"
+        ).read_text(encoding="utf-8"))
+        self.assertIn('href="romance_instrutivo.pdf"', site)
+        mirror = ROOT / "docs" / "app"
+        for rel in (
+            "index.html", "service-worker.js", "pages/dashboard.html",
+            "pages/laboratorio.html", "assets/css/app.css",
+        ):
+            self.assertEqual((ROOT / "app" / rel).read_bytes(), (mirror / rel).read_bytes(), rel)
+
+    def test_free_pdf_matches_store_hash(self):
+        pdf = (ROOT / "docs" / "romance_instrutivo.pdf").read_bytes()
+        self.assertEqual(18208590, len(pdf))
+        self.assertEqual(
+            "6300a39c6c6bae3c673a3edf01ae267c8ced34350953fbcde7129989529f565a",
+            hashlib.sha256(pdf).hexdigest(),
+        )
 
 
 if __name__ == "__main__":
