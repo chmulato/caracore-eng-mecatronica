@@ -59,7 +59,7 @@ Dentro do encoder óptico, um pequeno disco plástico transparente e cheio de ra
 O disco do encoder parecia um vitral giratório, onde cada ranhura decidia se a luz passava ou não. Era o robô lendo o mundo em clarões e sombras microscópicos.
 O que Alex percebeu aqui é fundamental: o mesmo padrão de luz e sombra que desenhava uma nave espacial em 1986 é o que permite a um robô autônomo navegar com precisão milimétrica em 2026. Toda visão computacional e sensor digital funciona exatamente assim: luz passando ou não passando.
 
-A luz que passava pelas frestas transparentes gerava um pulso elétrico instantâneo: bit um (`1`). Quando a ranhura preta bloqueava o feixe, a corrente cessava: bit zero (`0`). O clique contínuo e silencioso do sensor gerava milhares de bits por second, permitindo à CPU calcular o movimento exato e desviar de obstáculos com precisão milimétrica.
+A luz que passava pelas frestas transparentes gerava um pulso elétrico instantâneo: bit um (`1`). Quando a ranhura preta bloqueava o feixe, a corrente cessava: bit zero (`0`). O clique contínuo e silencioso do sensor gerava milhares de bits por segundo, permitindo à CPU calcular o movimento exato e desviar de obstáculos com precisão milimétrica.
 
 "Tanto poder de processamento em 2026," murmurou Alex, vendo o robô piscar em azul. "E a segurança física de uma máquina cara ainda depende de a luz passar ou não pelo disco. No fim das contas, tudo na engenharia se resume a zeros e uns."
 

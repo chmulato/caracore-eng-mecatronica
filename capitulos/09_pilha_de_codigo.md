@@ -3,7 +3,7 @@
 A orquestra de silício aguardava sob o chassi de metal do robô. Com a chave Allen, Alex moderno apertou o último parafuso da tampa lateral do AMR 12, indicando que o invólucro de proteção da máquina estava lacrado. Ela abriu a conexão ssh em seu tablet de diagnóstico para checar os processos internos.
 
 Uma cascata de identificadores se desenrolou no console preto do Linux embutido.
-O robô gerenciava simultaneamente tarefas escritas in linguagens diferentes.
+O robô gerenciava simultaneamente tarefas escritas em linguagens diferentes.
 Como o silício unificava esses mundos sem travar ou entrar em colapso técnico?
 
 Para resolver esse mistério estrutural, Alex leu sobre a cooperação entre linguagens de controle nas anotações do diário.

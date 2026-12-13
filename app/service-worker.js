@@ -1,5 +1,5 @@
 const CACHE_PREFIX = `universo-rebeldia:${self.registration.scope}:`;
-const CACHE_NAME = `${CACHE_PREFIX}v16`;
+const CACHE_NAME = `${CACHE_PREFIX}v17`;
 const APP_SHELL = [
   "./",
   "./index.html",
