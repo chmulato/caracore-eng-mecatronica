@@ -185,6 +185,7 @@
         .chapter-title + .narrative-p, h2 + .narrative-p, h3 + .narrative-p, h4 + .narrative-p,
         ul + .narrative-p, .discovery-box + .narrative-p, pre + .narrative-p,
         .html-equation + .narrative-p, .chapter-image + .narrative-p,
+        .chapter-figure + .narrative-p,
         .register-diagram + .narrative-p, .callout-box + .narrative-p,
         .challenge-heading + .narrative-p, .learning-path + .narrative-p, hr + .narrative-p {
             text-indent: 0;
@@ -236,6 +237,9 @@
             padding: 2px 6px; border-radius: 3px; font-size: 0.9rem;
         }
         .chapter-image { width: 100%; height: auto; border-radius: 8px; margin: 0 0 1.5rem; border: 1px solid var(--border-color); }
+        .chapter-figure { margin: 0 0 1.5rem; }
+        .chapter-figure .chapter-image { margin: 0; }
+        .chapter-figure figcaption { margin-top: 0.5rem; color: var(--text-muted); font-size: 0.85rem; text-align: center; }
         .register-diagram {
             background: linear-gradient(135deg, #132e1c 0%, #1a3e26 100%);
             border: 5px solid #4a2f13; border-radius: 6px; padding: 1.1rem; margin: 1.4rem 0;
@@ -599,7 +603,7 @@
 
         <article id="cap2" class="chapter-section">
             <h1 class="chapter-title">Capítulo 2: A Anatomia do Z80</h1>
-<img src="imagens/cap2.png" alt="Ilustração: Cap. 2: A Anatomia do Z80" class="chapter-image">
+<img src="imagens/cap2.jpg" alt="Ilustração: Cap. 2: A Anatomia do Z80" class="chapter-image">
 <p class="narrative-p">O cheiro forte do café morno de sua garrafa térmica de metal subiu com o vapor, misturando-se ao odor característico de concreto úmido e óleo lubrificante do galpão. Ao longe, o ruído sutil dos AMRs patrulhando o corredor soava como uma respiração mecânica contínua. Alex, sentado no banco rústico de madeira de seu posto de monitoramento, sentiu a luz azulada do monitor refletir diretamente sobre as folhas gastas do diário técnico que segurava no colo. Ele acariciou as bordas do papel, sentindo a poeira fina que ainda persistia nas páginas.</p>
 <p class="narrative-p">Seus olhos focaram na caligrafia firme de Alex Senior, sublinhada duas vezes:</p>
 <p class="narrative-p"><em>"Como o Z80 pensa: O mistério dos 8 bits e das gavetas secretas"</em>.</p>
@@ -1428,7 +1432,7 @@ print(f"Bloco {bloco_dois.indice} | Hash: {bloco_dois.hash} | Aponta para anteri
 
         <article id="cap13" class="chapter-section">
             <h1 class="chapter-title">Capítulo 13: A Rebeldia da Mecatrônica</h1>
-<img src="imagens/cap13.png" alt="Ilustração: Cap. 13: A Rebeldia da Mecatrônica" class="chapter-image">
+<img src="imagens/cap13.jpg" alt="Ilustração: Cap. 13: A Rebeldia da Mecatrônica" class="chapter-image">
 <p class="narrative-p">O sol se pondo sobre Curitiba parecia um LED âmbar piscando lentamente no fim de um longo ciclo de máquina. A luz dourada do final de tarde rompeu a névoa, projetando as sombras longas e perfeitamente geométricas dos AMRs sobre o piso de concreto cinza nivelado a laser. O galpão industrial, geralmente preenchido por um zumbido eletrônico incessante e frio, estava silencioso.</p>
 <p class="narrative-p">Alex moderno estava sentado na borda metálica do mezanino, as pernas balançando no espaço livre. Em seu colo repousava o diário de capa preta de seu mentor. Ele virou a última página física. Ali, fixada com uma fita adesiva amarelada pelo tempo, estava uma folha dobrada que ele nunca havia notado. A caligrafia de Alex Senior trazia uma dedicatória direta:</p>
 <div class="discovery-box"><span class="box-tag">Diário de Bordo</span><em>“Para o Alex do futuro.</em><br/><br/><em>Se você está lendo isso, provavelmente já enfrentou o frio dos galpões, a exaustão das madrugadas de código e aquela voz persistente no fundo da mente que pergunta se você é um engenheiro de verdade. Eu escrevi cada página deste caderno não para ensinar você a decorar manuais, mas para que você percebesse que a engenharia não é um privilégio de mentes geniais. Ela pertence a quem persiste.</em><br/><br/><em>Você deve ter se perguntado o que conecta o celular no seu bolso, o controle do seu videogame e a automação de uma fábrica inteira. A resposta nunca esteve nos chips importados ou nos logotipos das multinacionais. A resposta é que a mecatrônica é rebeldia. É a capacidade humana de guiar a luz para que ela obedeça, transformando caos em lógica e medo em criação. É abrir a caixa-preta que o mundo quer manter fechada e tomar as rédeas do mundo físico com lógica e imaginação.”</em></div>
@@ -1445,6 +1449,7 @@ print(f"Bloco {bloco_dois.indice} | Hash: {bloco_dois.hash} | Aponta para anteri
 <p class="narrative-p">Neste país historicamente sequestrado pelo pedágio financeiro das planilhas econômicas, onde o rentismo passivo da taxa Selic desencoraja a inovação real, aprender a construir o que ninguém quer ensinar é o maior ato de revolta. A automação soberana não é um luxo de grandes indústrias: é uma ferramenta de emancipação nacional capaz de livrar trabalhadores de tarefas brutas e repetitivas. A verdadeira rebeldia é construir em vez de apenas aceitar.</p>
 <hr class="section-rule">
 <h3>A Passagem de Bastão</h3>
+<figure class="chapter-figure"><img src="imagens/cap13_doca4.jpg" alt="Alex e Thiago calibram o AMR 12 na doca 4" class="chapter-image" loading="lazy"><figcaption>Alex e Thiago calibram o AMR 12 na doca 4</figcaption></figure>
 <p class="narrative-p">O rádio em seu cinto chiou, quebrando o silêncio do entardecer. Era a voz de Thiago, o novo estagiário do turno da noite, trêmula e ansiosa:</p>
 <p class="narrative-p">— Alex? O AMR 12 travou na doca 4. Ele detectou um erro de colisão fantasma no LiDAR e recusa a inicialização física. O que eu faço?</p>
 <p class="narrative-p">Alex moderno sorriu, guardando o diário de Alex Senior na mochila. Ele desceu as escadas metálicas com passos firmes. Ao chegar na doca, encontrou o jovem estagiário diante do tablet industrial de manutenção. Alex não tomou o tablet dele. Em vez disso, abriu o diário técnico na página das equações do filtro estocástico e apontou para o código de calibração do sensor:</p>

@@ -51,6 +51,8 @@ Neste país historicamente sequestrado pelo pedágio financeiro das planilhas ec
 
 ### A Passagem de Bastão
 
+![Alex e Thiago calibram o AMR 12 na doca 4](imagens/cap13_doca4.jpg)
+
 O rádio em seu cinto chiou, quebrando o silêncio do entardecer. Era a voz de Thiago, o novo estagiário do turno da noite, trêmula e ansiosa:
 — Alex? O AMR 12 travou na doca 4. Ele detectou um erro de colisão fantasma no LiDAR e recusa a inicialização física. O que eu faço?
 

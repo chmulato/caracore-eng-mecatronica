@@ -124,12 +124,28 @@ def format_text(text):
     return text
 
 
-def resolve_chapter_image(image_name):
+CHAPTER_IMAGE_EXTENSIONS = (".jpg", ".jpeg", ".png", ".webp")
+
+
+def resolve_chapter_image(stem):
     for folder in (IMAGENS_DIR, DOCS_IMAGENS_DIR):
-        path = os.path.join(folder, image_name)
-        if os.path.exists(path):
-            return path
+        for ext in CHAPTER_IMAGE_EXTENSIONS:
+            path = os.path.join(folder, stem + ext)
+            if os.path.exists(path):
+                return path
     return None
+
+
+def build_image_flowable(image_path, max_h=240):
+    img = PILImage.open(image_path)
+    orig_w, orig_h = img.size
+    aspect = orig_h / orig_w
+    max_w = A5[0] - 2 * MARGIN
+    if max_w * aspect <= max_h:
+        img_w, img_h = max_w, max_w * aspect
+    else:
+        img_h, img_w = max_h, max_h / aspect
+    return Image(image_path, width=img_w, height=img_h)
 
 
 class NumberedCanvas(canvas.Canvas):
@@ -414,9 +430,9 @@ def parse_markdown_to_story(file_path, cap_index, styles):
     if "Capítulo" in first_line:
         match = re.search(r"Capítulo\s+(\d+)", first_line)
         num = int(match.group(1)) if match else cap_index
-        image_name = f"cap{num}.png"
+        image_name = f"cap{num}"
     else:
-        image_name = f"cap{cap_index}.png"
+        image_name = f"cap{cap_index}"
 
     image_path = resolve_chapter_image(image_name)
     image_inserted = False
@@ -459,6 +475,17 @@ def parse_markdown_to_story(file_path, cap_index, styles):
                 if line_str in ("---", "***", "___"):
                     flush_buffers(story, diary_lines, note_lines, styles)
                     story.append(HorizontalRule())
+                    is_first_p_of_section = True
+                    continue
+
+                image_match = re.match(r"^!\[([^\]]*)\]\(([^)]+)\)\s*$", line_str)
+                if image_match:
+                    flush_buffers(story, diary_lines, note_lines, styles)
+                    reference = image_match.group(2)
+                    inline_path = reference if os.path.isabs(reference) else os.path.join(WORKSPACE_DIR, reference)
+                    if os.path.exists(inline_path):
+                        story.append(build_image_flowable(inline_path, max_h=240))
+                        story.append(Spacer(1, 15))
                     is_first_p_of_section = True
                     continue
 
@@ -510,16 +537,7 @@ def parse_markdown_to_story(file_path, cap_index, styles):
                         story.append(Paragraph(heading, styles["BookTitleStyle"]))
                         story.append(Spacer(1, 10))
                         if image_path and not image_inserted:
-                            img = PILImage.open(image_path)
-                            orig_w, orig_h = img.size
-                            aspect = orig_h / orig_w
-                            max_w = A5[0] - 2 * MARGIN
-                            max_h = 240
-                            if max_w * aspect <= max_h:
-                                img_w, img_h = max_w, max_w * aspect
-                            else:
-                                img_h, img_w = max_h, max_h / aspect
-                            story.append(Image(image_path, width=img_w, height=img_h))
+                            story.append(build_image_flowable(image_path, max_h=240))
                             story.append(Spacer(1, 15))
                             image_inserted = True
                     elif hashes == 2:

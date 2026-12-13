@@ -1,3 +1,4 @@
+import html
 import json
 import os
 import re
@@ -11,6 +12,16 @@ CODE_LANGS = {
     "python", "cpp", "c++", "c", "assembly", "asm", "basic",
     "html", "css", "javascript", "js", "diagram", "mermaid",
 }
+CHAPTER_IMAGE_EXTENSIONS = (".jpg", ".jpeg", ".png", ".webp")
+
+
+def resolve_chapter_image(stem):
+    imagens_dir = os.path.join(WORKSPACE_DIR, "imagens")
+    for ext in CHAPTER_IMAGE_EXTENSIONS:
+        path = os.path.join(imagens_dir, stem + ext)
+        if os.path.exists(path):
+            return path
+    return None
 
 
 def build_characters_section():
@@ -185,6 +196,19 @@ def format_markdown_to_html(content):
             if line_str in ("---", "***", "___"):
                 flush_all()
                 formatted_blocks.append('<hr class="section-rule">')
+                continue
+
+            image_match = re.match(r"^!\[([^\]]*)\]\(([^)]+)\)\s*$", line_str)
+            if image_match:
+                flush_all()
+                alt, src = image_match.groups()
+                safe_alt = html.escape(alt, quote=True)
+                formatted_blocks.append(
+                    '<figure class="chapter-figure">'
+                    f'<img src="{html.escape(src, quote=True)}" alt="{safe_alt}" '
+                    'class="chapter-image" loading="lazy">'
+                    f"<figcaption>{safe_alt}</figcaption></figure>"
+                )
                 continue
 
             quote_body = line_str.lstrip(">").strip() if line_str.startswith(">") else ""
@@ -429,6 +453,7 @@ def main():
         .chapter-title + .narrative-p, h2 + .narrative-p, h3 + .narrative-p, h4 + .narrative-p,
         ul + .narrative-p, .discovery-box + .narrative-p, pre + .narrative-p,
         .html-equation + .narrative-p, .chapter-image + .narrative-p,
+        .chapter-figure + .narrative-p,
         .register-diagram + .narrative-p, .callout-box + .narrative-p,
         .challenge-heading + .narrative-p, .learning-path + .narrative-p, hr + .narrative-p {
             text-indent: 0;
@@ -480,6 +505,9 @@ def main():
             padding: 2px 6px; border-radius: 3px; font-size: 0.9rem;
         }
         .chapter-image { width: 100%; height: auto; border-radius: 8px; margin: 0 0 1.5rem; border: 1px solid var(--border-color); }
+        .chapter-figure { margin: 0 0 1.5rem; }
+        .chapter-figure .chapter-image { margin: 0; }
+        .chapter-figure figcaption { margin-top: 0.5rem; color: var(--text-muted); font-size: 0.85rem; text-align: center; }
         .register-diagram {
             background: linear-gradient(135deg, #132e1c 0%, #1a3e26 100%);
             border: 5px solid #4a2f13; border-radius: 6px; padding: 1.1rem; margin: 1.4rem 0;
@@ -689,16 +717,18 @@ def main():
         cap_path = os.path.join(CAPITULOS_DIR, cap)
         with open(cap_path, "r", encoding="utf-8") as f:
             first_line = f.readline().strip().lstrip("#").strip()
-        img_name = None
+        img_stem = None
         if "Capítulo" in first_line:
             match = re.search(r"Capítulo\s+(\d+)", first_line)
             num = int(match.group(1)) if match else (idx + 1)
-            img_name = f"cap{num}.png"
+            img_stem = f"cap{num}"
         with open(cap_path, "r", encoding="utf-8") as f:
             body = f.read()
         formatted_body = format_markdown_to_html(body)
-        if img_name and os.path.exists(os.path.join(WORKSPACE_DIR, "imagens", img_name)):
-            img_html = f'<img src="imagens/{img_name}" alt="Ilustração: {chapter_labels[idx]}" class="chapter-image">'
+        img_path = resolve_chapter_image(img_stem) if img_stem else None
+        if img_path:
+            img_src = f"imagens/{os.path.basename(img_path)}"
+            img_html = f'<img src="{img_src}" alt="Ilustração: {chapter_labels[idx]}" class="chapter-image">'
             if "</h1>" in formatted_body:
                 parts = formatted_body.split("</h1>", 1)
                 formatted_body = parts[0] + "</h1>\n" + img_html + parts[1]

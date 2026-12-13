@@ -293,8 +293,8 @@ class JourneyTests(unittest.TestCase):
             "Pronto para usar offline", timeout=20000
         )
         names = self.page.evaluate("() => caches.keys()")
-        self.assertTrue(any("/app/:v13" in name and "/docs/" not in name for name in names))
-        self.assertTrue(any("/docs/app/:v13" in name for name in names))
+        self.assertTrue(any("/app/:v14" in name and "/docs/" not in name for name in names))
+        self.assertTrue(any("/docs/app/:v14" in name for name in names))
         self.context.set_offline(True)
         self.open("#/livro?c=01_cascavel_z80", published=True)
         expect(self.page.locator("#chapter-body")).to_contain_text("Z80")
@@ -344,9 +344,9 @@ class LinkIntegrityTests(unittest.TestCase):
 
     def test_free_pdf_matches_book_manifest(self):
         pdf = (ROOT / "docs" / "romance_instrutivo.pdf").read_bytes()
-        self.assertEqual(20320950, len(pdf))
+        self.assertEqual(19258616, len(pdf))
         self.assertEqual(
-            "0e3c1465a9a4068e1fde365ba96fe3c74e1b87add7389e7d6f1f32f67e275328",
+            "ddb57a9390e465133863035aeb32d3130a42a7d25e1a4a825ba3f78cc7b86358",
             hashlib.sha256(pdf).hexdigest(),
         )
         self.assertEqual(b"179", re.findall(rb"/Count\s+(\d+)", pdf)[-1])
@@ -387,6 +387,35 @@ class CharacterGalleryTests(unittest.TestCase):
         ]
         self.assertEqual(5, len(portraits))
         self.assertIn("Personagens", gallery[0].extract_text())
+
+
+class ChapterFigureTests(unittest.TestCase):
+    FIGURAS = ("cap2.jpg", "cap13.jpg", "cap13_doca4.jpg")
+
+    def test_new_figures_are_mirrored(self):
+        for nome in self.FIGURAS:
+            source = ROOT / "imagens" / nome
+            mirrored = ROOT / "docs" / "imagens" / nome
+            self.assertTrue(source.is_file(), nome)
+            self.assertEqual(source.read_bytes(), mirrored.read_bytes(), nome)
+
+    def test_site_uses_new_figures(self):
+        site = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
+        for nome in self.FIGURAS:
+            self.assertIn(f'src="imagens/{nome}"', site)
+        self.assertIn('class="chapter-figure"', site)
+        self.assertNotIn('src="imagens/cap2.png"', site)
+        self.assertNotIn('src="imagens/cap13.png"', site)
+
+    def test_pdf_embeds_new_chapter_figures(self):
+        from pypdf import PdfReader
+        reader = PdfReader(str(ROOT / "docs" / "romance_instrutivo.pdf"))
+        embedded = [len(image.data) for page in reader.pages for image in page.images]
+        for nome in self.FIGURAS:
+            size = (ROOT / "imagens" / nome).stat().st_size
+            self.assertTrue(
+                any(abs(candidate - size) < 16384 for candidate in embedded), nome
+            )
 
 
 if __name__ == "__main__":
