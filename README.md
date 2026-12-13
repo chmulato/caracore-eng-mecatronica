@@ -9,6 +9,7 @@ Este repositório contém o código-fonte, capítulos e scripts de compilação 
 * `/capitulos/`: Arquivos Markdown de cada um dos 13 capítulos estruturados sob o Padrão Editorial.
 * `compile_book.py`: Script Python para geração do livro em formato PDF A5 com fonte Verdana 12 e leading condensado.
 * `compile_html.py`: Script Python para compilação em página única HTML responsiva Mobile-First.
+* `personagens.json`: Retratos canônicos dos personagens, usados pela vitrine e pelo PDF (arquivos em `imagens/personagens/`).
 * `foundation.md`: Documento de fundação com a bíblia de personagens e diretrizes originais.
 * `padrao_editorial.md`: Guia de estilo, ritmo e estrutura de escrita adotada no livro.
 * `romance_instrutivo.pdf`: Livro compilado pronto em formato PDF.

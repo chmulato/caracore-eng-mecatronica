@@ -281,6 +281,19 @@
         .ecosystem-chapters a { color: var(--text-muted); font-weight: 600; }
         .ecosystem-more { margin-top: 1rem; font-size: 0.85rem; color: var(--text-muted); }
         .ecosystem-more a { color: #cbd5e1; }
+        .characters-section { margin: 2rem 0 3rem; scroll-margin-top: calc(var(--header-h) + 12px); }
+        .characters-intro { margin-bottom: 1rem; font-size: 0.95rem; color: var(--text-muted); }
+        .characters-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+        .character-card {
+            display: flex; flex-direction: column; overflow: hidden;
+            border: 1px solid var(--border-color); border-radius: 12px; background: var(--card-bg);
+        }
+        .character-photo { display: block; width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: cover; }
+        .character-copy { display: flex; flex-direction: column; gap: 0.25rem; padding: 0.9rem 1rem 1.1rem; }
+        .character-era { margin: 0; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--primary); }
+        .character-name { margin: 0; font-size: 1.15rem; color: #fff; }
+        .character-role { margin: 0; font-size: 0.88rem; font-weight: 600; color: var(--text-muted); }
+        .character-desc { margin: 0.2rem 0 0; font-size: 0.9rem; color: #cbd5e1; }
         .site-footer {
             margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border-color);
             color: var(--text-muted); font-size: 0.82rem;
@@ -303,6 +316,7 @@
             .cover-image { width: min(100%, 340px); }
             p, .narrative-p { font-size: 1.08rem; }
             .ecosystem-grid { grid-template-columns: 1fr 1fr; }
+            .characters-grid { grid-template-columns: 1fr 1fr; }
         }
         @media (min-width: 768px) {
             .content-container { padding: 2rem 2.25rem 4.5rem; }
@@ -357,6 +371,7 @@
         <h2>Capítulos</h2>
         <ul>
             <li><a href="#cover" class="active">Capa</a></li>
+            <li><a href="#personagens">Personagens</a></li>
             <li><a href="#como-estudar">Como Estudar Este Livro</a></li>
             <li><a href="#prologo">Prólogo: A Centopeia de Silício</a></li>
             <li><a href="#cap1">Cap. 1: O Menino e a Caixa Preta</a></li>
@@ -411,6 +426,59 @@
                     ou algoritmos complexos, escolhem o caminho da persistência técnica e do
                     despertar lúdico como ferramentas reais de emancipação.
                 </div>
+            </div>
+        </section>
+
+        <section id="personagens" class="characters-section" aria-labelledby="characters-title">
+            <p class="site-eyebrow">Retratos canônicos</p>
+            <h2 id="characters-title">Personagens</h2>
+            <p class="characters-intro">As duas eras de Alex e as pressões que ele enfrenta: pessoas e metas. Estes são os retratos oficiais do livro, os mesmos usados no PDF.</p>
+            <div class="characters-grid">
+                <article class="character-card">
+                    <img class="character-photo" src="imagens/personagens/alex-2026.jpg" alt="Alex, 2026: Engenheira mecatrônica no centro de distribuição de Curitiba" width="1024" height="1536" loading="lazy">
+                    <div class="character-copy">
+                        <p class="character-era">Retrato · 2026</p>
+                        <h3 class="character-name">Alex</h3>
+                        <p class="character-role">Engenheira mecatrônica no centro de distribuição de Curitiba</p>
+                        <p class="character-desc">Lê o diário do mentor no Setor G e conserta o presente com o mesmo rigor de 1986.</p>
+                    </div>
+                </article>
+                <article class="character-card">
+                    <img class="character-photo" src="imagens/personagens/alex-senior-1986.jpg" alt="Alex Senior, 1986: O piá de Cascavel e o TK90X" width="1024" height="1536" loading="lazy">
+                    <div class="character-copy">
+                        <p class="character-era">Retrato · 1986</p>
+                        <h3 class="character-name">Alex Senior</h3>
+                        <p class="character-role">O piá de Cascavel e o TK90X</p>
+                        <p class="character-desc">Carrega o micro na lama, aprende a dar ordem ao caos e escreve o diário que atravessa o livro.</p>
+                    </div>
+                </article>
+                <article class="character-card">
+                    <img class="character-photo" src="imagens/personagens/alex-senior-2001.jpg" alt="Alex Senior, 2001: O mesmo Alex no magazzino de Milão" width="1024" height="1536" loading="lazy">
+                    <div class="character-copy">
+                        <p class="character-era">Retrato · 2001</p>
+                        <h3 class="character-name">Alex Senior</h3>
+                        <p class="character-role">O mesmo Alex no magazzino de Milão</p>
+                        <p class="character-desc">Enfrenta o MS-DOS da linha da Fiat e o desespero do supervisor Moretti.</p>
+                    </div>
+                </article>
+                <article class="character-card">
+                    <img class="character-photo" src="imagens/personagens/bianchi-2026.jpg" alt="Bianchi, 2026: Diretor regional da Faria Lima" width="1024" height="1536" loading="lazy">
+                    <div class="character-copy">
+                        <p class="character-era">Retrato · 2026</p>
+                        <h3 class="character-name">Bianchi</h3>
+                        <p class="character-role">Diretor regional da Faria Lima</p>
+                        <p class="character-desc">Mede robôs em metas de produtividade e cobra do chão de fábrica o que o sistema não entrega.</p>
+                    </div>
+                </article>
+                <article class="character-card">
+                    <img class="character-photo" src="imagens/personagens/moretti-2001.jpg" alt="Moretti, 2001: Supervisor da linha de montagem em Milão" width="1024" height="1536" loading="lazy">
+                    <div class="character-copy">
+                        <p class="character-era">Retrato · 2001</p>
+                        <h3 class="character-name">Moretti</h3>
+                        <p class="character-role">Supervisor da linha de montagem em Milão</p>
+                        <p class="character-desc">Grita em mil euros por hora e transforma cada minuto de máquina parada em ameaça de demissão.</p>
+                    </div>
+                </article>
             </div>
         </section>
 
@@ -1800,7 +1868,7 @@ print(f"Bloco {bloco_dois.indice} | Hash: {bloco_dois.hash} | Aponta para anteri
         const drawer = document.getElementById('drawer');
         const overlay = document.getElementById('overlay');
         const links = document.querySelectorAll('.nav-drawer a');
-        const sections = document.querySelectorAll('#cover, .chapter-section, #ecossistema, #creditos');
+        const sections = document.querySelectorAll('#cover, #personagens, .chapter-section, #ecossistema, #creditos');
         const progress = document.getElementById('readProgress');
         const desktopMq = window.matchMedia('(min-width: 1024px)');
 

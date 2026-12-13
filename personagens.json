@@ -1,0 +1,50 @@
+{
+  "origem": "Image Builder (vibe_images, entrega de 2026-12-12)",
+  "retratos": [
+    {
+      "arquivo": "alex-2026.jpg",
+      "origem_arquivo": "personagens-alex-2026.png",
+      "sha256_origem": "bd0f5be4fe2cfb90fde4480083c317dc0ee41073dd31dedc7e1478722f32cdfc",
+      "nome": "Alex",
+      "epoca": "2026",
+      "papel": "Engenheira mecatrônica no centro de distribuição de Curitiba",
+      "descricao": "Lê o diário do mentor no Setor G e conserta o presente com o mesmo rigor de 1986."
+    },
+    {
+      "arquivo": "alex-senior-1986.jpg",
+      "origem_arquivo": "personagens-alex-senior-1986.png",
+      "sha256_origem": "44c831341e67f9563aa49063abb09dae62de905962a7742c6ee37392a20c3863",
+      "nome": "Alex Senior",
+      "epoca": "1986",
+      "papel": "O piá de Cascavel e o TK90X",
+      "descricao": "Carrega o micro na lama, aprende a dar ordem ao caos e escreve o diário que atravessa o livro."
+    },
+    {
+      "arquivo": "alex-senior-2001.jpg",
+      "origem_arquivo": "personagens-alex-senior-2001.png",
+      "sha256_origem": "9de4e6a06a6b403a251590a90cadad6e4a51ce9f0294f85421b52bc17d9a9aef",
+      "nome": "Alex Senior",
+      "epoca": "2001",
+      "papel": "O mesmo Alex no magazzino de Milão",
+      "descricao": "Enfrenta o MS-DOS da linha da Fiat e o desespero do supervisor Moretti."
+    },
+    {
+      "arquivo": "bianchi-2026.jpg",
+      "origem_arquivo": "personagens-bianchi-2026.png",
+      "sha256_origem": "998bad12eea00b133e95707f9e8e03a11c27ffe713a51375a57a42d98cf8d849",
+      "nome": "Bianchi",
+      "epoca": "2026",
+      "papel": "Diretor regional da Faria Lima",
+      "descricao": "Mede robôs em metas de produtividade e cobra do chão de fábrica o que o sistema não entrega."
+    },
+    {
+      "arquivo": "moretti-2001.jpg",
+      "origem_arquivo": "personagens-moretti-2001.png",
+      "sha256_origem": "44a22cd5c0cfee0faddad6454d6dce90b6aa861d31c6f2df9f5ec6c4e5cb7f78",
+      "nome": "Moretti",
+      "epoca": "2001",
+      "papel": "Supervisor da linha de montagem em Milão",
+      "descricao": "Grita em mil euros por hora e transforma cada minuto de máquina parada em ameaça de demissão."
+    }
+  ]
+}

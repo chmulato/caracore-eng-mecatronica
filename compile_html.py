@@ -1,3 +1,4 @@
+import json
 import os
 import re
 import shutil
@@ -5,10 +6,36 @@ import shutil
 WORKSPACE_DIR = os.path.dirname(os.path.abspath(__file__))
 CAPITULOS_DIR = os.path.join(WORKSPACE_DIR, "capitulos")
 OUTPUT_HTML = os.path.join(WORKSPACE_DIR, "docs", "index.html")
+PERSONAGENS_JSON = os.path.join(WORKSPACE_DIR, "personagens.json")
 CODE_LANGS = {
     "python", "cpp", "c++", "c", "assembly", "asm", "basic",
     "html", "css", "javascript", "js", "diagram", "mermaid",
 }
+
+
+def build_characters_section():
+    with open(PERSONAGENS_JSON, "r", encoding="utf-8") as f:
+        retratos = json.load(f)["retratos"]
+    cards = []
+    for retrato in retratos:
+        cards.append(f"""
+                <article class="character-card">
+                    <img class="character-photo" src="imagens/personagens/{retrato['arquivo']}" alt="{retrato['nome']}, {retrato['epoca']}: {retrato['papel']}" width="1024" height="1536" loading="lazy">
+                    <div class="character-copy">
+                        <p class="character-era">Retrato · {retrato['epoca']}</p>
+                        <h3 class="character-name">{retrato['nome']}</h3>
+                        <p class="character-role">{retrato['papel']}</p>
+                        <p class="character-desc">{retrato['descricao']}</p>
+                    </div>
+                </article>""")
+    return f"""
+        <section id="personagens" class="characters-section" aria-labelledby="characters-title">
+            <p class="site-eyebrow">Retratos canônicos</p>
+            <h2 id="characters-title">Personagens</h2>
+            <p class="characters-intro">As duas eras de Alex e as pressões que ele enfrenta: pessoas e metas. Estes são os retratos oficiais do livro, os mesmos usados no PDF.</p>
+            <div class="characters-grid">{''.join(cards)}
+            </div>
+        </section>"""
 
 
 def convert_latex_to_html_local(math_text):
@@ -498,6 +525,19 @@ def main():
         .ecosystem-chapters a { color: var(--text-muted); font-weight: 600; }
         .ecosystem-more { margin-top: 1rem; font-size: 0.85rem; color: var(--text-muted); }
         .ecosystem-more a { color: #cbd5e1; }
+        .characters-section { margin: 2rem 0 3rem; scroll-margin-top: calc(var(--header-h) + 12px); }
+        .characters-intro { margin-bottom: 1rem; font-size: 0.95rem; color: var(--text-muted); }
+        .characters-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+        .character-card {
+            display: flex; flex-direction: column; overflow: hidden;
+            border: 1px solid var(--border-color); border-radius: 12px; background: var(--card-bg);
+        }
+        .character-photo { display: block; width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: cover; }
+        .character-copy { display: flex; flex-direction: column; gap: 0.25rem; padding: 0.9rem 1rem 1.1rem; }
+        .character-era { margin: 0; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--primary); }
+        .character-name { margin: 0; font-size: 1.15rem; color: #fff; }
+        .character-role { margin: 0; font-size: 0.88rem; font-weight: 600; color: var(--text-muted); }
+        .character-desc { margin: 0.2rem 0 0; font-size: 0.9rem; color: #cbd5e1; }
         .site-footer {
             margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border-color);
             color: var(--text-muted); font-size: 0.82rem;
@@ -520,6 +560,7 @@ def main():
             .cover-image { width: min(100%, 340px); }
             p, .narrative-p { font-size: 1.08rem; }
             .ecosystem-grid { grid-template-columns: 1fr 1fr; }
+            .characters-grid { grid-template-columns: 1fr 1fr; }
         }
         @media (min-width: 768px) {
             .content-container { padding: 2rem 2.25rem 4.5rem; }
@@ -574,6 +615,7 @@ def main():
         <h2>Capítulos</h2>
         <ul>
             <li><a href="#cover" class="active">Capa</a></li>
+            <li><a href="#personagens">Personagens</a></li>
 """
 
     capitulos = sorted([f for f in os.listdir(CAPITULOS_DIR) if f.endswith(".md")])
@@ -604,7 +646,7 @@ def main():
         chapter_labels.append(label)
         menu_items.append(f'            <li><a href="#{slug}">{label}</a></li>')
 
-    chapters_content = []
+    chapters_content = [build_characters_section()]
     ecosystem_html = """
         <section id="ecossistema" class="ecosystem-section" aria-labelledby="ecosystem-title">
             <p class="site-eyebrow">Continue no ecossistema Cara Core</p>
@@ -757,7 +799,7 @@ def main():
         const drawer = document.getElementById('drawer');
         const overlay = document.getElementById('overlay');
         const links = document.querySelectorAll('.nav-drawer a');
-        const sections = document.querySelectorAll('#cover, .chapter-section, #ecossistema, #creditos');
+        const sections = document.querySelectorAll('#cover, #personagens, .chapter-section, #ecossistema, #creditos');
         const progress = document.getElementById('readProgress');
         const desktopMq = window.matchMedia('(min-width: 1024px)');
 
@@ -830,6 +872,15 @@ def main():
             s_file = os.path.join(imagens_dir, item)
             if os.path.isfile(s_file):
                 shutil.copy2(s_file, os.path.join(docs_imagens_dir, item))
+
+    personagens_src = os.path.join(imagens_dir, "personagens")
+    if os.path.isdir(personagens_src):
+        personagens_dst = os.path.join(docs_imagens_dir, "personagens")
+        os.makedirs(personagens_dst, exist_ok=True)
+        for item in os.listdir(personagens_src):
+            s_file = os.path.join(personagens_src, item)
+            if os.path.isfile(s_file):
+                shutil.copy2(s_file, os.path.join(personagens_dst, item))
 
     print(f"HTML responsivo compilado em: {OUTPUT_HTML}")
 

@@ -1,12 +1,13 @@
 """Browser checks for the local-first reader-to-project journey.
 
-Requires the Python Playwright package and its Chromium browser.
+Requires the Python Playwright package, its Chromium browser and pypdf.
 Run: python -m unittest discover -s tests -v
 """
 
 import functools
 import hashlib
 import json
+import re
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 import threading
@@ -292,8 +293,8 @@ class JourneyTests(unittest.TestCase):
             "Pronto para usar offline", timeout=20000
         )
         names = self.page.evaluate("() => caches.keys()")
-        self.assertTrue(any("/app/:v12" in name and "/docs/" not in name for name in names))
-        self.assertTrue(any("/docs/app/:v12" in name for name in names))
+        self.assertTrue(any("/app/:v13" in name and "/docs/" not in name for name in names))
+        self.assertTrue(any("/docs/app/:v13" in name for name in names))
         self.context.set_offline(True)
         self.open("#/livro?c=01_cascavel_z80", published=True)
         expect(self.page.locator("#chapter-body")).to_contain_text("Z80")
@@ -341,13 +342,51 @@ class LinkIntegrityTests(unittest.TestCase):
         ):
             self.assertEqual((ROOT / "app" / rel).read_bytes(), (mirror / rel).read_bytes(), rel)
 
-    def test_free_pdf_matches_store_hash(self):
+    def test_free_pdf_matches_book_manifest(self):
         pdf = (ROOT / "docs" / "romance_instrutivo.pdf").read_bytes()
-        self.assertEqual(18208590, len(pdf))
+        self.assertEqual(20320950, len(pdf))
         self.assertEqual(
-            "6300a39c6c6bae3c673a3edf01ae267c8ced34350953fbcde7129989529f565a",
+            "0e3c1465a9a4068e1fde365ba96fe3c74e1b87add7389e7d6f1f32f67e275328",
             hashlib.sha256(pdf).hexdigest(),
         )
+        self.assertEqual(b"179", re.findall(rb"/Count\s+(\d+)", pdf)[-1])
+
+
+class CharacterGalleryTests(unittest.TestCase):
+    RETRATOS = (
+        "alex-2026.jpg",
+        "alex-senior-1986.jpg",
+        "alex-senior-2001.jpg",
+        "bianchi-2026.jpg",
+        "moretti-2001.jpg",
+    )
+
+    def test_manifest_matches_both_surfaces(self):
+        manifest = json.loads((ROOT / "personagens.json").read_text(encoding="utf-8"))
+        self.assertEqual(list(self.RETRATOS), [r["arquivo"] for r in manifest["retratos"]])
+        for nome in self.RETRATOS:
+            source = ROOT / "imagens" / "personagens" / nome
+            mirrored = ROOT / "docs" / "imagens" / "personagens" / nome
+            self.assertTrue(source.is_file(), nome)
+            self.assertEqual(source.read_bytes(), mirrored.read_bytes(), nome)
+
+    def test_site_gallery_uses_the_five_portraits(self):
+        site = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
+        self.assertIn('id="personagens"', site)
+        self.assertEqual(5, site.count('class="character-card"'))
+        for nome in self.RETRATOS:
+            self.assertIn(f'src="imagens/personagens/{nome}"', site)
+
+    def test_pdf_embeds_the_gallery(self):
+        from pypdf import PdfReader
+        reader = PdfReader(str(ROOT / "docs" / "romance_instrutivo.pdf"))
+        gallery = reader.pages[3:6]
+        portraits = [
+            image for page in gallery for image in page.images
+            if image.image.size == (1024, 1536)
+        ]
+        self.assertEqual(5, len(portraits))
+        self.assertIn("Personagens", gallery[0].extract_text())
 
 
 if __name__ == "__main__":

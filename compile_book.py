@@ -1,5 +1,7 @@
+import json
 import os
 import re
+from xml.sax.saxutils import escape
 from PIL import Image as PILImage
 from reportlab.lib.pagesizes import A5
 from reportlab.lib import colors
@@ -19,6 +21,8 @@ IMAGENS_DIR = os.path.join(WORKSPACE_DIR, "imagens")
 DOCS_IMAGENS_DIR = os.path.join(WORKSPACE_DIR, "docs", "imagens")
 OUTPUT_PDF = os.path.join(WORKSPACE_DIR, "docs", "romance_instrutivo.pdf")
 COVER_IMAGE = os.path.join(WORKSPACE_DIR, "capa.png")
+PERSONAGENS_JSON = os.path.join(WORKSPACE_DIR, "personagens.json")
+PERSONAGENS_DIR = os.path.join(WORKSPACE_DIR, "imagens", "personagens")
 
 os.makedirs(IMAGENS_DIR, exist_ok=True)
 os.makedirs(os.path.dirname(OUTPUT_PDF), exist_ok=True)
@@ -559,6 +563,61 @@ def parse_markdown_to_story(file_path, cap_index, styles):
     return story
 
 
+def create_characters_gallery(styles):
+    with open(PERSONAGENS_JSON, "r", encoding="utf-8") as f:
+        retratos = json.load(f)["retratos"]
+
+    content_w = A5[0] - 2 * MARGIN
+    img_w = 112
+    img_h = img_w * 1.5
+    text_w = content_w - img_w - 24
+
+    story = [
+        Paragraph("Personagens", styles["BookTitleStyle"]),
+        Spacer(1, 4),
+        Paragraph(
+            "As duas eras de Alex e as pressões que ele enfrenta: pessoas e metas. "
+            "Os retratos oficiais do livro também estão na vitrine online.",
+            styles["NormalStyle"],
+        ),
+        Spacer(1, 14),
+    ]
+
+    for idx, retrato in enumerate(retratos):
+        image_path = os.path.join(PERSONAGENS_DIR, retrato["arquivo"])
+        if os.path.exists(image_path):
+            portrait = Image(image_path, width=img_w, height=img_h)
+        else:
+            portrait = Paragraph("[retrato indisponível]", styles["NormalStyle"])
+        copy = [
+            Paragraph(escape(retrato["epoca"]), styles["CharacterEraStyle"]),
+            Paragraph(escape(retrato["nome"]), styles["CharacterNameStyle"]),
+            Paragraph(escape(retrato["papel"]), styles["CharacterRoleStyle"]),
+            Spacer(1, 4),
+            Paragraph(escape(retrato["descricao"]), styles["CharacterDescStyle"]),
+        ]
+        card = Table([[portrait, copy]], colWidths=[img_w + 12, text_w])
+        card.setStyle(TableStyle([
+            ("VALIGN", (0, 0), (-1, -1), "TOP"),
+            ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#faf6f0")),
+            ("BOX", (0, 0), (-1, -1), 0.5, colors.HexColor("#e6dcd3")),
+            ("LEFTPADDING", (0, 0), (0, 0), 0),
+            ("RIGHTPADDING", (0, 0), (0, 0), 0),
+            ("TOPPADDING", (0, 0), (0, 0), 0),
+            ("BOTTOMPADDING", (0, 0), (0, 0), 0),
+            ("LEFTPADDING", (1, 0), (1, 0), 10),
+            ("RIGHTPADDING", (1, 0), (1, 0), 10),
+            ("TOPPADDING", (1, 0), (1, 0), 10),
+            ("BOTTOMPADDING", (1, 0), (1, 0), 10),
+        ]))
+        story.append(KeepTogether([card]))
+        story.append(Spacer(1, 12))
+        if idx in (1, 3):
+            story.append(PageBreak())
+
+    return story
+
+
 def build_story(styles, page_map=None):
     story = []
 
@@ -621,6 +680,11 @@ def build_story(styles, page_map=None):
     ]))
     story.append(KeepTogether([t_toc]))
     story.append(PageBreak())
+
+    print("Inserindo galeria de personagens...")
+    story.append(PageTracker("personagens", "Personagens"))
+    story.extend(create_characters_gallery(styles))
+    story.append(NonBlankPageBreak())
 
     for idx, cap in enumerate(capitulos_files):
         cap_path = os.path.join(CAPITULOS_DIR, cap)
@@ -802,6 +866,41 @@ def build_styles():
         leading=12,
         alignment=2,
         textColor=colors.HexColor("#555555"),
+    ))
+    styles.add(ParagraphStyle(
+        name="CharacterEraStyle",
+        parent=styles["Normal"],
+        fontName=FONT_BOLD,
+        fontSize=8,
+        leading=10,
+        textColor=colors.HexColor("#d95d14"),
+        spaceAfter=2,
+    ))
+    styles.add(ParagraphStyle(
+        name="CharacterNameStyle",
+        parent=styles["Normal"],
+        fontName=FONT_BOLD,
+        fontSize=13,
+        leading=16,
+        textColor=colors.HexColor("#0f2a4a"),
+        spaceAfter=2,
+    ))
+    styles.add(ParagraphStyle(
+        name="CharacterRoleStyle",
+        parent=styles["Normal"],
+        fontName=FONT_ITALIC,
+        fontSize=9,
+        leading=12,
+        textColor=colors.HexColor("#555555"),
+        spaceAfter=2,
+    ))
+    styles.add(ParagraphStyle(
+        name="CharacterDescStyle",
+        parent=styles["Normal"],
+        fontName=FONT_NAME,
+        fontSize=9.5,
+        leading=13,
+        textColor=colors.HexColor("#2a2b2d"),
     ))
     return styles
 
