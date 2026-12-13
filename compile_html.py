@@ -43,7 +43,7 @@ def build_characters_section():
         <section id="personagens" class="characters-section" aria-labelledby="characters-title">
             <p class="site-eyebrow">Retratos canônicos</p>
             <h2 id="characters-title">Personagens</h2>
-            <p class="characters-intro">As duas eras de Alex e as pressões que ele enfrenta: pessoas e metas. Estes são os retratos oficiais do livro, os mesmos usados no PDF.</p>
+            <p class="characters-intro">As duas eras de Alex e as pressões que ela enfrenta: pessoas e metas. Estes são os retratos oficiais do livro, os mesmos usados no PDF.</p>
             <div class="characters-grid">{''.join(cards)}
             </div>
         </section>"""

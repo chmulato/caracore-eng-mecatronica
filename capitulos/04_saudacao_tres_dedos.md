@@ -1,6 +1,6 @@
 # Capítulo 4: A Saudação de Três Dedos no Magazzino
 
-Alex moderno ajeitou o casaco pesado, sentindo o ar congelante da madrugada do galpão infiltrar-se pelas costuras. Ao longe, o zumbido metálico dos AMRs parecia uma pulsação distante, abafada pelo cheiro penetrante de óleo de máquina e aço frio que impregnava o posto de monitoramento. Sob a luz azulada de suas telas, he virou a folha áspera do caderno técnico de seu mentor, notando as marcas secas de café que contornavam uma caligrafia em tinta azul escura.
+Alex moderno ajeitou o casaco pesado, sentindo o ar congelante da madrugada do galpão infiltrar-se pelas costuras. Ao longe, o zumbido metálico dos AMRs parecia uma pulsação distante, abafada pelo cheiro penetrante de óleo de máquina e aço frio que impregnava o posto de monitoramento. Sob a luz azulada de suas telas, ela virou a folha áspera do caderno técnico de seu mentor, notando as marcas secas de café que contornavam uma caligrafia em tinta azul escura.
 
 No topo da página, o cabeçalho em itálico trazia a nova ambientação:
 *"Milão, Itália – Inverno de 2001. O dia em que o gigante de aço congelou"*.
@@ -26,7 +26,7 @@ Em Milão, a sombra venceu. O silêncio úmido de Curitiba parecia ecoar o vazio
 
 ---
 
-Alex sorriu sozinho, pensando em como a história de seu mentor pulava de década em década nas páginas daquele diário. Parecia um osciloscópio mal calibrado, onde o sinal elétrico saltava entre épocas sem pedir licença. Ele brincou mentalmente que precisaria ajustar o ganho do canal vertical de sua própria atenção para não sofrer um curto-circuito tentando rastrear a alternância daqueles clocks. No fundo, a eletrônica real era assim: feita de transições abruptas, ruídos de fundo e sincronização rigorosa de pulsos.
+Alex sorriu sozinha, pensando em como a história de seu mentor pulava de década em década nas páginas daquele diário. Parecia um osciloscópio mal calibrado, onde o sinal elétrico saltava entre épocas sem pedir licença. Ela brincou mentalmente que precisaria ajustar o ganho do canal vertical de sua própria atenção para não sofrer um curto-circuito tentando rastrear a alternância daqueles clocks. No fundo, a eletrônica real era assim: feita de transições abruptas, ruídos de fundo e sincronização rigorosa de pulsos.
 
 > “O frio de Milão em janeiro cortava a pele,” dizia o diário.
 > “Eu estava manobrando empilhadeiras elétricas rápidas no armazém automatizado.
