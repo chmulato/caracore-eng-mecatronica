@@ -594,7 +594,7 @@ def create_characters_gallery(styles):
         Paragraph("Personagens", styles["BookTitleStyle"]),
         Spacer(1, 4),
         Paragraph(
-            "As duas eras de Alex e as pressões que ele enfrenta: pessoas e metas. "
+            "As duas eras de Alex e as pressões que ela enfrenta: pessoas e metas. "
             "Os retratos oficiais do livro também estão na vitrine online.",
             styles["NormalStyle"],
         ),
