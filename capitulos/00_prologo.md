@@ -6,7 +6,7 @@ A resposta é minúscula, silenciosa e feita de silício.
 
 Para quem olha de fora, a engenharia de computadores parece uma caixa-preta inacessível, um labirinto de fórmulas complexas e códigos incompreensíveis que assustam o iniciante. Mas a verdade é muito mais acolhedora: por trás de toda essa aparente complexidade, a mecatrônica é uma das atividades mais lúdicas e criativas criadas pelo homem. É como brincar com blocos de construir eletrônicos, onde cada bit é uma peça que se encaixa e cada sensor é um olho que damos ao nosso projeto.
 
-Alex aprendeu isso cedo. Ele não queria apenas entender máquinas; queria entender por que elas o fascinavam desde criança — e por que, apesar de toda a teoria assustadora, tudo parecia tão simples quando a luz obedecia aos seus comandos. Ele sabia que, por trás de cada símbolo estranho na tela ou na placa de circuito, havia apenas luz brincando de acender e apagar.
+Alex aprendeu isso cedo. Não queria apenas entender máquinas; queria entender por que elas fascinavam tanto desde criança — e por que, apesar de toda a teoria assustadora, tudo parecia tão simples quando a luz obedecia aos seus comandos. Sabia que, por trás de cada símbolo estranho na tela ou na placa de circuito, havia apenas luz brincando de acender e apagar.
 
 Este livro acompanha a jornada de Alex cruzando o tempo em duas eras de descoberta tecnológica:
 Em 1986, um mundo de fios aparentes, fitas cassete lentas e o calor analógico de 8 bits do lendário TK90X.

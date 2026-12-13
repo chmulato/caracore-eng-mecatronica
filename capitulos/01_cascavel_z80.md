@@ -10,7 +10,7 @@ Sob a luz difusa, as linhas invisíveis dos sensores LiDAR riscavam o ar em varr
 
 Na tela do monitor duplo, o dashboard de telemetria exibia um fluxo contínuo de dados que alimentava as planilhas financeiras de Bianchi. Bianchi era o diretor regional obcecado pelas metas de produtividade da Faria Lima. Para os investidores, os robôs eram vetores de otimização pura. Para Alex, de 25 anos, no entanto, eram apenas formigas de aço presas em uma engrenagem de cobranças.
 
-Olhando para os gráficos de telemetria, Alex sentiu um aperto familiar no peito. Lembrava-se da piada que corria no centro acadêmico: as pessoas entravam na engenharia sonhando em construir naves espaciais, mas eram imediatamente soterradas por tabelas de limites e derivadas abstratas, sem tocar em um único parafuso por anos. Toda aquela tecnologia de ponta ali na tela — sensores LiDAR tridimensionais, algoritmos preditivos, hardware de milhares de euros — parecia uma barreira intransponível, uma sobrecarga de conceitos técnicos que esmagava o brilho inicial que o fizera escolher o curso. No fundo, ele só queria entender como dar ordens simples à eletricidade.
+Olhando para os gráficos de telemetria, Alex sentiu um aperto familiar no peito. Lembrava-se da piada que corria no centro acadêmico: as pessoas entravam na engenharia sonhando em construir naves espaciais, mas eram imediatamente soterradas por tabelas de limites e derivadas abstratas, sem tocar em um único parafuso por anos. Toda aquela tecnologia de ponta ali na tela — sensores LiDAR tridimensionais, algoritmos preditivos, hardware de milhares de euros — parecia uma barreira intransponível, uma sobrecarga de conceitos técnicos que esmagava o brilho inicial que a fizera escolher o curso. No fundo, ela só queria entender como dar ordens simples à eletricidade.
 
 Um alerta amarelo de inconsistência de inventário piscou na tela.
 Setor G, prateleira 42.
@@ -22,13 +22,13 @@ Conforme se afastava da zona ativa, o zumbido eletrônico dos robôs dava lugar 
 
 Atrás de uma pilha de paletes esquecidos e apodrecidos pelo tempo, uma caixa de papelão desbotada chamou sua atenção. A fita adesiva que um dia a lacrara havia secado e descolado sob a umidade de décadas, como se a própria caixa quisesse se abrir. Alex hesitou por um segundo, sentindo o arrepio da poeira que dançava sob a luz, antes de puxá-la com cuidado.
 
-Sob uma pilha de papéis amarelecidos de formulário contínuo, repousava um componente curioso. Era um chip longo e preto. Alex pegou-o e sentiu a textura fria do encapsulamento cerâmico e um peso inesperado para seu tamanho diminuto. Suas quarenta pernas metálicas, embora levemente oxidadas pelo tempo, reluziam com um brilho opaco sob o feixe da lanterna, salientes como as de uma centopeia de silício. Ele limpou o corpo do chip com o polegar, revelando as letras gravadas em baixo relevo: *Z80A*.
+Sob uma pilha de papéis amarelecidos de formulário contínuo, repousava um componente curioso. Era um chip longo e preto. Alex pegou-o e sentiu a textura fria do encapsulamento cerâmico e um peso inesperado para seu tamanho diminuto. Suas quarenta pernas metálicas, embora levemente oxidadas pelo tempo, reluziam com um brilho opaco sob o feixe da lanterna, salientes como as de uma centopeia de silício. Ela limpou o corpo do chip com o polegar, revelando as letras gravadas em baixo relevo: *Z80A*.
 
 O chip parecia uma centopeia adormecida, esperando que alguém lhe soprasse vida. Alex imaginou que cada perna metálica era uma porta para um mundo microscópico onde elétrons corriam como formigas apressadas. Por um instante, o galpão deixou de ser galpão. Era só silêncio, poeira e a promessa de que até as máquinas esquecidas têm histórias para contar.
 
-Abaixo do chip, protegido da poeira, estava um caderno de capa preta dura e bordas desgastadas pelo tempo. Alex sentiu o coração acelerar levemente ao tocar na capa áspera. Ao erguer o caderno, uma folha avulsa deslizou e caiu no chão de concreto. Havia uma anotação manuscrita em caneta azul desbotada. Ele reconheceu o traço imediatamente. Ver aquela caligrafia familiar no meio daquele galpão abandonado foi como encontrar um farol inesperado em uma noite de tempestade.
+Abaixo do chip, protegido da poeira, estava um caderno de capa preta dura e bordas desgastadas pelo tempo. Alex sentiu o coração acelerar levemente ao tocar na capa áspera. Ao erguer o caderno, uma folha avulsa deslizou e caiu no chão de concreto. Havia uma anotação manuscrita em caneta azul desbotada. Ela reconheceu o traço imediatamente. Ver aquela caligrafia familiar no meio daquele galpão abandonado foi como encontrar um farol inesperado em uma noite de tempestade.
 
-Ele hesitou, respirando fundo o ar úmido, antes de aproximar a lanterna para ler o relato que costurava o passado e o presente:
+Ela hesitou, respirando fundo o ar úmido, antes de aproximar a lanterna para ler o relato que costurava o passado e o presente:
 
 > "Cascavel, Outubro de 1986. Estrada de chão sem asfalto, o cheiro de chuva subindo da terra vermelha e quarenta quilômetros sacudindo com uma caixinha preta que carrega o futuro sob o braço..."
 
@@ -82,7 +82,7 @@ Os alunos romperam em aplausos barulhentos na pequena sala de tijolos expostos. 
 
 O chiado estridente da fita K7 na TV de tubo de 1986 de repente silenciou, cortado pelo frio úmido e o ruído contínuo dos climatizadores industriais do galpão de Curitiba em 2026.
 
-Alex moderno piscou os olhos, retornando de sob a chuva de Cascavel para o presente gelado. O flash da TV Colorado foi substituído pelo anel de luz azul e verde do robô AMR 12. Ele ainda estava de pé no Setor G, com o velho chip Z80A brilhando em suas mãos.
+Alex moderno piscou os olhos, retornando de sob a chuva de Cascavel para o presente gelado. O flash da TV Colorado foi substituído pelo anel de luz azul e verde do robô AMR 12. Ela ainda estava de pé no Setor G, com o velho chip Z80A brilhando em suas mãos.
 
 A distância temporal de quarenta anos parecia encurtada por aquele pedaço de silício. A frota de robôs modernos que gerenciava a logística dependia exatamente daquela mesma essência lógica.
 
@@ -115,4 +115,4 @@ No mesmo emulador, altere o programa para imprimir um contador:
 Depois explique, em cinco linhas no caderno, por que um desalinhamento de 1 mm no cabeçote da fita K7 invalidaria o `LOAD ""`. É o mesmo tipo de falha física que hoje aparece como ruído no encoder de um AMR.
 
 ### ✨ Conexão com o próximo capítulo
-Agora que Alex resgatou o diário físico, ele precisa compreender as engrenagens ocultas sob o plástico do Z80A. No próximo capítulo, desvendaremos a anatomia interna do processador e aprenderemos a lidar com as pequenas gavetas de dados conhecidas como registradores.
+Agora que Alex resgatou o diário físico, ela precisa compreender as engrenagens ocultas sob o plástico do Z80A. No próximo capítulo, desvendaremos a anatomia interna do processador e aprenderemos a lidar com as pequenas gavetas de dados conhecidas como registradores.

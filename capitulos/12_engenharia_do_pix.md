@@ -36,7 +36,7 @@ O título, sublinhado com caneta vermelha em 2001, indicava o tema central:
 No diário, Alex Senior contava como as coisas funcionavam na virada do milênio:
 > *“Hoje, em 2001, se eu quiser transferir fundos para comprar peças na Santa Ifigênia, preciso emitir um DOC ou preencher um cheque de papel. Esse papel vai para um malote físico, viaja de carro até uma central de compensação, é escaneado e processado de madrugada. Bancos cobram tarifas abusivas por esse pedágio lento e analógico. Mas a matemática das curvas elípticas e da criptografia de chaves assimétricas está prestes a implodir esse império de intermediários.”*
 
-Para o jovem de 2026, fazer um Pix parece algo instantâneo e gratuito. Mas por trás dessa simplicidade, existe um protocolo rígido de chaves de segurança.
+Para a jovem de 2026, fazer um Pix parece algo instantâneo e gratuito. Mas por trás dessa simplicidade, existe um protocolo rígido de chaves de segurança.
 
 A segurança do Pix e das transações modernas se apoia na **Criptografia Assimétrica**. Para entender como ela funciona, imagine uma caixa de correio metálica instalada na calçada:
 

@@ -37,7 +37,7 @@ Alex moderno fechou a tela do notebook e virou a página do caderno de seu mento
 No topo do diário, a anotação trazia uma reflexão provocativa:
 > *“Se você quer entender por que a tecnologia não avança em certos lugares, não pergunte para o político ou para o ideólogo. Pergunte para o algoritmo de rotas do entregador.”*
 
-O jovem de 2026 entende perfeitamente como funciona o fluxo de entregas da Shopee, Amazon ou iFood no bairro. Às vezes o pedido chega rápido, às vezes dá voltas sem sentido. Isso não é má vontade do entregador: é a complexidade computacional do **Problema do Caixeiro Viajante (Travelling Salesperson Problem - TSP)**.
+A jovem de 2026 entende perfeitamente como funciona o fluxo de entregas da Shopee, Amazon ou iFood no bairro. Às vezes o pedido chega rápido, às vezes dá voltas sem sentido. Isso não é má vontade do entregador: é a complexidade computacional do **Problema do Caixeiro Viajante (Travelling Salesperson Problem - TSP)**.
 
 O entregador precisa visitar *N* pontos no menor trajeto possível. O número de rotas possíveis cresce de forma **fatorial** (\(N!\)). Para apenas 5 entregas, são 120 caminhos possíveis. Para 10 entregas, o número salta para mais de 3,6 milhões de opções! O problema se agrava com as **janelas de tempo** (clientes que só podem receber em horários fixos) e a **capacidade limite** (a mochila comporta apenas um número fixo de pedidos, forçando retornos constantes).
 

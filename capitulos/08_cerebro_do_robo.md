@@ -7,10 +7,10 @@ Era o sensor LiDAR, os olhos eletrônicos de dezoito mil euros do robô autônom
 "Só que turbinado com feixes de laser infravermelho e operando na velocidade da luz."
 
 Seus olhos ardiam devido às longas horas de plantão da madrugada.
-Para calibrar o sensor após a troca da correia, ele editou o arquivo de transformadas físicas (TF).
-Cansado, ele digitou um valor incorreto na matriz de transformação de coordenadas espaciais.
+Para calibrar o sensor após a troca da correia, ela editou o arquivo de transformadas físicas (TF).
+Cansada, ela digitou um valor incorreto na matriz de transformação de coordenadas espaciais.
 
-Em vez de 0.05 metros, ele inseriu um deslocamento de translação de 0.15 metros no eixo X.
+Em vez de 0.05 metros, ela inseriu um deslocamento de translação de 0.15 metros no eixo X.
 Uma diferença de apenas dez centímetros nos parâmetros do arquivo de configuração do robô.
 Mas no mundo físico da mecatrônica, dez centímetros significavam uma colisão iminente.
 
@@ -40,7 +40,7 @@ Você tem exatamente dez minutos para corrigir essa falha ou está fora."
 
 A porta bateu e o silêncio tenso retornou acompanhado do bipe de erro do robô.
 O nervosismo tomou conta, mas Alex lembrou-se das regras fundamentais do diário técnico.
-Para reverter a colisão, ele precisava traduzir os feixes do laser em dados matemáticos puros.
+Para reverter a colisão, ela precisava traduzir os feixes do laser em dados matemáticos puros.
 
 ---
 
@@ -58,7 +58,7 @@ O sensor calculava a distância correta, mas a transformada interna adicionava o
 Alex encontrou o parâmetro incorreto no terminal do sistema operacional de robôs:
 `static_transform_publisher 0.15 0 0 0 0 0 base_link laser_frame`
 
-Ele corrigiu o valor do eixo X para `0.05`, salvou o arquivo e reiniciou os processos.
+Ela corrigiu o valor do eixo X para `0.05`, salvou o arquivo e reiniciou os processos.
 O filtro de fusão de dados foi recarregado, combinando a odometria e o laser do LiDAR.
 O erro do mapa encolheu no tablet e o robô voltou a operar de forma centralizada.
 
@@ -94,8 +94,8 @@ struct FiltroKalman {
 ```
 
 Alex salvou o código corrigido e o robô voltou ao trabalho antes da auditoria de Bianchi.
-Ele provou que a engenharia de controle exige dominar a modelagem matemática contínua.
-Estava pronto para entender como integrar tudo no sistema operacional de robôs.
+Ela provou que a engenharia de controle exige dominar a modelagem matemática contínua.
+Estava pronta para entender como integrar tudo no sistema operacional de robôs.
 
 ---
 

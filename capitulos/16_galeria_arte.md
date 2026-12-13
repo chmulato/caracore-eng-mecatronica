@@ -126,7 +126,7 @@ Abaixo, disponibilizamos a lista completa de descrições conceituais e os promp
 ---
 
 ### Capítulo 13: A Rebeldia da Mecatrônica
-*   **Descrição da Cena (PT-BR):** Um jovem engenheiro orgulhoso no alto do mezanino, olhando para o horizonte ensolarado de Curitiba, segurando um chip Z80A na mão.
+*   **Descrição da Cena (PT-BR):** Uma jovem engenheira orgulhosa no alto do mezanino, olhando para o horizonte ensolarado de Curitiba, segurando um chip Z80A na mão.
 *   **Prompt para IA (EN):**
     ```
     A proud young engineer standing on a high steel mezzanine inside a modern warehouse, looking through a large glass window at a bright, sunny Curitiba skyline. The engineer is holding a small retro Z80A chip in their hand, catching the golden sun rays. Rebellious and hopeful atmosphere, cinematic.

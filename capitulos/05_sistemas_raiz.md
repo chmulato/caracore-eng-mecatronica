@@ -2,7 +2,7 @@
 
 Se no capítulo anterior vimos o que acontece quando a memória falha, agora veremos como o hardware reage quando o mundo físico exige atenção imediata.
 
-Alex moderno encarava a tela azul como quem encara um espelho sob a madrugada que avançava em Curitiba. O vento frio uivava do lado de fora e fazia as telhas metálicas do galpão vibrarem levemente. O som contínuo e grave dos climatizadores industriais preenchia o ambiente, misturado ao cheiro persistente de óleo lubrificante e poeira de aço. Ele se ajeitou no posto de monitoramento, observando o brilho azul pulsante dos AMRs que deslizavam silenciosamente pelo piso. Com os dedos frios, ele virou a página do caderno técnico, revelando um diagrama de circuito detalhado, desenhado a bico de pena com um capricho quase cirúrgico.
+Alex moderno encarava a tela azul como quem encara um espelho sob a madrugada que avançava em Curitiba. O vento frio uivava do lado de fora e fazia as telhas metálicas do galpão vibrarem levemente. O som contínuo e grave dos climatizadores industriais preenchia o ambiente, misturado ao cheiro persistente de óleo lubrificante e poeira de aço. Ela se ajeitou no posto de monitoramento, observando o brilho azul pulsante dos AMRs que deslizavam silenciosamente pelo piso. Com os dedos frios, ela virou a página do caderno técnico, revelando um diagrama de circuito detalhado, desenhado a bico de pena com um capricho quase cirúrgico.
 
 O título, escrito em letras garrafais, alertava:
 *"Interrupções (IRQ): O botão de pânico do hardware e a ilusão do multitarefa"*.
@@ -27,15 +27,15 @@ Stack topo → 0x0042
 PC → endereço da ISR (Rotina de Serviço de Interrupção)
 ```
 
-O processador era um leitor compulsivo interrompido por telefonemas urgentes. Cada IRQ era um toque insistente dizendo: *"Atende! É importante!"*. Alex riu sozinho ao ler isso no diário.
+O processador era um leitor compulsivo interrompido por telefonemas urgentes. Cada IRQ era um toque insistente dizendo: *"Atende! É importante!"*. Alex riu sozinha ao ler isso no diário.
 
-Antes que pudesse continuar a leitura, um alarme real disparou no painel do sistema de telemetria de Curitiba, com um sinal sonoro estridente que rasgou o silêncio do posto de monitoramento. Alex deu um salto em sua cadeira, sua própria rotina mental sendo bruscamente interrompida. Ele perdeu a linha exata onde estava lendo no caderno técnico. Rápido, marcou com o polegar a página da anotação — salvando o estado de sua atenção, como o PC na pilha — antes de se virar para as telas de monitoramento.
+Antes que pudesse continuar a leitura, um alarme real disparou no painel do sistema de telemetria de Curitiba, com um sinal sonoro estridente que rasgou o silêncio do posto de monitoramento. Alex deu um salto em sua cadeira, sua própria rotina mental sendo bruscamente interrompida. Ela perdeu a linha exata onde estava lendo no caderno técnico. Rápido, marcou com o polegar a página da anotação — salvando o estado de sua atenção, como o PC na pilha — antes de se virar para as telas de monitoramento.
 
-O paralelo era cômico e exaustivo: ele era o escriturário, e o galpão era o telefone vermelho tocando sem parar.
+O paralelo era cômico e exaustivo: ela era a escriturária, e o galpão era o telefone vermelho tocando sem parar.
 
 Durante os dez minutos seguintes, Alex executou a sua própria Rotina de Serviço de Interrupção (ISR): analisou os sensores do corredor 4, identificou uma oscilação na corrente de alimentação de um sensor óptico e reiniciou remotamente a interface de rede do setor afetado. Uma vez estabilizado o sinal, o perigo cessou e a sirene se calou. 
 
-Com o silêncio restabelecido, Alex pôde finalmente voltar ao diário de seu mentor. Deslizando o polegar da marcação que fizera, retomou a leitura exatamente da palavra onde o alarme o havia interrompido.
+Com o silêncio restabelecido, Alex pôde finalmente voltar ao diário de seu mentor. Deslizando o polegar da marcação que fizera, retomou a leitura exatamente da palavra onde o alarme a havia interrompido.
 
 No MS-DOS antigo, o gerenciamento de hardware ocorria através desse jogo elétrico rápido. O teclado, o mouse e as primeiras placas de rede conversavam pela linha física IRQ. Ao pressionar uma tecla, o sinal interrompia o fluxo da CPU para capturar o código digitado.
 

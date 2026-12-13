@@ -1,6 +1,6 @@
 # Capítulo 9: A Pilha de Código Moderna
 
-A orquestra de silício aguardava sob o chassi de metal do robô. Com a chave Allen, Alex moderno apertou o último parafuso da tampa lateral do AMR 12, indicando que o invólucro de proteção da máquina estava lacrado. Ele abriu a conexão ssh em seu tablet de diagnóstico para checar os processos internos.
+A orquestra de silício aguardava sob o chassi de metal do robô. Com a chave Allen, Alex moderno apertou o último parafuso da tampa lateral do AMR 12, indicando que o invólucro de proteção da máquina estava lacrado. Ela abriu a conexão ssh em seu tablet de diagnóstico para checar os processos internos.
 
 Uma cascata de identificadores se desenrolou no console preto do Linux embutido.
 O robô gerenciava simultaneamente tarefas escritas in linguagens diferentes.
@@ -78,7 +78,7 @@ private:
 ```
 
 Alex observou os logs provando a perfeita comunicação concorrente dos dois nós.
-Ele aprendeu como a arquitetura do robô se organizava em processos paralelos.
+Ela aprendeu como a arquitetura do robô se organizava em processos paralelos.
 Agora, precisava aplicar essa troca de dados para resolver o empilhamento das caixas.
 
 ---

@@ -52,7 +52,7 @@ Alex Senior traduziu o desenho em uma lista de oito números decimais de control
 
 A imagem pixelada daquela nave espacial desenhada na TV Colorado de tubo pareceu vibrar no vácuo do tempo, transicionando da luz trêmula de fósforo para o pulso elétrico invisível que guiava o robô AMR em Curitiba, em 2026. O mesmo bit que decidia se a fuselagem da nave espacial de 1986 brilhava na tela era o que comandava o disparo do sensor LiDAR moderno.
 
-Alex moderno levantou os olhos do diário no galpão silencioso de Curitiba. Ele observou o motor de tração de um dos robôs AMRs parado na estação de carga. No eixo da roda traseira do robô, notou a carcaça de proteção do encoder óptico. O princípio do sensor moderno era o mesmo grid quadriculado desenhado por seu mentor.
+Alex moderno levantou os olhos do diário no galpão silencioso de Curitiba. Ela observou o motor de tração de um dos robôs AMRs parado na estação de carga. No eixo da roda traseira do robô, notou a carcaça de proteção do encoder óptico. O princípio do sensor moderno era o mesmo grid quadriculado desenhado por seu mentor.
 
 Dentro do encoder óptico, um pequeno disco plástico transparente e cheio de ranhuras pretas girava com o eixo do motor. Alex podia ouvir o zumbido agudo da engrenagem e a leve vibração mecânica no metal do chassi do robô. Durante a rotação, um feixe de luz infravermelha de alta frequência atravessava o disco.
 
@@ -63,7 +63,7 @@ A luz que passava pelas frestas transparentes gerava um pulso elétrico instant�
 
 "Tanto poder de processamento em 2026," murmurou Alex, vendo o robô piscar em azul. "E a segurança física de uma máquina cara ainda depende de a luz passar ou não pelo disco. No fim das contas, tudo na engenharia se resume a zeros e uns."
 
-Ele passou a mão sobre a folha amarelada do diário com respeito. A lógica elementar dos bits estava dominada.
+Ela passou a mão sobre a folha amarelada do diário com respeito. A lógica elementar dos bits estava dominada.
 
 Alex finalmente entendia os bits. Agora precisava enfrentar o inimigo que derruba máquinas, congela robôs e assombra engenheiros desde 1976: a memória que falha. Seus dedos folhearam o diário, avançando para as memórias industriais da Itália.
 

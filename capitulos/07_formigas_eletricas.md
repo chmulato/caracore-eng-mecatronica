@@ -1,6 +1,6 @@
 # Capítulo 7: As Formigas Elétricas
 
-O enxame de silício começou a se mover sob a fria claridade da manhã. O relógio de ponto marcou exatamente seis horas, indicando que o plantão de Alex moderno havia terminado oficialmente em Curitiba. Em vez de ir embora, ele subiu a escada até o mezanino de observação, ansioso por presenciar "O Despertar do Enxame".
+O enxame de silício começou a se mover sob a fria claridade da manhã. O relógio de ponto marcou exatamente seis horas, indicando que o plantão de Alex moderno havia terminado oficialmente em Curitiba. Em vez de ir embora, ela subiu a escada até o mezanino de observação, ansiosa por presenciar "O Despertar do Enxame".
 
 As primeiras luzes do amanhecer começavam a cortar as janelas altas.
 Nas docas de carga, o silêncio foi quebrado por bipes eletrônicos.

@@ -124,9 +124,9 @@ Esse é o tipo de erro invisível que derrubou Milão em 2001 e que continua par
 
 Hoje, operando com gigabytes de memória RAM, Alex enfrentava exatamente o mesmo fantasma elétrico. Sentiu uma onda de frustração ao se lembrar da noite anterior, quando o robô AMR 08 começou a andar em círculos erráticos no meio do Setor C, ignorando os comandos de rede até congelar completamente sob o olhar enfurecido de Bianchi, que já ameaçava cortar verbas de manutenção. As câmeras estéreo do robô geravam nuvens de pontos tridimensionais gigantescas que acumulavam lixo na pilha de memória, vazando bytes silenciosamente até exaurir o sistema. O déjà-vu com o diário de seu mentor era assustador: o hardware mudara, mas a negligência humana continuava idêntica.
 
-Ele havia passado o início do plantão usando ferramentas modernas de diagnóstico em C++, como o *Valgrind*, caçando vazamentos ocultos como quem busca goteiras sob o teto. A essência do problema era a mesma que Alex Senior resolvera na Itália.
+Ela havia passado o início do plantão usando ferramentas modernas de diagnóstico em C++, como o *Valgrind*, caçando vazamentos ocultos como quem busca goteiras sob o teto. A essência do problema era a mesma que Alex Senior resolvera na Itália.
 
-A saudação de três dedos salvara o armazém de Milão em 2001. Agora, no silêncio da madrugada de Curitiba, Alex precisava descobrir qual gesto ou linha de código salvaria sua própria infraestrutura em 2026. Ele passou os dedos sobre o diário, pronto para o próximo passo.
+A saudação de três dedos salvara o armazém de Milão em 2001. Agora, no silêncio da madrugada de Curitiba, Alex precisava descobrir qual gesto ou linha de código salvaria sua própria infraestrutura em 2026. Ela passou os dedos sobre o diário, pronta para o próximo passo.
 
 ---
 

@@ -1,11 +1,11 @@
 # Capítulo 2: A Anatomia do Z80
 
-O cheiro forte do café morno de sua garrafa térmica de metal subiu com o vapor, misturando-se ao odor característico de concreto úmido e óleo lubrificante do galpão. Ao longe, o ruído sutil dos AMRs patrulhando o corredor soava como uma respiração mecânica contínua. Alex, sentado no banco rústico de madeira de seu posto de monitoramento, sentiu a luz azulada do monitor refletir diretamente sobre as folhas gastas do diário técnico que segurava no colo. Ele acariciou as bordas do papel, sentindo a poeira fina que ainda persistia nas páginas.
+O cheiro forte do café morno de sua garrafa térmica de metal subiu com o vapor, misturando-se ao odor característico de concreto úmido e óleo lubrificante do galpão. Ao longe, o ruído sutil dos AMRs patrulhando o corredor soava como uma respiração mecânica contínua. Alex, sentada no banco rústico de madeira de seu posto de monitoramento, sentiu a luz azulada do monitor refletir diretamente sobre as folhas gastas do diário técnico que segurava no colo. Ela acariciou as bordas do papel, sentindo a poeira fina que ainda persistia nas páginas.
 
 Seus olhos focaram na caligrafia firme de Alex Senior, sublinhada duas vezes:
 *"Como o Z80 pensa: O mistério dos 8 bits e das gavetas secretas"*.
 
-Acostumado a programar em Python, onde uma única biblioteca oculta milhares de processos de baixo nível, ele sentiu uma profunda curiosidade. Decidiu mergulhar nas explicações de seu mentor para entender as verdadeiras raízes físicas da computação. Para desmistificar a caixa de metal sob o teclado, as anotações do diário propunham um ponto de partida simples e direto:
+Acostumada a programar em Python, onde uma única biblioteca oculta milhares de processos de baixo nível, ela sentiu uma profunda curiosidade. Decidiu mergulhar nas explicações de seu mentor para entender as verdadeiras raízes físicas da computação. Para desmistificar a caixa de metal sob o teclado, as anotações do diário propunham um ponto de partida simples e direto:
 
 > “Se você quer controlar uma máquina, pare de tratá-la como aquelas naves falantes de ficção científica. Computador não tem alma e o Z80 não sabe o que é um desenho, um som de bipe ou a palavra 'lama'. Para ele, tudo se resume a uma coisa muito simples: passa corrente ou não passa corrente. Tem eletricidade na perna metálica? Chamamos de 1. Está desenergizado? É 0. Esse interruptor microscópico é o bit. É simples como acender a luz do galinheiro.”
 
@@ -29,11 +29,11 @@ REGISTRADORES
 
 A gaveta **A** é a mais importante da cômoda e chama-se **Acumulador**. O escriturário a usa para quase tudo. Se você pede para ele somar dois números, ele resmunga: *"Certo, mas coloque o primeiro número na gaveta A e o segundo na gaveta B. Agora vou somar os dois e jogar o resultado direto de volta na gaveta A, esmagando o que estava lá antes!"*
 
-Alex fechou os olhos por um segundo. A leitura trazia um desconforto incômodo, um sentimento de impostura que vinha guardando há tempos. Na faculdade, ele passava horas escrevendo linhas complexas em Python, importando bibliotecas prontas que faziam mapeamento espacial e filtros de sensores com uma única linha de código. Mas, se alguém lhe perguntasse o que acontecia fisicamente no processador quando ele executava aquela instrução, ele não saberia responder. Ele dependia de camadas e camadas de abstrações criadas por outros. Será que ele era mesmo um engenheiro de computação de verdade ou apenas um empilhador de códigos prontos?
+Alex fechou os olhos por um segundo. A leitura trazia um desconforto incômodo, um sentimento de impostura que vinha guardando há tempos. Na faculdade, ela passava horas escrevendo linhas complexas em Python, importando bibliotecas prontas que faziam mapeamento espacial e filtros de sensores com uma única linha de código. Mas, se alguém lhe perguntasse o que acontecia fisicamente no processador quando ela executava aquela instrução, ela não saberia responder. Ela dependia de camadas e camadas de abstrações criadas por outros. Será que ela era mesmo uma engenheira de computação de verdade ou apenas uma empilhadora de códigos prontos?
 
-Toda a lógica dos robôs modernos dependia desse escriturário invisível que morava no silício de 1976. Alex sentiu a urgência de compreender o chão de fábrica da computação. O escriturário precisava fazer sentido se ele quisesse, um dia, guiar a luz para que ela obedecesse.
+Toda a lógica dos robôs modernos dependia desse escriturário invisível que morava no silício de 1976. Alex sentiu a urgência de compreender o chão de fábrica da computação. O escriturário precisava fazer sentido se ela quisesse, um dia, guiar a luz para que ela obedecesse.
 
-Ele olhou para o código Python correspondente:
+Ela olhou para o código Python correspondente:
 ```python
 acumulador = 10
 auxiliar = 5
@@ -72,7 +72,7 @@ LEITURA:
 
 A poeira vermelha da estrada de Cascavel e os robôs de última geração dividiam os mesmos princípios básicos. A leitura do caderno fornecia a base que faltava à engenharia puramente abstrata da faculdade.
 
-O escriturário elétrico do Z80 tinha lhe mostrado as gavetas e como elas se conectavam ao mundo lá fora. Alex percebeu que entender o Z80 não era nostalgia — era recuperar o controle sobre a própria engenharia. No silêncio da madrugada de Curitiba, ele sentiu que começava a emergir daquele sentimento incômodo de ser apenas um impostor trocando peças. Agora, restava aprender a linguagem secreta que preenchia cada uma daquelas gavetas elétricas.
+O escriturário elétrico do Z80 tinha lhe mostrado as gavetas e como elas se conectavam ao mundo lá fora. Alex percebeu que entender o Z80 não era nostalgia — era recuperar o controle sobre a própria engenharia. No silêncio da madrugada de Curitiba, ela sentiu que começava a emergir daquele sentimento incômodo de ser apenas uma impostora trocando peças. Agora, restava aprender a linguagem secreta que preenchia cada uma daquelas gavetas elétricas.
 
 ---
 

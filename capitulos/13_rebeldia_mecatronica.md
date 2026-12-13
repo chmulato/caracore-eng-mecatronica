@@ -2,11 +2,11 @@
 
 O sol se pondo sobre Curitiba parecia um LED âmbar piscando lentamente no fim de um longo ciclo de máquina. A luz dourada do final de tarde rompeu a névoa, projetando as sombras longas e perfeitamente geométricas dos AMRs sobre o piso de concreto cinza nivelado a laser. O galpão industrial, geralmente preenchido por um zumbido eletrônico incessante e frio, estava silencioso. 
 
-Alex moderno estava sentado na borda metálica do mezanino, as pernas balançando no espaço livre. Em seu colo repousava o diário de capa preta de seu mentor. Ele virou a última página física. Ali, fixada com uma fita adesiva amarelada pelo tempo, estava uma folha dobrada que ele nunca havia notado. A caligrafia de Alex Senior trazia uma dedicatória direta:
+Alex moderno estava sentada na borda metálica do mezanino, as pernas balançando no espaço livre. Em seu colo repousava o diário de capa preta de seu mentor. Ela virou a última página física. Ali, fixada com uma fita adesiva amarelada pelo tempo, estava uma folha dobrada que ela nunca havia notado. A caligrafia de Alex Senior trazia uma dedicatória direta:
 
-> *“Para o Alex do futuro.*
+> *“Para a Alex do futuro.*
 >
-> *Se você está lendo isso, provavelmente já enfrentou o frio dos galpões, a exaustão das madrugadas de código e aquela voz persistente no fundo da mente que pergunta se você é um engenheiro de verdade. Eu escrevi cada página deste caderno não para ensinar você a decorar manuais, mas para que você percebesse que a engenharia não é um privilégio de mentes geniais. Ela pertence a quem persiste.*
+> *Se você está lendo isso, provavelmente já enfrentou o frio dos galpões, a exaustão das madrugadas de código e aquela voz persistente no fundo da mente que pergunta se você é uma engenheira de verdade. Eu escrevi cada página deste caderno não para ensinar você a decorar manuais, mas para que você percebesse que a engenharia não é um privilégio de mentes geniais. Ela pertence a quem persiste.*
 >
 > *Você deve ter se perguntado o que conecta o celular no seu bolso, o controle do seu videogame e a automação de uma fábrica inteira. A resposta nunca esteve nos chips importados ou nos logotipos das multinacionais. A resposta é que a mecatrônica é rebeldia. É a capacidade humana de guiar a luz para que ela obedeça, transformando caos em lógica e medo em criação. É abrir a caixa-preta que o mundo quer manter fechada e tomar as rédeas do mundo físico com lógica e imaginação.”*
 
@@ -30,9 +30,9 @@ Alex moderno estava sentado na borda metálica do mezanino, as pernas balançand
 
 ### A Síntese da Luz e do Aço
 
-Alex moderno segurou o papel dobrado, sentindo o peso daquelas palavras reverberar. A síndrome do impostor que o acompanhara nos laboratórios da faculdade, a pressão das entregas corporativas e a exaustão física das últimas semanas pareceram encontrar um porto seguro de clareza. Ele finalmente compreendeu. Ser engenheiro não era portar um crachá internacional ou memorizar bibliotecas prontas; era o ato humano e rebelde de traduzir o invisível em movimento.
+Alex moderno segurou o papel dobrado, sentindo o peso daquelas palavras reverberar. A síndrome do impostor que a acompanhara nos laboratórios da faculdade, a pressão das entregas corporativas e a exaustão física das últimas semanas pareceram encontrar um porto seguro de clareza. Ela finalmente compreendeu. Ser engenheira não era portar um crachá internacional ou memorizar bibliotecas prontas; era o ato humano e rebelde de traduzir o invisível em movimento.
 
-Ele olhou para a doca de expedição abaixo e viu o continuum perfeito da tecnologia. O velho microprocessador Z80A de 1976 — que ele havia encontrado coberto de poeira no início de sua jornada — e o moderno robô AMR 12 que patrulhava as docas não eram rupturas históricas. Eram a mesma linhagem evolutiva de teimosia humana:
+Ela olhou para a doca de expedição abaixo e viu o continuum perfeito da tecnologia. O velho microprocessador Z80A de 1976 — que ela havia encontrado coberto de poeira no início de sua jornada — e o moderno robô AMR 12 que patrulhava as docas não eram rupturas históricas. Eram a mesma linhagem evolutiva de teimosia humana:
 
 * A física semicondutora que controla o fluxo de elétrons,
 * Que vira um bit na porta lógica,
@@ -56,7 +56,7 @@ Neste país historicamente sequestrado pelo pedágio financeiro das planilhas ec
 O rádio em seu cinto chiou, quebrando o silêncio do entardecer. Era a voz de Thiago, o novo estagiário do turno da noite, trêmula e ansiosa:
 — Alex? O AMR 12 travou na doca 4. Ele detectou um erro de colisão fantasma no LiDAR e recusa a inicialização física. O que eu faço?
 
-Alex moderno sorriu, guardando o diário de Alex Senior na mochila. Ele desceu as escadas metálicas com passos firmes. Ao chegar na doca, encontrou o jovem estagiário diante do tablet industrial de manutenção. Alex não tomou o tablet dele. Em vez disso, abriu o diário técnico na página das equações do filtro estocástico e apontou para o código de calibração do sensor:
+Alex moderno sorriu, guardando o diário de Alex Senior na mochila. Ela desceu as escadas metálicas com passos firmes. Ao chegar na doca, encontrou o jovem estagiário diante do tablet industrial de manutenção. Alex não tomou o tablet dele. Em vez disso, abriu o diário técnico na página das equações do filtro estocástico e apontou para o código de calibração do sensor:
 — Olhe aqui, Thiago. O robô não está quebrado. O sensor LiDAR está lendo a poeira densa da esteira de despacho como se fosse um obstáculo rígido porque a nossa margem de segurança física foi configurada sem o filtro de ruído. Lembra do Filtro de Kalman que estudamos na lousa verde?
 
 O estagiário olhou do diário para a tela do tablet, as equações se alinhando na sua mente:
@@ -81,7 +81,7 @@ Anos mais tarde, o laboratório de desenvolvimento do galpão continuava a abrig
 > 
 > *3. A engenharia real não é sobre portar um diploma ou decorar manuais. É sobre a persistência teimosa de testar, errar, ajustar e construir soluções soberanas para o mundo real.*
 
-Alex moderno, agora um engenheiro sênior, caminhou em direção à saída do galpão sob a luz fria do início de noite de Curitiba. Em sua mochila, o velho chip Z80A de 1976 refletia a luz azul dos painéis elétricos ao lado do diário de Alex Senior. O passado e o presente estavam em perfeito sincronismo. O cursor na tela do terminal continuava a piscar, verde e persistente, aguardando a próxima linha de comando que mudaria a realidade física.
+Alex moderno, agora uma engenheira sênior, caminhou em direção à saída do galpão sob a luz fria do início de noite de Curitiba. Em sua mochila, o velho chip Z80A de 1976 refletia a luz azul dos painéis elétricos ao lado do diário de Alex Senior. O passado e o presente estavam em perfeito sincronismo. O cursor na tela do terminal continuava a piscar, verde e persistente, aguardando a próxima linha de comando que mudaria a realidade física.
 
 ---
 
