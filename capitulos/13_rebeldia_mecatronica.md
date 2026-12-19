@@ -102,4 +102,4 @@ Anote a data, as especificações do que descobriu e proponha uma modificação 
 
 ---
 
-*Ir para o próximo capítulo: Apêndice A: Glossário de Mecatrônica e Sociedade ⬇️*
+*Ir para o próximo capítulo: Apêndice A: Glossário de Engenharia e Automação ⬇️*
