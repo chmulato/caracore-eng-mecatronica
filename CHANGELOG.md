@@ -36,16 +36,30 @@ livro <-> loja.
 * **19/12/2026** (`14c3cce`): copy do painel do app sem promessa de PDF
   offline — «Abrir o PDF» abre o site oficial e o leitor mantém o texto
   integral do livro disponível offline.
-* **19/12/2026** (lote local, sem push): a camada de desafios é ligada na PWA
-  — `desafios` e `enciclopedia` entram na whitelist do roteador, `start()`
-  passa a carregar e validar `data/desafios.json`, o menu lateral ganha a
-  entrada «Desafios», e o precache absorve `pages/desafios.html`,
+* **19/12/2026** (lote local, publicado em `63daf40`): a camada de desafios é
+  ligada na PWA — `desafios` e `enciclopedia` entram na whitelist do roteador,
+  `start()` passa a carregar e validar `data/desafios.json`, o menu lateral
+  ganha a entrada «Desafios», e o precache absorve `pages/desafios.html`,
   `pages/enciclopedia.html` e `data/desafios.json` (cache v18 -> v19).
-* **19/12/2026** (lote local, sem push): 15 verbetes do glossário repontados
-  para os capítulos onde o conceito é efetivamente tratado
+* **19/12/2026** (lote local, publicado em `63daf40`): 15 verbetes do glossário
+  repontados para os capítulos onde o conceito é efetivamente tratado
   (`capitulos/14_glossario.md`), com o vínculo dos quizzes de
   `desafios.json` herdando a correção na regeneração; a ponte
   conceito -> capítulo no conector acompanha os novos números.
+* **19/12/2026** (`5681935`): os chips de referência da enciclopédia passam a
+  resolver «Apêndice A/B/C» em link (a mesma régua de «Capítulo N»), e o
+  verbete SLAM ganha o Apêndice B na lista de capítulos; cache v19 -> v20.
+* **19/12/2026** (`6be481a`): o PDF é recompilado com o glossário corrigido e
+  vira o cânone novo — **19.258.658 bytes, 179 páginas, A5, SHA-256
+  `1c078b985d041cc3480a10a157ad8b08ff1d345c4a4a2dedbbe403966c375744`**
+  (`d94f08db…` aposentado); o gate pina os valores novos e `caracore-loja`
+  repina os mesmos em `ba8d954` (cartão, JSON do catálogo, memória).
+
+### Nota de migração de cache (v19 -> v20)
+
+* O cache sobe de `v19` para `v20` (`5681935`) pela mudança nos chips da
+  enciclopédia. Como `SKIP_WAITING` está ativo desde `14c3cce`, a troca se
+  aplica **sem fechar e reabrir**.
 
 ### Nota de migração de cache (v18 -> v19)
 
@@ -74,6 +88,11 @@ livro <-> loja.
 * Par da loja: `caracore-loja` em `9214af4` repinou os mesmos valores do PDF
   no cartão, no JSON do catálogo e na memória da oficina. Sem tags e sem
   releases nos dois repositórios.
+* Série da noite de 19/12: `63daf40` -> `5681935` -> `6be481a` -> o commit
+  deste registro, empurrada em fast-forward para `origin/master`; o Par da
+  loja `ba8d954` também é empurrado. Deploy conferido pelos bytes servidos
+  (`/app/service-worker.js` com `v20` e o PDF em 19.258.658 bytes) com
+  cache-buster. Sem tags e sem releases nos dois repositórios.
 
 ---
 

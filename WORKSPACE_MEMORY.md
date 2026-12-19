@@ -35,15 +35,15 @@ para compreender e transformar o mundo real, não como decoreba.
 
 ## 2. Estado atual
 
-Último marco publicado (registrado no fechamento de 19/12/2026):
+Último marco publicado (registrado no fechamento de 19/12/2026 à noite):
 
-- **Commit:** `14c3cce` — `fix(app): copy do PDF sem promessa de PDF offline no painel do app`
+- **Commit:** `6be481a` — `build(pdf): recompila com o glossario corrigido e repina o gate`; a série do lote é `63daf40` (desafios ligados, glossário repontado, cache v19) -> `5681935` (chips de Apêndice viram link, SLAM com Apêndice B, cache v20) -> este registro
 - **Branch principal:** `master` (remoto alinhado a `chmulato/caracore-eng-mecatronica`)
-- **GitHub Pages:** configurado para publicar a partir de `master:/docs`; build `built` em `14c3cce`, bytes servidos iguais ao blob do commit
-- **Service worker da PWA:** cache `universo-rebeldia:<scope>:v18`, com `SKIP_WAITING` (na primeira troca v17 -> v18, um fechar-e-reabrir)
-- **PDF canônico:** `docs/romance_instrutivo.pdf` — 19.258.596 bytes, 179 páginas, A5, SHA-256 `d94f08dbd8f9a867e86251469c63cf5d9334080233f12f6f85cd9c72bb1eb89d`
-- **Par livro <-> loja:** `caracore-loja` em `9214af4` repinou os mesmos valores (cartão, JSON do catálogo e memória); sem tags nem releases nos dois
-- **Status:** fases 1 a 5 implementadas e publicadas; portão local `tests/test_pwa.py` verde em 17/17
+- **GitHub Pages:** configurado para publicar a partir de `master:/docs`; deploy da série conferido pelos bytes servidos de `/app/service-worker.js` e `/romance_instrutivo.pdf` iguais aos blobs do commit
+- **Service worker da PWA:** cache `universo-rebeldia:<scope>:v20`, com `SKIP_WAITING`; desde o app publicado em `14c3cce`, as trocas de cache se aplicam sem fechar e reabrir
+- **PDF canônico:** `docs/romance_instrutivo.pdf` — 19.258.658 bytes, 179 páginas, A5, SHA-256 `1c078b985d041cc3480a10a157ad8b08ff1d345c4a4a2dedbbe403966c375744` (Apêndice A já impresso com os vínculos de capítulo corrigidos)
+- **Par livro <-> loja:** `caracore-loja` em `ba8d954` repinou os mesmos valores (cartão, JSON do catálogo e memória da oficina); sem tags nem releases nos dois
+- **Status:** fases 1 a 5 implementadas e publicadas; camada de desafios viva (rota, menu, pontuação, emblemas e trilhas) e portão local `tests/test_pwa.py` verde em 17/17
 
 Funcionalidades disponíveis:
 
