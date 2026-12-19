@@ -30,7 +30,7 @@ Cada termo está estruturado em três níveis de profundidade:
 ## 📖 Dicionário de Campo
 
 ### 1. Z80 (⚙️ Hardware)
-* **Capítulos Relacionados:** Cap. 1, Cap. 2, Cap. 4
+* **Capítulos Relacionados:** Cap. 1, Cap. 2, Cap. 3
 * **Definição:** Microprocessador de 8 bits lançado em 1976. Executa instruções lógicas sequenciais básicas.
 * **Analogia:** O cérebro primitivo e obstinado do escriturário de olheiras profundas.
 * **Exemplo Prático:** O processador principal que governou computadores antigos como o TK90X e o circuito de monitoramento mecânico de Milão.
@@ -39,7 +39,7 @@ Cada termo está estruturado em três níveis de profundidade:
 ---
 
 ### 2. Registrador / Register (⚙️ Hardware)
-* **Capítulos Relacionados:** Cap. 2, Cap. 5
+* **Capítulos Relacionados:** Cap. 2, Cap. 4, Cap. 5
 * **Definição:** Pequeno compartimento de armazenamento temporário ultrarrápido integrado diretamente no interior da CPU.
 * **Analogia:** As gavetas de mesa do escriturário da CPU, que guardam apenas um número de cada vez.
 * **Exemplo Prático:** O Acumulador (Reg A) que armazena dados de 8 bits (de 0 a 255) em tempo real durante operações lógicas.
@@ -52,7 +52,7 @@ Cada termo está estruturado em três níveis de profundidade:
 ---
 
 ### 3. Program Counter / PC (🧠 Software)
-* **Capítulos Relacionados:** Cap. 2, Cap. 5
+* **Capítulos Relacionados:** Cap. 4, Cap. 5
 * **Definição:** Registrador especial da CPU que aponta para o endereço da próxima instrução a ser executada no fluxo de memória.
 * **Analogia:** A setinha indicadora ou régua física que guia os olhos do escriturário no manual de instruções do chip.
 * **Exemplo Prático:** Durante um RESET físico, o PC é forçado a pular instantaneamente de volta para o endereço inicial `0000h`.
@@ -79,7 +79,7 @@ Cada termo está estruturado em três níveis de profundidade:
 ---
 
 ### 5. Interrupção / IRQ (🧠 Software / ⚙️ Hardware)
-* **Capítulos Relacionados:** Cap. 5
+* **Capítulos Relacionados:** Cap. 4, Cap. 5
 * **Definição:** Sinal elétrico enviado por um dispositivo de hardware externo que força a CPU a parar temporariamente sua execução.
 * **Analogia:** O telefone vermelho tocando na mesa do escriturário de forma insistente, demandando atenção prioritária.
 * **Exemplo Prático:** O sinal gerado pelo sensor de presença no teclado IBM que interrompe a CPU para ler a tecla pressionada.
@@ -88,7 +88,7 @@ Cada termo está estruturado em três níveis de profundidade:
 ---
 
 ### 6. NMI / Interrupção Não-Mascarável (⚙️ Hardware)
-* **Capítulos Relacionados:** Cap. 5
+* **Capítulos Relacionados:** Cap. 4
 * **Definição:** Um tipo especial de interrupção física de hardware de prioridade absoluta que a CPU não pode ignorar ou desativar.
 * **Analogia:** Um alarme físico de incêndio que obriga o escriturário a sair correndo imediatamente, sem chance de ignorar.
 * **Exemplo Prático:** O sinal do botão de parada de emergência do galpão de Milão que interrompeu o transelevador em 2001.
@@ -106,7 +106,7 @@ Cada termo está estruturado em três níveis de profundidade:
 ---
 
 ### 8. Ponte H (🔌 Eletrônica / ⚙️ Hardware)
-* **Capítulos Relacionados:** Cap. 8
+* **Capítulos Relacionados:** Cap. 13, Apêndice B
 * **Definição:** Circuito chaveado que permite a microcontroladores inverter a polaridade aplicada a motores de corrente contínua.
 * **Analogia:** Um trilho ferroviário com desvios articulados que alteram o sentido em que o trem (a corrente) corre.
 * **Exemplo Prático:** O circuito integrado responsável por comandar o sentido de rotação dos motores nos transelevadores de Milão.
@@ -125,7 +125,7 @@ Cada termo está estruturado em três níveis de profundidade:
 ---
 
 ### 9. PWM / Modulação por Largura de Pulso (🔌 Eletrônica)
-* **Capítulos Relacionados:** Cap. 8
+* **Capítulos Relacionados:** Cap. 13, Apêndice B
 * **Definição:** Técnica que varia a potência de saída variando a proporção de tempo que um sinal elétrico digital passa ligado.
 * **Analogia:** Acender e apagar o interruptor de luz tão rápido que a lâmpada parece estar no estado de "meia luz" estável.
 * **Exemplo Prático:** O controle eletrônico preciso da velocidade das rodas motrizes do robô AMR no galpão de Curitiba.
@@ -139,7 +139,7 @@ Cada termo está estruturado em três níveis de profundidade:
 ---
 
 ### 10. LiDAR (🤖 Robótica Aplicada)
-* **Capítulos Relacionados:** Cap. 6, Cap. 7, Cap. 8
+* **Capítulos Relacionados:** Cap. 1, Cap. 6, Cap. 8
 * **Definição:** Sensor óptico rotativo de distância baseado no tempo de ida e volta (Time of Flight) de feixes de laser infravermelho.
 * **Analogia:** Uma lanterna laser ultrarrápida que calcula distâncias "gritando" pulsos de luz e cronometrando o eco do reflexo.
 * **Exemplo Prático:** O scanner laser no topo do AMR 12 que faz a varredura do corredor B para detectar paletes estacionados.
@@ -148,7 +148,7 @@ Cada termo está estruturado em três níveis de profundidade:
 ---
 
 ### 11. Encoder Óptico (⚙️ Hardware)
-* **Capítulos Relacionados:** Cap. 7, Cap. 8
+* **Capítulos Relacionados:** Cap. 3
 * **Definição:** Sensor óptico acoplado ao eixo de motores que mede velocidade angular contando fendas físicas em um disco giratório.
 * **Analogia:** Um disco quadriculado que gira sob um sensor de luz, contando os pequenos "passos de formiga" das rodas.
 * **Exemplo Prático:** O sensor físico nas rodas do AMR que decide se ele avança com precisão milimétrica ou bate na prateleira.
@@ -157,7 +157,7 @@ Cada termo está estruturado em três níveis de profundidade:
 ---
 
 ### 12. Odometria (🧮 Matemática do Espaço / 🤖 Robótica)
-* **Capítulos Relacionados:** Cap. 7, Cap. 8
+* **Capítulos Relacionados:** Cap. 8
 * **Definição:** A estimativa da distância percorrida pelo veículo calculada integrando no tempo os giros medidos nas rodas.
 * **Analogia:** O ato de estimar a distância caminhada contando passos com um pedômetro no pé do robô.
 * **Exemplo Prático:** O cálculo de posicionamento do robô AMR que acumula pequenos erros causados por derrapagens no piso liso.
@@ -166,7 +166,7 @@ Cada termo está estruturado em três níveis de profundidade:
 ---
 
 ### 13. SLAM / Localização e Mapeamento Simultâneos (🤖 Robótica)
-* **Capítulos Relacionados:** Cap. 7
+* **Capítulos Relacionados:** Cap. 7, Cap. 8
 * **Definição:** Algoritmo de mapeamento que constrói de forma dinâmica o mapa do ambiente enquanto estima a posição do veículo.
 * **Analogia:** Andar de olhos vendados tateando as paredes e desenhando o mapa do quarto na mente à medida que caminha.
 * **Exemplo Prático:** A inteligência do AMR que atualiza o mapa operacional das docas de Curitiba para evitar colisões.
@@ -175,7 +175,7 @@ Cada termo está estruturado em três níveis de profundidade:
 ---
 
 ### 14. Filtro de Kalman (🧮 Matemática do Espaço)
-* **Capítulos Relacionados:** Cap. 7
+* **Capítulos Relacionados:** Cap. 8, Cap. 9
 * **Definição:** Algoritmo estatístico recursivo que funde medições dinâmicas de sensores ruidosos para estimar o estado ideal.
 * **Analogia:** Um navegador prudente que combina uma bússola imprecisa e o número de passos do tripulante para calcular o rumo exato.
 * **Exemplo Prático:** O software que integra os dados do LiDAR com a odometria ruidosa das rodas para manter o robô na rota.
@@ -199,7 +199,7 @@ Cada termo está estruturado em três níveis de profundidade:
 ---
 
 ### 16. 3D Bin Packing (🧮 Matemática do Espaço)
-* **Capítulos Relacionados:** Cap. 6
+* **Capítulos Relacionados:** Cap. 6, Cap. 10
 * **Definição:** Algoritmo combinatório focado em organizar de forma ótima caixas tridimensionais de tamanhos variados em contêineres.
 * **Analogia:** A arte mecânica de empilhar perfeitamente malas e mochilas no porta-malas de um carro de viagem.
 * **Exemplo Prático:** O algoritmo First Fit que resolveu o empilhamento das autopeças da Fiat na crise de estocagem de Milão.
@@ -214,7 +214,7 @@ Cada termo está estruturado em três níveis de profundidade:
 ---
 
 ### 17. ROS 2 / Robot Operating System (🧠 Software)
-* **Capítulos Relacionados:** Cap. 5, Cap. 8
+* **Capítulos Relacionados:** Cap. 9
 * **Definição:** Middleware estruturado para gerenciar a troca distribuída de tópicos de comunicação e serviços em sistemas robóticos.
 * **Analogia:** A rede de tubulações e rádios que liga os diferentes operadores de uma grande fábrica conectada.
 * **Exemplo Prático:** O software central do robô AMR que recebe dados LiDAR e envia comandos de movimento para as rodas.
@@ -223,7 +223,7 @@ Cada termo está estruturado em três níveis de profundidade:
 ---
 
 ### 18. Nós / Nodes (🧠 Software)
-* **Capítulos Relacionados:** Cap. 5, Cap. 8
+* **Capítulos Relacionados:** Cap. 9
 * **Definição:** Processos independentes especializados que processam dados de sensores e comandam atuadores na rede ROS 2.
 * **Analogia:** Diferentes operários especializados em uma equipe: um mede com laser, outro decide a rota, outro dirige as rodas.
 * **Exemplo Prático:** O nó de navegação do AMR comunicando-se em milissegundos com o nó de controle de velocidade das rodas.

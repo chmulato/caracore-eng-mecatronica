@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 STATE_KEY = "universo-rebeldia-state-v1"
 # Pino do gate: mudar app/** ou docs/app/** exige subir CACHE_NAME no service
 # worker e este pino no mesmo commit, ou os clientes ficam com cache velho.
-CACHE_VERSION = "v18"
+CACHE_VERSION = "v19"
 
 
 class QuietHandler(SimpleHTTPRequestHandler):
@@ -209,8 +209,11 @@ class JourneyTests(unittest.TestCase):
             "async () => (await UniverseDB.getProject('legacy')).missionId"
         ))
         self.open("#/desafios")
-        expect(self.page.locator("#journey-resume")).to_be_visible()
-        expect(self.page.locator('.primary-nav a[href="#/desafios"]')).to_have_count(0)
+        expect(self.page.locator("#score-rank")).to_be_visible()
+        expect(self.page.locator("#challenge-tracks .challenge-track")).to_have_count(5)
+        expect(self.page.locator("#badge-list .badge-item")).to_have_count(6)
+        expect(self.page.locator(".primary-nav a[href=\"#/desafios\"]")).to_have_count(1)
+        expect(self.page.locator("#challenge-list .challenge-item").first).to_be_visible()
 
     def test_storage_failures_are_explicit(self):
         self.open("#/refletir?c=01_cascavel_z80")

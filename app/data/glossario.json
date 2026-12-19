@@ -8,7 +8,7 @@
     "chapters": [
       "Cap. 1",
       "Cap. 2",
-      "Cap. 4"
+      "Cap. 3"
     ],
     "related": [
       "registrador-register",
@@ -23,6 +23,7 @@
     "example": "O Acumulador (Reg A) que armazena dados de 8 bits (de 0 a 255) em tempo real durante operações lógicas.",
     "chapters": [
       "Cap. 2",
+      "Cap. 4",
       "Cap. 5"
     ],
     "related": [
@@ -37,7 +38,7 @@
     "analogy": "A setinha indicadora ou régua física que guia os olhos do escriturário no manual de instruções do chip.",
     "example": "Durante um RESET físico, o PC é forçado a pular instantaneamente de volta para o endereço inicial `0000h`.",
     "chapters": [
-      "Cap. 2",
+      "Cap. 4",
       "Cap. 5"
     ],
     "related": [
@@ -67,6 +68,7 @@
     "analogy": "O telefone vermelho tocando na mesa do escriturário de forma insistente, demandando atenção prioritária.",
     "example": "O sinal gerado pelo sensor de presença no teclado IBM que interrompe a CPU para ler a tecla pressionada.",
     "chapters": [
+      "Cap. 4",
       "Cap. 5"
     ],
     "related": [
@@ -82,7 +84,7 @@
     "analogy": "Um alarme físico de incêndio que obriga o escriturário a sair correndo imediatamente, sem chance de ignorar.",
     "example": "O sinal do botão de parada de emergência do galpão de Milão que interrompeu o transelevador em 2001.",
     "chapters": [
-      "Cap. 5"
+      "Cap. 4"
     ],
     "related": [
       "interrupcao-irq"
@@ -108,7 +110,8 @@
     "analogy": "Um trilho ferroviário com desvios articulados que alteram o sentido em que o trem (a corrente) corre.",
     "example": "O circuito integrado responsável por comandar o sentido de rotação dos motores nos transelevadores de Milão.",
     "chapters": [
-      "Cap. 8"
+      "Cap. 13",
+      "Apêndice B"
     ],
     "related": [
       "pwm-modulacao-por-largura-de-pulso"
@@ -121,7 +124,8 @@
     "analogy": "Acender e apagar o interruptor de luz tão rápido que a lâmpada parece estar no estado de \"meia luz\" estável.",
     "example": "O controle eletrônico preciso da velocidade das rodas motrizes do robô AMR no galpão de Curitiba.",
     "chapters": [
-      "Cap. 8"
+      "Cap. 13",
+      "Apêndice B"
     ],
     "related": [
       "ponte-h"
@@ -134,8 +138,8 @@
     "analogy": "Uma lanterna laser ultrarrápida que calcula distâncias \"gritando\" pulsos de luz e cronometrando o eco do reflexo.",
     "example": "O scanner laser no topo do AMR 12 que faz a varredura do corredor B para detectar paletes estacionados.",
     "chapters": [
+      "Cap. 1",
       "Cap. 6",
-      "Cap. 7",
       "Cap. 8"
     ],
     "related": [
@@ -149,8 +153,7 @@
     "analogy": "Um disco quadriculado que gira sob um sensor de luz, contando os pequenos \"passos de formiga\" das rodas.",
     "example": "O sensor físico nas rodas do AMR que decide se ele avança com precisão milimétrica ou bate na prateleira.",
     "chapters": [
-      "Cap. 7",
-      "Cap. 8"
+      "Cap. 3"
     ],
     "related": [
       "odometria"
@@ -163,7 +166,6 @@
     "analogy": "O ato de estimar a distância caminhada contando passos com um pedômetro no pé do robô.",
     "example": "O cálculo de posicionamento do robô AMR que acumula pequenos erros causados por derrapagens no piso liso.",
     "chapters": [
-      "Cap. 7",
       "Cap. 8"
     ],
     "related": [
@@ -178,7 +180,8 @@
     "analogy": "Andar de olhos vendados tateando as paredes e desenhando o mapa do quarto na mente à medida que caminha.",
     "example": "A inteligência do AMR que atualiza o mapa operacional das docas de Curitiba para evitar colisões.",
     "chapters": [
-      "Cap. 7"
+      "Cap. 7",
+      "Cap. 8"
     ],
     "related": [
       "lidar",
@@ -192,7 +195,8 @@
     "analogy": "Um navegador prudente que combina uma bússola imprecisa e o número de passos do tripulante para calcular o rumo exato.",
     "example": "O software que integra os dados do LiDAR com a odometria ruidosa das rodas para manter o robô na rota.",
     "chapters": [
-      "Cap. 7"
+      "Cap. 8",
+      "Cap. 9"
     ],
     "related": [
       "odometria",
@@ -219,7 +223,8 @@
     "analogy": "A arte mecânica de empilhar perfeitamente malas e mochilas no porta-malas de um carro de viagem.",
     "example": "O algoritmo First Fit que resolveu o empilhamento das autopeças da Fiat na crise de estocagem de Milão.",
     "chapters": [
-      "Cap. 6"
+      "Cap. 6",
+      "Cap. 10"
     ],
     "related": [
       "matriz-booleana-de-ocupacao"
@@ -232,8 +237,7 @@
     "analogy": "A rede de tubulações e rádios que liga os diferentes operadores de uma grande fábrica conectada.",
     "example": "O software central do robô AMR que recebe dados LiDAR e envia comandos de movimento para as rodas.",
     "chapters": [
-      "Cap. 5",
-      "Cap. 8"
+      "Cap. 9"
     ],
     "related": [
       "nos-nodes"
@@ -246,8 +250,7 @@
     "analogy": "Diferentes operários especializados em uma equipe: um mede com laser, outro decide a rota, outro dirige as rodas.",
     "example": "O nó de navegação do AMR comunicando-se em milissegundos com o nó de controle de velocidade das rodas.",
     "chapters": [
-      "Cap. 5",
-      "Cap. 8"
+      "Cap. 9"
     ],
     "related": [
       "ros-2-robot-operating-system"

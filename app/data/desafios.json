@@ -136,8 +136,8 @@
       ],
       "answer": 0,
       "explanation": "Program Counter / PC: Registrador especial da CPU que aponta para o endereço da próxima instrução a ser executada no fluxo de memória. A setinha indicadora ou régua física que guia os olhos do escriturário no manual de instruções do chip.",
-      "chapterId": "02_anatomia_z80",
-      "chapterTitle": "Capítulo 2: A Anatomia do Z80",
+      "chapterId": "04_saudacao_tres_dedos",
+      "chapterTitle": "Capítulo 4: A Saudação de Três Dedos no Magazzino",
       "points": 5
     },
     {
@@ -156,8 +156,8 @@
       ],
       "answer": 0,
       "explanation": "Program Counter / PC: Registrador especial da CPU que aponta para o endereço da próxima instrução a ser executada no fluxo de memória.",
-      "chapterId": "02_anatomia_z80",
-      "chapterTitle": "Capítulo 2: A Anatomia do Z80",
+      "chapterId": "04_saudacao_tres_dedos",
+      "chapterTitle": "Capítulo 4: A Saudação de Três Dedos no Magazzino",
       "points": 5
     },
     {
@@ -176,8 +176,8 @@
       ],
       "answer": 0,
       "explanation": "Program Counter / PC: Registrador especial da CPU que aponta para o endereço da próxima instrução a ser executada no fluxo de memória.",
-      "chapterId": "02_anatomia_z80",
-      "chapterTitle": "Capítulo 2: A Anatomia do Z80",
+      "chapterId": "04_saudacao_tres_dedos",
+      "chapterTitle": "Capítulo 4: A Saudação de Três Dedos no Magazzino",
       "points": 10
     },
     {
@@ -256,8 +256,8 @@
       ],
       "answer": 0,
       "explanation": "Interrupção / IRQ: Sinal elétrico enviado por um dispositivo de hardware externo que força a CPU a parar temporariamente sua execução. O telefone vermelho tocando na mesa do escriturário de forma insistente, demandando atenção prioritária.",
-      "chapterId": "05_sistemas_raiz",
-      "chapterTitle": "Capítulo 5: Sistemas Operacionais Raiz",
+      "chapterId": "04_saudacao_tres_dedos",
+      "chapterTitle": "Capítulo 4: A Saudação de Três Dedos no Magazzino",
       "points": 5
     },
     {
@@ -276,8 +276,8 @@
       ],
       "answer": 0,
       "explanation": "Interrupção / IRQ: Sinal elétrico enviado por um dispositivo de hardware externo que força a CPU a parar temporariamente sua execução.",
-      "chapterId": "05_sistemas_raiz",
-      "chapterTitle": "Capítulo 5: Sistemas Operacionais Raiz",
+      "chapterId": "04_saudacao_tres_dedos",
+      "chapterTitle": "Capítulo 4: A Saudação de Três Dedos no Magazzino",
       "points": 5
     },
     {
@@ -296,8 +296,8 @@
       ],
       "answer": 0,
       "explanation": "Interrupção / IRQ: Sinal elétrico enviado por um dispositivo de hardware externo que força a CPU a parar temporariamente sua execução.",
-      "chapterId": "05_sistemas_raiz",
-      "chapterTitle": "Capítulo 5: Sistemas Operacionais Raiz",
+      "chapterId": "04_saudacao_tres_dedos",
+      "chapterTitle": "Capítulo 4: A Saudação de Três Dedos no Magazzino",
       "points": 10
     },
     {
@@ -316,8 +316,8 @@
       ],
       "answer": 1,
       "explanation": "NMI / Interrupção Não-Mascarável: Um tipo especial de interrupção física de hardware de prioridade absoluta que a CPU não pode ignorar ou desativar. Um alarme físico de incêndio que obriga o escriturário a sair correndo imediatamente, sem chance de ignorar.",
-      "chapterId": "05_sistemas_raiz",
-      "chapterTitle": "Capítulo 5: Sistemas Operacionais Raiz",
+      "chapterId": "04_saudacao_tres_dedos",
+      "chapterTitle": "Capítulo 4: A Saudação de Três Dedos no Magazzino",
       "points": 5
     },
     {
@@ -336,8 +336,8 @@
       ],
       "answer": 1,
       "explanation": "NMI / Interrupção Não-Mascarável: Um tipo especial de interrupção física de hardware de prioridade absoluta que a CPU não pode ignorar ou desativar.",
-      "chapterId": "05_sistemas_raiz",
-      "chapterTitle": "Capítulo 5: Sistemas Operacionais Raiz",
+      "chapterId": "04_saudacao_tres_dedos",
+      "chapterTitle": "Capítulo 4: A Saudação de Três Dedos no Magazzino",
       "points": 5
     },
     {
@@ -356,8 +356,8 @@
       ],
       "answer": 1,
       "explanation": "NMI / Interrupção Não-Mascarável: Um tipo especial de interrupção física de hardware de prioridade absoluta que a CPU não pode ignorar ou desativar.",
-      "chapterId": "05_sistemas_raiz",
-      "chapterTitle": "Capítulo 5: Sistemas Operacionais Raiz",
+      "chapterId": "04_saudacao_tres_dedos",
+      "chapterTitle": "Capítulo 4: A Saudação de Três Dedos no Magazzino",
       "points": 10
     },
     {
@@ -436,8 +436,8 @@
       ],
       "answer": 1,
       "explanation": "Ponte H: Circuito chaveado que permite a microcontroladores inverter a polaridade aplicada a motores de corrente contínua. Um trilho ferroviário com desvios articulados que alteram o sentido em que o trem (a corrente) corre.",
-      "chapterId": "08_cerebro_do_robo",
-      "chapterTitle": "Capítulo 8: O Cérebro do Robô",
+      "chapterId": "13_rebeldia_mecatronica",
+      "chapterTitle": "Capítulo 13: A Rebeldia da Mecatrônica",
       "points": 5
     },
     {
@@ -456,8 +456,8 @@
       ],
       "answer": 1,
       "explanation": "Ponte H: Circuito chaveado que permite a microcontroladores inverter a polaridade aplicada a motores de corrente contínua.",
-      "chapterId": "08_cerebro_do_robo",
-      "chapterTitle": "Capítulo 8: O Cérebro do Robô",
+      "chapterId": "13_rebeldia_mecatronica",
+      "chapterTitle": "Capítulo 13: A Rebeldia da Mecatrônica",
       "points": 5
     },
     {
@@ -476,8 +476,8 @@
       ],
       "answer": 1,
       "explanation": "Ponte H: Circuito chaveado que permite a microcontroladores inverter a polaridade aplicada a motores de corrente contínua.",
-      "chapterId": "08_cerebro_do_robo",
-      "chapterTitle": "Capítulo 8: O Cérebro do Robô",
+      "chapterId": "13_rebeldia_mecatronica",
+      "chapterTitle": "Capítulo 13: A Rebeldia da Mecatrônica",
       "points": 10
     },
     {
@@ -496,8 +496,8 @@
       ],
       "answer": 3,
       "explanation": "PWM / Modulação por Largura de Pulso: Técnica que varia a potência de saída variando a proporção de tempo que um sinal elétrico digital passa ligado. Acender e apagar o interruptor de luz tão rápido que a lâmpada parece estar no estado de \"meia luz\" estável.",
-      "chapterId": "08_cerebro_do_robo",
-      "chapterTitle": "Capítulo 8: O Cérebro do Robô",
+      "chapterId": "13_rebeldia_mecatronica",
+      "chapterTitle": "Capítulo 13: A Rebeldia da Mecatrônica",
       "points": 5
     },
     {
@@ -516,8 +516,8 @@
       ],
       "answer": 3,
       "explanation": "PWM / Modulação por Largura de Pulso: Técnica que varia a potência de saída variando a proporção de tempo que um sinal elétrico digital passa ligado.",
-      "chapterId": "08_cerebro_do_robo",
-      "chapterTitle": "Capítulo 8: O Cérebro do Robô",
+      "chapterId": "13_rebeldia_mecatronica",
+      "chapterTitle": "Capítulo 13: A Rebeldia da Mecatrônica",
       "points": 5
     },
     {
@@ -536,8 +536,8 @@
       ],
       "answer": 3,
       "explanation": "PWM / Modulação por Largura de Pulso: Técnica que varia a potência de saída variando a proporção de tempo que um sinal elétrico digital passa ligado.",
-      "chapterId": "08_cerebro_do_robo",
-      "chapterTitle": "Capítulo 8: O Cérebro do Robô",
+      "chapterId": "13_rebeldia_mecatronica",
+      "chapterTitle": "Capítulo 13: A Rebeldia da Mecatrônica",
       "points": 10
     },
     {
@@ -556,8 +556,8 @@
       ],
       "answer": 0,
       "explanation": "LiDAR: Sensor óptico rotativo de distância baseado no tempo de ida e volta (Time of Flight) de feixes de laser infravermelho. Uma lanterna laser ultrarrápida que calcula distâncias \"gritando\" pulsos de luz e cronometrando o eco do reflexo.",
-      "chapterId": "06_matematica_do_espaco",
-      "chapterTitle": "Capítulo 6: A Matemática do Espaço",
+      "chapterId": "01_cascavel_z80",
+      "chapterTitle": "Capítulo 1: O Menino e a Caixa Preta",
       "points": 5
     },
     {
@@ -576,8 +576,8 @@
       ],
       "answer": 0,
       "explanation": "LiDAR: Sensor óptico rotativo de distância baseado no tempo de ida e volta (Time of Flight) de feixes de laser infravermelho.",
-      "chapterId": "06_matematica_do_espaco",
-      "chapterTitle": "Capítulo 6: A Matemática do Espaço",
+      "chapterId": "01_cascavel_z80",
+      "chapterTitle": "Capítulo 1: O Menino e a Caixa Preta",
       "points": 5
     },
     {
@@ -596,8 +596,8 @@
       ],
       "answer": 0,
       "explanation": "LiDAR: Sensor óptico rotativo de distância baseado no tempo de ida e volta (Time of Flight) de feixes de laser infravermelho.",
-      "chapterId": "06_matematica_do_espaco",
-      "chapterTitle": "Capítulo 6: A Matemática do Espaço",
+      "chapterId": "01_cascavel_z80",
+      "chapterTitle": "Capítulo 1: O Menino e a Caixa Preta",
       "points": 10
     },
     {
@@ -616,8 +616,8 @@
       ],
       "answer": 0,
       "explanation": "Encoder Óptico: Sensor óptico acoplado ao eixo de motores que mede velocidade angular contando fendas físicas em um disco giratório. Um disco quadriculado que gira sob um sensor de luz, contando os pequenos \"passos de formiga\" das rodas.",
-      "chapterId": "07_formigas_eletricas",
-      "chapterTitle": "Capítulo 7: As Formigas Elétricas",
+      "chapterId": "03_logica_do_bit",
+      "chapterTitle": "Capítulo 3: A Lógica do Bit",
       "points": 5
     },
     {
@@ -636,8 +636,8 @@
       ],
       "answer": 0,
       "explanation": "Encoder Óptico: Sensor óptico acoplado ao eixo de motores que mede velocidade angular contando fendas físicas em um disco giratório.",
-      "chapterId": "07_formigas_eletricas",
-      "chapterTitle": "Capítulo 7: As Formigas Elétricas",
+      "chapterId": "03_logica_do_bit",
+      "chapterTitle": "Capítulo 3: A Lógica do Bit",
       "points": 5
     },
     {
@@ -656,8 +656,8 @@
       ],
       "answer": 0,
       "explanation": "Encoder Óptico: Sensor óptico acoplado ao eixo de motores que mede velocidade angular contando fendas físicas em um disco giratório.",
-      "chapterId": "07_formigas_eletricas",
-      "chapterTitle": "Capítulo 7: As Formigas Elétricas",
+      "chapterId": "03_logica_do_bit",
+      "chapterTitle": "Capítulo 3: A Lógica do Bit",
       "points": 10
     },
     {
@@ -676,8 +676,8 @@
       ],
       "answer": 2,
       "explanation": "Odometria: A estimativa da distância percorrida pelo veículo calculada integrando no tempo os giros medidos nas rodas. O ato de estimar a distância caminhada contando passos com um pedômetro no pé do robô.",
-      "chapterId": "07_formigas_eletricas",
-      "chapterTitle": "Capítulo 7: As Formigas Elétricas",
+      "chapterId": "08_cerebro_do_robo",
+      "chapterTitle": "Capítulo 8: O Cérebro do Robô",
       "points": 5
     },
     {
@@ -696,8 +696,8 @@
       ],
       "answer": 2,
       "explanation": "Odometria: A estimativa da distância percorrida pelo veículo calculada integrando no tempo os giros medidos nas rodas.",
-      "chapterId": "07_formigas_eletricas",
-      "chapterTitle": "Capítulo 7: As Formigas Elétricas",
+      "chapterId": "08_cerebro_do_robo",
+      "chapterTitle": "Capítulo 8: O Cérebro do Robô",
       "points": 5
     },
     {
@@ -716,8 +716,8 @@
       ],
       "answer": 2,
       "explanation": "Odometria: A estimativa da distância percorrida pelo veículo calculada integrando no tempo os giros medidos nas rodas.",
-      "chapterId": "07_formigas_eletricas",
-      "chapterTitle": "Capítulo 7: As Formigas Elétricas",
+      "chapterId": "08_cerebro_do_robo",
+      "chapterTitle": "Capítulo 8: O Cérebro do Robô",
       "points": 10
     },
     {
@@ -796,8 +796,8 @@
       ],
       "answer": 0,
       "explanation": "Filtro de Kalman: Algoritmo estatístico recursivo que funde medições dinâmicas de sensores ruidosos para estimar o estado ideal. Um navegador prudente que combina uma bússola imprecisa e o número de passos do tripulante para calcular o rumo exato.",
-      "chapterId": "07_formigas_eletricas",
-      "chapterTitle": "Capítulo 7: As Formigas Elétricas",
+      "chapterId": "08_cerebro_do_robo",
+      "chapterTitle": "Capítulo 8: O Cérebro do Robô",
       "points": 5
     },
     {
@@ -816,8 +816,8 @@
       ],
       "answer": 0,
       "explanation": "Filtro de Kalman: Algoritmo estatístico recursivo que funde medições dinâmicas de sensores ruidosos para estimar o estado ideal.",
-      "chapterId": "07_formigas_eletricas",
-      "chapterTitle": "Capítulo 7: As Formigas Elétricas",
+      "chapterId": "08_cerebro_do_robo",
+      "chapterTitle": "Capítulo 8: O Cérebro do Robô",
       "points": 5
     },
     {
@@ -836,8 +836,8 @@
       ],
       "answer": 0,
       "explanation": "Filtro de Kalman: Algoritmo estatístico recursivo que funde medições dinâmicas de sensores ruidosos para estimar o estado ideal.",
-      "chapterId": "07_formigas_eletricas",
-      "chapterTitle": "Capítulo 7: As Formigas Elétricas",
+      "chapterId": "08_cerebro_do_robo",
+      "chapterTitle": "Capítulo 8: O Cérebro do Robô",
       "points": 10
     },
     {
@@ -976,8 +976,8 @@
       ],
       "answer": 2,
       "explanation": "ROS 2 / Robot Operating System: Middleware estruturado para gerenciar a troca distribuída de tópicos de comunicação e serviços em sistemas robóticos. A rede de tubulações e rádios que liga os diferentes operadores de uma grande fábrica conectada.",
-      "chapterId": "05_sistemas_raiz",
-      "chapterTitle": "Capítulo 5: Sistemas Operacionais Raiz",
+      "chapterId": "09_pilha_de_codigo",
+      "chapterTitle": "Capítulo 9: A Pilha de Código Moderna",
       "points": 5
     },
     {
@@ -996,8 +996,8 @@
       ],
       "answer": 2,
       "explanation": "ROS 2 / Robot Operating System: Middleware estruturado para gerenciar a troca distribuída de tópicos de comunicação e serviços em sistemas robóticos.",
-      "chapterId": "05_sistemas_raiz",
-      "chapterTitle": "Capítulo 5: Sistemas Operacionais Raiz",
+      "chapterId": "09_pilha_de_codigo",
+      "chapterTitle": "Capítulo 9: A Pilha de Código Moderna",
       "points": 5
     },
     {
@@ -1016,8 +1016,8 @@
       ],
       "answer": 2,
       "explanation": "ROS 2 / Robot Operating System: Middleware estruturado para gerenciar a troca distribuída de tópicos de comunicação e serviços em sistemas robóticos.",
-      "chapterId": "05_sistemas_raiz",
-      "chapterTitle": "Capítulo 5: Sistemas Operacionais Raiz",
+      "chapterId": "09_pilha_de_codigo",
+      "chapterTitle": "Capítulo 9: A Pilha de Código Moderna",
       "points": 10
     },
     {
@@ -1036,8 +1036,8 @@
       ],
       "answer": 2,
       "explanation": "Nós / Nodes: Processos independentes especializados que processam dados de sensores e comandam atuadores na rede ROS 2. Diferentes operários especializados em uma equipe: um mede com laser, outro decide a rota, outro dirige as rodas.",
-      "chapterId": "05_sistemas_raiz",
-      "chapterTitle": "Capítulo 5: Sistemas Operacionais Raiz",
+      "chapterId": "09_pilha_de_codigo",
+      "chapterTitle": "Capítulo 9: A Pilha de Código Moderna",
       "points": 5
     },
     {
@@ -1056,8 +1056,8 @@
       ],
       "answer": 2,
       "explanation": "Nós / Nodes: Processos independentes especializados que processam dados de sensores e comandam atuadores na rede ROS 2.",
-      "chapterId": "05_sistemas_raiz",
-      "chapterTitle": "Capítulo 5: Sistemas Operacionais Raiz",
+      "chapterId": "09_pilha_de_codigo",
+      "chapterTitle": "Capítulo 9: A Pilha de Código Moderna",
       "points": 5
     },
     {
@@ -1076,8 +1076,8 @@
       ],
       "answer": 2,
       "explanation": "Nós / Nodes: Processos independentes especializados que processam dados de sensores e comandam atuadores na rede ROS 2.",
-      "chapterId": "05_sistemas_raiz",
-      "chapterTitle": "Capítulo 5: Sistemas Operacionais Raiz",
+      "chapterId": "09_pilha_de_codigo",
+      "chapterTitle": "Capítulo 9: A Pilha de Código Moderna",
       "points": 10
     }
   ],

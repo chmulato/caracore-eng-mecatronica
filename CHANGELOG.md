@@ -36,6 +36,23 @@ livro <-> loja.
 * **19/12/2026** (`14c3cce`): copy do painel do app sem promessa de PDF
   offline — «Abrir o PDF» abre o site oficial e o leitor mantém o texto
   integral do livro disponível offline.
+* **19/12/2026** (lote local, sem push): a camada de desafios é ligada na PWA
+  — `desafios` e `enciclopedia` entram na whitelist do roteador, `start()`
+  passa a carregar e validar `data/desafios.json`, o menu lateral ganha a
+  entrada «Desafios», e o precache absorve `pages/desafios.html`,
+  `pages/enciclopedia.html` e `data/desafios.json` (cache v18 -> v19).
+* **19/12/2026** (lote local, sem push): 15 verbetes do glossário repontados
+  para os capítulos onde o conceito é efetivamente tratado
+  (`capitulos/14_glossario.md`), com o vínculo dos quizzes de
+  `desafios.json` herdando a correção na regeneração; a ponte
+  conceito -> capítulo no conector acompanha os novos números.
+
+### Nota de migração de cache (v18 -> v19)
+
+* O cache sobe de `v18` para `v19` (lote local de 19/12/2026). O
+  `app.js` publicado em `14c3cce` já dispara `SKIP_WAITING`, então esta troca
+  se aplica **sem fechar e reabrir**: o worker em espera assume e as telas
+  novas passam a vir do cache renovado no primeiro acesso online seguinte.
 
 ### Nota de migração de cache (v17 -> v18)
 

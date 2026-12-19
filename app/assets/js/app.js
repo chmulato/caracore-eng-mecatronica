@@ -233,7 +233,7 @@
     const [routePart, queryPart = ""] = raw.split("?");
     const params = new URLSearchParams(queryPart);
     return {
-      page: ["livro", "refletir", "conectar", "laboratorio", "configuracoes"].includes(routePart)
+      page: ["livro", "refletir", "conectar", "enciclopedia", "desafios", "laboratorio", "configuracoes"].includes(routePart)
         ? routePart
         : "dashboard",
       chapter: params.get("c") || "",
@@ -1449,6 +1449,14 @@
         throw new Error("Os conceitos do livro possuem um formato inválido.");
       }
       glossary = glossaryData;
+      const challengesResponse = await fetch("data/desafios.json");
+      if (!challengesResponse.ok) throw new Error("Falha ao carregar os desafios do livro.");
+      const challengeFile = await challengesResponse.json();
+      if (!["questions", "missions", "tracks", "levels", "badges"].every((key) => Array.isArray(challengeFile[key]))
+        || typeof challengeFile.totalPoints !== "number") {
+        throw new Error("Os desafios do livro possuem um formato inválido.");
+      }
+      challengeData = challengeFile;
       window.addEventListener("hashchange", renderRoute);
       document.querySelector("#global-search").addEventListener("submit", runGlobalSearch);
       searchInput.addEventListener("input", () => {
