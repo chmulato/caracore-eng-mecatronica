@@ -166,7 +166,7 @@ Cada termo está estruturado em três níveis de profundidade:
 ---
 
 ### 13. SLAM / Localização e Mapeamento Simultâneos (🤖 Robótica)
-* **Capítulos Relacionados:** Cap. 7, Cap. 8
+* **Capítulos Relacionados:** Cap. 7, Cap. 8, Apêndice B
 * **Definição:** Algoritmo de mapeamento que constrói de forma dinâmica o mapa do ambiente enquanto estima a posição do veículo.
 * **Analogia:** Andar de olhos vendados tateando as paredes e desenhando o mapa do quarto na mente à medida que caminha.
 * **Exemplo Prático:** A inteligência do AMR que atualiza o mapa operacional das docas de Curitiba para evitar colisões.

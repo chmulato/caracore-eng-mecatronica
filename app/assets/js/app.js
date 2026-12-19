@@ -465,10 +465,13 @@
   }
 
   function chapterReferenceLink(reference) {
+    const appendix = reference.match(/ap[êe]ndice\s+([a-c])\b/i);
     const match = reference.match(/(\d+)/);
-    const chapter = match
-      ? chapters.find((item) => new RegExp(`^Capítulo\\s+${Number(match[1])}\\s*:`).test(item.title))
-      : null;
+    const chapter = appendix
+      ? chapters.find((item) => new RegExp(`^Ap[êe]ndice ${appendix[1].toUpperCase()}:`, "i").test(item.title))
+      : match
+        ? chapters.find((item) => new RegExp(`^Capítulo\\s+${Number(match[1])}\\s*:`).test(item.title))
+        : null;
     return chapter
       ? `<a class="reference-chip" href="#/livro?c=${encodeURIComponent(chapter.id)}">${escapeHtml(reference)}</a>`
       : `<span class="reference-chip">${escapeHtml(reference)}</span>`;
