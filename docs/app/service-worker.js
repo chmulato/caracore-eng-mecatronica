@@ -1,5 +1,5 @@
 const CACHE_PREFIX = `universo-rebeldia:${self.registration.scope}:`;
-const CACHE_NAME = `${CACHE_PREFIX}v17`;
+const CACHE_NAME = `${CACHE_PREFIX}v18`;
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -34,6 +34,10 @@ self.addEventListener("activate", (event) => {
 });
 
 self.addEventListener("message", (event) => {
+  if (event.data?.type === "SKIP_WAITING") {
+    self.skipWaiting();
+    return;
+  }
   if (event.data?.type === "CHECK_OFFLINE") {
     event.waitUntil((async () => {
       const cache = await caches.open(CACHE_NAME);

@@ -18,6 +18,9 @@ from playwright.sync_api import expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 STATE_KEY = "universo-rebeldia-state-v1"
+# Pino do gate: mudar app/** ou docs/app/** exige subir CACHE_NAME no service
+# worker e este pino no mesmo commit, ou os clientes ficam com cache velho.
+CACHE_VERSION = "v18"
 
 
 class QuietHandler(SimpleHTTPRequestHandler):
@@ -293,8 +296,8 @@ class JourneyTests(unittest.TestCase):
             "Pronto para usar offline", timeout=20000
         )
         names = self.page.evaluate("() => caches.keys()")
-        self.assertTrue(any("/app/:v17" in name and "/docs/" not in name for name in names))
-        self.assertTrue(any("/docs/app/:v17" in name for name in names))
+        self.assertTrue(any(f"/app/:{CACHE_VERSION}" in name and "/docs/" not in name for name in names))
+        self.assertTrue(any(f"/docs/app/:{CACHE_VERSION}" in name for name in names))
         self.context.set_offline(True)
         self.open("#/livro?c=01_cascavel_z80", published=True)
         expect(self.page.locator("#chapter-body")).to_contain_text("Z80")
@@ -350,6 +353,26 @@ class LinkIntegrityTests(unittest.TestCase):
             hashlib.sha256(pdf).hexdigest(),
         )
         self.assertEqual(b"179", re.findall(rb"/Count\s+(\d+)", pdf)[-1])
+
+
+class ServiceWorkerVersionTests(unittest.TestCase):
+    def test_cache_version_is_pinned_in_both_service_workers(self):
+        pattern = re.compile(r"CACHE_NAME = `\$\{CACHE_PREFIX\}(v\d+)`")
+        for rel in ("app/service-worker.js", "docs/app/service-worker.js"):
+            text = (ROOT / rel).read_text(encoding="utf-8")
+            match = pattern.search(text)
+            self.assertIsNotNone(match, f"{rel} sem CACHE_NAME versionado")
+            self.assertEqual(CACHE_VERSION, match.group(1), rel)
+
+    def test_skip_waiting_contract_is_present_in_both_surfaces(self):
+        for rel in ("app/service-worker.js", "docs/app/service-worker.js"):
+            text = (ROOT / rel).read_text(encoding="utf-8")
+            self.assertIn('event.data?.type === "SKIP_WAITING"', text, rel)
+            self.assertIn("self.skipWaiting()", text, rel)
+        for rel in ("app/assets/js/app.js", "docs/app/assets/js/app.js"):
+            text = (ROOT / rel).read_text(encoding="utf-8")
+            self.assertIn('postMessage({ type: "SKIP_WAITING" })', text, rel)
+            self.assertIn("controllerchange", text, rel)
 
 
 class CharacterGalleryTests(unittest.TestCase):

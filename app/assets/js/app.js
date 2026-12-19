@@ -1514,14 +1514,14 @@
     const checkOffline = () => navigator.serviceWorker.controller?.postMessage({ type: "CHECK_OFFLINE" });
     navigator.serviceWorker.addEventListener("controllerchange", checkOffline);
     navigator.serviceWorker.register("service-worker.js").then((registration) => {
-      const noticeUpdate = () => {
+      const applyUpdate = () => {
         if (registration.waiting && navigator.serviceWorker.controller) {
-          showToast("Atualização disponível. Feche todas as abas do aplicativo e reabra.");
+          registration.waiting.postMessage({ type: "SKIP_WAITING" });
         }
       };
-      noticeUpdate();
+      applyUpdate();
       registration.addEventListener("updatefound", () => {
-        registration.installing?.addEventListener("statechange", noticeUpdate);
+        registration.installing?.addEventListener("statechange", applyUpdate);
       });
       return navigator.serviceWorker.ready;
     }).then(checkOffline).catch((error) => {
