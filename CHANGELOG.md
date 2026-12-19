@@ -12,6 +12,54 @@ O projeto reúne duas frentes:
 
 ---
 
+## [Não lançado] - 2026-12-19
+
+Fechamento da operação «A Rebeldia da Mecatrônica» e sincronização do par
+livro <-> loja.
+
+### Alterado
+
+* **12/12/2026** (`22c1054`, `462e8bf`, `8bf8205`): varredura de gênero canônico
+  de Alex no site e no app; troca das figuras dos capítulos 2 e 13
+  (`868c274`) e regeneração final da varredura (`54b50c1`) — o PDF desta data
+  media 19.258.602 bytes, 179 páginas, A5 (SHA-256 `975618ee…`, aposentado em
+  19/12/2026).
+* **19/12/2026** (`0062b95`): a ponte final do capítulo 13 passa a apontar o
+  título real do Apêndice A («Glossário de Engenharia e Automação»); PDF
+  regenerado com os valores canônicos vigentes: **19.258.596 bytes, 179
+  páginas, A5, SHA-256
+  `d94f08dbd8f9a867e86251469c63cf5d9334080233f12f6f85cd9c72bb1eb89d`**.
+* **19/12/2026** (`77366fb`): o service worker aceita a mensagem
+  `SKIP_WAITING`; o app a dispara quando há worker aguardando com controlador
+  ativo, no lugar do aviso «feche todas as abas e reabra»; o
+  `controllerchange` continua recronometrando o `CHECK_OFFLINE`.
+* **19/12/2026** (`14c3cce`): copy do painel do app sem promessa de PDF
+  offline — «Abrir o PDF» abre o site oficial e o leitor mantém o texto
+  integral do livro disponível offline.
+
+### Nota de migração de cache (v17 -> v18)
+
+* O cache sobe de `v17` para `v18` (`77366fb`). **Na primeira troca, quem já
+  tem o app aberto precisa fechar e reabrir uma vez**: o worker em espera é
+  ativado pelo `SKIP_WAITING`, mas a aba aberta continua rodando o `app.js`
+  antigo até recarregar. Daí em diante, atualizações se aplicam sem
+  intervenção.
+* O gate pina a versão em `CACHE_VERSION` (`tests/test_pwa.py`): qualquer
+  mudança em `app/**` ou `docs/app/**` exige subir o `CACHE_NAME` no mesmo
+  commit.
+
+### Publicação
+
+* `master` em `14c3cce` publicado no repositório (renomeado no GitHub para
+  `chmulato/caracore-eng-mecatronica`); GitHub Pages `built` com bytes servidos
+  iguais ao blob do commit — PDF e `/app/service-worker.js` conferidos ao vivo
+  com cache-buster.
+* Par da loja: `caracore-loja` em `9214af4` repinou os mesmos valores do PDF
+  no cartão, no JSON do catálogo e na memória da oficina. Sem tags e sem
+  releases nos dois repositórios.
+
+---
+
 ## [Não lançado] - 2026-10-30
 
 Integração de `eng.caracore.com.br` ao ecossistema Cara Core Informática.

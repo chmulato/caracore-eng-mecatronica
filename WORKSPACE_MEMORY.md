@@ -35,13 +35,15 @@ para compreender e transformar o mundo real, não como decoreba.
 
 ## 2. Estado atual
 
-Último marco publicado:
+Último marco publicado (registrado no fechamento de 19/12/2026):
 
-- **Commit:** `b3497d3` — `Adiciona plataforma PWA Universo Rebeldia`
-- **Branch principal:** `master`
-- **GitHub Pages:** configurado para publicar a partir de `master:/docs`
-- **Service worker da PWA:** cache `universo-rebeldia-v6`
-- **Status:** fases 1 a 5 implementadas e publicadas
+- **Commit:** `14c3cce` — `fix(app): copy do PDF sem promessa de PDF offline no painel do app`
+- **Branch principal:** `master` (remoto alinhado a `chmulato/caracore-eng-mecatronica`)
+- **GitHub Pages:** configurado para publicar a partir de `master:/docs`; build `built` em `14c3cce`, bytes servidos iguais ao blob do commit
+- **Service worker da PWA:** cache `universo-rebeldia:<scope>:v18`, com `SKIP_WAITING` (na primeira troca v17 -> v18, um fechar-e-reabrir)
+- **PDF canônico:** `docs/romance_instrutivo.pdf` — 19.258.596 bytes, 179 páginas, A5, SHA-256 `d94f08dbd8f9a867e86251469c63cf5d9334080233f12f6f85cd9c72bb1eb89d`
+- **Par livro <-> loja:** `caracore-loja` em `9214af4` repinou os mesmos valores (cartão, JSON do catálogo e memória); sem tags nem releases nos dois
+- **Status:** fases 1 a 5 implementadas e publicadas; portão local `tests/test_pwa.py` verde em 17/17
 
 Funcionalidades disponíveis:
 
@@ -65,7 +67,7 @@ Funcionalidades disponíveis:
 
 Débitos conhecidos:
 
-- não há suíte automatizada formal nem CI dedicada;
+- não há CI dedicada; o portão `tests/test_pwa.py` (17 testes, Playwright) roda só local;
 - `app/assets/js/app.js` concentra muitas responsabilidades e deve ser
   modularizado com cuidado;
 - ainda faltam simuladores educacionais;
