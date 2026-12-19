@@ -350,9 +350,9 @@ class LinkIntegrityTests(unittest.TestCase):
 
     def test_free_pdf_matches_book_manifest(self):
         pdf = (ROOT / "docs" / "romance_instrutivo.pdf").read_bytes()
-        self.assertEqual(19258596, len(pdf))
+        self.assertEqual(19258658, len(pdf))
         self.assertEqual(
-            "d94f08dbd8f9a867e86251469c63cf5d9334080233f12f6f85cd9c72bb1eb89d",
+            "1c078b985d041cc3480a10a157ad8b08ff1d345c4a4a2dedbbe403966c375744",
             hashlib.sha256(pdf).hexdigest(),
         )
         self.assertEqual(b"179", re.findall(rb"/Count\s+(\d+)", pdf)[-1])
