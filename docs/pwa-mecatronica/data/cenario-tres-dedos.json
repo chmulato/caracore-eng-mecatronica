@@ -1,0 +1,142 @@
+{
+  "id": "mvp1-tres-dedos-vazamento",
+  "versao": 1,
+  "titulo": "Três Dedos: o Vazamento",
+  "subtitulo": "Duas fugas na mesma madrugada: uma perde ar, a outra perde verdade.",
+  "capituloRelacionado": "04_saudacao_tres_dedos",
+  "historia": "Milão, 2001: o magazzino inteiro parou e o ritual dos três dedos — Ctrl, Alt, Del — salvou a linha quando nada mais dava jeito. Curitiba, 2026: o AMR 12 freia no corredor do Setor G e a garra desce sem força, derrubando paletes um a um. A madrugada ensina que vazamento nunca vem sozinho: um vaza ar, o outro vaza verdade. Alex escuta a máquina com as mãos sujas de graxa; Devia confere o que a máquina tem permissão de dizer.",
+  "personagens": [
+    {
+      "id": "alex",
+      "nome": "Alex moderno",
+      "papel": "Bancada: parte do sintoma físico, esfrega as mãos no atrito e só conclui depois de medir.",
+      "nota": "Não confundir com o Alex Client do Reino OIDC (id alex-client). Este é o engenheiro mecatrônico do livro, no galpão de 2026."
+    },
+    {
+      "id": "devia",
+      "nome": "Devia",
+      "papel": "Contrato e fronteira: define o que vale como sinal, exige registro e devolve cada leitura à sua área de competência.",
+      "titulo": "Integradora Suprema do Reino OIDC"
+    }
+  ],
+  "inicio": "cena-sintoma",
+  "blocos": {
+    "cena-sintoma": {
+      "titulo": "A garra que desce sem força",
+      "alex": "O AMR 12 parou no corredor e a garra desceu devagar, como se estivesse com preguiça. Tem algo fugindo nessa máquina.",
+      "devia": "Antes de tocar em qualquer coisa, combinamos o que vale como sinal: o tempo de descida, o barulho e o rastro no chão. Sem registro, não existe diagnóstico — existe folclore.",
+      "pergunta": "Qual bloco de intenção você coloca primeiro na bancada?",
+      "opciones": [
+        {
+          "id": "escutar",
+          "intencao": "Ouvir a garra de perto e anotar o tempo que ela leva para descer.",
+          "correta": true,
+          "resultado": "Um chiado fino perto do punho da garra. No caderno: 4 segundos para descer — antes eram 2. O sintoma agora tem número e lugar.",
+          "proximo": "cena-mangueira"
+        },
+        {
+          "id": "desligar",
+          "intencao": "Derrubar o disjuntor do galpão inteiro para descansar a cabeça.",
+          "correta": false,
+          "contradicao": "Com a força toda cortada, a garra congela no meio do caminho e o chiado vai embora junto. Você apagou a cena antes de registrar o crime."
+        },
+        {
+          "id": "reset-adiantado",
+          "intencao": "Desligar e ligar o robô três vezes seguidas, por via das dúvidas.",
+          "correta": false,
+          "contradicao": "Reiniciar embaralha a memória e zera o relógio do sintoma: na terceira vez a garra até desce rápido — porque tudo foi limpo junto. O vazamento continua lá, disfarçado."
+        }
+      ]
+    },
+    "cena-mangueira": {
+      "titulo": "A caça à mangueira",
+      "alex": "Chiado fino cheira a ar escapando. Em bancada velha, a suspeita número um é sempre uma conexão frouxa. Vamos testar sem quebrar nada.",
+      "devia": "Teste de verdade é comparação: a mesma medição antes e depois do aperto. Se você não mediu os dois lados, não provou nada — só fez ginástica.",
+      "pergunta": "Como você testa a hipótese da mangueira?",
+      "opciones": [
+        {
+          "id": "medir-apertar",
+          "intencao": "Marcar o tempo de descida, apertar a conexão mais desconfiada e medir de novo.",
+          "correta": true,
+          "resultado": "4 segundos viraram 3,9. Quase nada. A conexão estava ressecada, mas não era ela a grande fuga — o ar continua vazando por dentro.",
+          "proximo": "cena-sensor"
+        },
+        {
+          "id": "trocar-mangueira",
+          "intencao": "Pedir uma mangueira nova e trocar na hora, sem medir nada.",
+          "correta": false,
+          "contradicao": "A mangueira nova foi direto para a prateleira de peças usadas: o tempo de descida não mudou um segundo. Você trocou um suspeito pelo sentimento."
+        },
+        {
+          "id": "alarme-basta",
+          "intencao": "Confiar que o alarme do painel some quando a poeira baixar.",
+          "correta": false,
+          "contradicao": "O alarme sumiu porque o aviso também cansa. Painel mudo não consertou chiado nenhum — só escondeu a testemunha."
+        }
+      ]
+    },
+    "cena-sensor": {
+      "titulo": "O número que não se mexe",
+      "alex": "Se o ar fere por dentro e a mangueira está firme, falta escutar o que a máquina conta. Mas a tela jura que a pressão está estável.",
+      "devia": "Todo sensor conta uma história dentro de um contrato: o que ele pode ver, de onde, e com que frequência. Fora dessa fronteira ele não mente — nunca soube.",
+      "pergunta": "O que você faz com o número de pressão na tela?",
+      "opciones": [
+        {
+          "id": "comparar-manometro",
+          "intencao": "Plantar um manômetro de verdade na linha e comparar com o que a tela mostra.",
+          "correta": true,
+          "resultado": "A agulha de verdade oscila e cai a cada aperto da garra; a tela mostra sempre 6,0 bar, firme como cartaz de parede. O sensor não mede mais — repete a última frase que ouviu.",
+          "proximo": "cena-diagnostico"
+        },
+        {
+          "id": "acreditar-tela",
+          "intencao": "Acreditar na tela, porque o que é digital deve ser confiável.",
+          "correta": false,
+          "contradicao": "Meia hora depois, a garra derruba o décimo palete. O número bonito nunca foi medição: era um adesivo com luz de fundo."
+        },
+        {
+          "id": "beliscar-cabo",
+          "intencao": "Dar um beliscão no cabo do sensor até ele reagir.",
+          "correta": false,
+          "contradicao": "O beliscão reacendeu a tela por um minuto — com outro número parado. Você não consertou o contrato de leitura; só espirrou no rosto do sensor."
+        }
+      ]
+    },
+    "cena-diagnostico": {
+      "titulo": "Duas fugas, um relatório",
+      "alex": "Retrato fechado: o vedador interno da garra deixa o ar vazar, e o sensor travado deixa a verdade vazar. Duas fugas, um turno.",
+      "devia": "A fronteira fecha aqui: cada defeito registrado com medição, hora e o que foi tocado. O ritual dos três dedos é cortesia de despedida, não ferramenta de ataque.",
+      "pergunta": "Como você fecha o caso?",
+      "opciones": [
+        {
+          "id": "isolar-registrar",
+          "intencao": "Isolar a garra, trocar o vedador, resetar o sensor e anotar as duas medições no registro da frota.",
+          "correta": true,
+          "resultado": "Descida em 2 segundos, agulha e tela dançando juntas em 5,8 bar. O AMR 12 volta para a linha com duas cicatrizes documentadas.",
+          "proximo": "fim"
+        },
+        {
+          "id": "volta-turno",
+          "intencao": "Devolver o robô para a linha e torcer para ele segurar até as seis.",
+          "correta": false,
+          "contradicao": "Às 4h12 o décimo-quarto palete desaba na esteira. O turno até aguentou; a confiança do galpão no equipamento, não."
+        },
+        {
+          "id": "culpar-rede",
+          "intencao": "Abrir chamado para o Reino OIDC: 'a rede está travando a garra'.",
+          "correta": false,
+          "contradicao": "Devia agradece o bom senso de lembrarem dela, mas devolve o chamado com um desenho: pneu furado não se conserta trocando o nome da rua."
+        }
+      ]
+    }
+  },
+  "fim": {
+    "alex": "Vazamento se ensina do jeito antigo: primeiro o corpo ouve, depois o número prova, e só no fim a mão abre a máquina.",
+    "devia": "Contrato é isso: medir o que existe, registrar o que mudou e devolver cada sintoma ao dono da fronteira certa.",
+    "morais": [
+      "Reiniciar apaga a cena do crime; registre antes de reiniciar.",
+      "Número parado não é medição, é adesivo.",
+      "Existem dois vazamentos: o que perde ar e o que perde verdade."
+    ]
+  }
+}

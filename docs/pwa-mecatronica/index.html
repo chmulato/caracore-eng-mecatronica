@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Três Dedos: o Vazamento — Cara Core Mecatrônica</title>
+  <meta name="description" content="Missão educativa offline: descubra os dois vazamentos do AMR 12 ao lado de Alex e Devia. Sem contas, sem anúncios, sem rede.">
+  <meta name="theme-color" content="#0c1219">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Tres Dedos">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="icons/icone.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="marca">
+      <img src="icons/icone.svg" alt="" width="40" height="40">
+      <div>
+        <p class="marca-titulo">Três Dedos: o Vazamento</p>
+        <p class="marca-sub">Duas fugas na mesma madrugada: uma perde ar, a outra perde verdade.</p>
+      </div>
+    </div>
+  </header>
+
+  <nav class="abas" aria-label="Vistas da missão">
+    <button type="button" class="aba ativa" data-abar="bancada">Bancada</button>
+    <button type="button" class="aba" data-abar="historia">História</button>
+    <button type="button" class="aba" data-abar="kart">Kart</button>
+  </nav>
+
+  <main id="app" aria-live="polite">
+    <p class="carregando">Abrindo a cena…</p>
+  </main>
+
+  <footer class="rodape">
+    <p id="status-app">Progresso salvo neste aparelho.</p>
+    <p class="rodape-nota">Baseado no livro <em>A Rebeldia da Mecatrônica</em> — Cara Core Informática.</p>
+  </footer>
+
+  <noscript>
+    <p class="aviso">Esta missão precisa de JavaScript ligado para abrir a bancada.</p>
+  </noscript>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

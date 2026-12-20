@@ -19,6 +19,17 @@ livro <-> loja.
 
 ### Adicionado
 
+* **19/12/2026** (lote local, sem push): o CTA da vitrine e da barra lateral
+  passa a nomear a aplicação de apoio recém-publicada na cerca — a missão
+  **Três Dedos: o Vazamento**. `docs/index.html` ganha o botão «Abrir a missão
+  Três Dedos» (`pwa-mecatronica/`) ao lado do Universo Rebeldia e o selo
+  «Três Dedos · Missão de bancada»; a barra lateral do app ganha a entrada
+  `../pwa-mecatronica/` nos dois espelhos (`app/` e `docs/app/`). A PWA de
+  apoio passa a ser publicada como espelho commitado em
+  `docs/pwa-mecatronica/` — 17 arquivos byte-idênticos a `pwa-mecatronica/`,
+  com `tests/` fora do espelho. Cache v25 -> v26; o gate ganha a guarda
+  anti-deriva do espelho (cotejo byte a byte, censo de arquivos soltos e
+  pino dos CTAs), subindo de 21 para 24 verificações.
 * **19/12/2026** (lote local, sem push): **Laboratório de Assembly Z80** — o
   app ganha a tela `#/z80`: um Z80 de bolso (montador + CPU + 64 KB de
   memória) escrito do zero, sem dependência de execução; `LD A,60H` monta
@@ -129,6 +140,15 @@ livro <-> loja.
   em português — «1 marco» quando o filtro deixa um único evento (antes,
   «1 marcos»); cache v21 -> v22 com o pino no gate, e o contrato da tela
   passa a exigir «10 marcos» na abertura e «1 marco» no filtro Robótica.
+
+### Nota de migração de cache (v25 -> v26)
+
+* O cache sobe de `v25` para `v26` pela entrada da missão de apoio na barra
+  lateral (`index.html` alterado nos dois espelhos); nenhum arquivo novo
+  entra no precache da app principal — a PWA Três Dedos é publicada à parte,
+  em `docs/pwa-mecatronica/`, com cache próprio (`mecatronica-tres-dedos-v5`)
+  e escopo isolado. Com `SKIP_WAITING` ativo, a troca se aplica **sem fechar
+  e reabrir**.
 
 ### Nota de migração de cache (v24 -> v25)
 

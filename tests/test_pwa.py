@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 STATE_KEY = "universo-rebeldia-state-v1"
 # Pino do gate: mudar app/** ou docs/app/** exige subir CACHE_NAME no service
 # worker e este pino no mesmo commit, ou os clientes ficam com cache velho.
-CACHE_VERSION = "v25"
+CACHE_VERSION = "v26"
 
 
 class QuietHandler(SimpleHTTPRequestHandler):
@@ -398,7 +398,9 @@ class JourneyTests(unittest.TestCase):
         )
         expect(footer_cta).to_have_attribute("rel", "noopener")
         expect(footer_cta).to_contain_text("loja oficial")
-        expect(self.page.locator("a.sidebar-cta")).to_have_attribute(
+        expect(
+            self.page.locator("a.sidebar-cta").filter(has_text="loja oficial")
+        ).to_have_attribute(
             "href", "https://download.caracore.com.br/download.html#rebeldia"
         )
         expect(self.page.locator(
@@ -508,6 +510,55 @@ class ServiceWorkerVersionTests(unittest.TestCase):
             text = (ROOT / rel).read_text(encoding="utf-8")
             self.assertIn('postMessage({ type: "SKIP_WAITING" })', text, rel)
             self.assertIn("controllerchange", text, rel)
+
+
+class MecatronicaMirrorTests(unittest.TestCase):
+    """Guarda anti-deriva: o espelho publicado da cerca Tres Dedos bate byte a byte
+    com a fonte, e os CTAs da vitrine e da barra lateral apontam para ela."""
+
+    SRC = "pwa-mecatronica"
+    MIRROR = "docs/pwa-mecatronica"
+
+    def _source_files(self):
+        base = ROOT / self.SRC
+        out = []
+        for path in sorted(base.rglob("*")):
+            if not path.is_file():
+                continue
+            rel = path.relative_to(base)
+            if "tests" in rel.parts or "__pycache__" in rel.parts:
+                continue
+            out.append(rel.as_posix())
+        return out
+
+    def test_mirror_matches_source_byte_for_byte(self):
+        src = ROOT / self.SRC
+        mirror = ROOT / self.MIRROR
+        rels = self._source_files()
+        self.assertEqual(17, len(rels), f"esperado 17 arquivos na cerca, veio {len(rels)}")
+        for rel in rels:
+            self.assertTrue((mirror / rel).is_file(), f"espelho sem {rel}")
+            self.assertEqual(
+                (src / rel).read_bytes(), (mirror / rel).read_bytes(), rel
+            )
+
+    def test_mirror_has_no_stray_files(self):
+        mirror = ROOT / self.MIRROR
+        allowed = set(self._source_files())
+        for path in sorted(mirror.rglob("*")):
+            if not path.is_file():
+                continue
+            rel = path.relative_to(mirror).as_posix()
+            self.assertIn(rel, allowed, f"espelho com arquivo fora da fonte: {rel}")
+
+    def test_ctas_point_to_support_app(self):
+        site = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
+        self.assertIn('href="pwa-mecatronica/"', site)
+        self.assertIn("Três Dedos", site)
+        for rel in ("app/index.html", "docs/app/index.html"):
+            text = (ROOT / rel).read_text(encoding="utf-8")
+            self.assertIn('href="../pwa-mecatronica/"', text, rel)
+            self.assertIn("Três Dedos", text, rel)
 
 
 class CharacterGalleryTests(unittest.TestCase):
