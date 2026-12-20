@@ -33,6 +33,7 @@
       "desafio": {
         "habilidade": "Observar",
         "peca": "garra",
+        "selo": "Selo da Observação",
         "lei": "O desafio mora na peça acesa: registrar o que a máquina faz antes de encostar nela. Quem anota primeiro escolhe pela evidência, não pelo impulso."
       },
       "alex": "O AMR 12 parou no corredor e a garra desceu devagar, como se estivesse com preguiça. Tem algo fugindo nessa máquina.",
@@ -66,6 +67,7 @@
       "desafio": {
         "habilidade": "Relacionar",
         "peca": "mangueira",
+        "selo": "Selo da Comparação",
         "lei": "Testar é comparar: medir, mexer em uma coisa só, medir de novo. Trocar peça sem medir os dois lados é palpite com chave de fenda."
       },
       "alex": "Chiado fino cheira a ar escapando. Em bancada velha, a suspeita número um é sempre uma conexão frouxa. Vamos testar sem quebrar nada.",
@@ -99,6 +101,7 @@
       "desafio": {
         "habilidade": "Verificar",
         "peca": "sensor",
+        "selo": "Selo da Prova Direta",
         "lei": "Um número só vale se algo de verdade o mede: confrontar a tela com um instrumento independente antes de acreditar nela."
       },
       "alex": "Se o ar fere por dentro e a mangueira está firme, falta escutar o que a máquina conta. Mas a tela jura que a pressão está estável.",
@@ -132,6 +135,7 @@
       "desafio": {
         "habilidade": "Concluir",
         "peca": "registro",
+        "selo": "Selo do Registro",
         "lei": "Fechar o caso é isolar cada fuga com medição e deixar registro na frota. Consertar sem prova é sorte emprestada de amanhã."
       },
       "alex": "Retrato fechado: o vedador interno da garra deixa o ar vazar, e o sensor travado deixa a verdade vazar. Duas fugas, um turno.",
@@ -162,6 +166,7 @@
   },
   "fim": {
     "atalho": "Encerrado",
+    "selo": "Selo do Caso Fechado",
     "alex": "Vazamento se ensina do jeito antigo: primeiro o corpo ouve, depois o número prova, e só no fim a mão abre a máquina.",
     "devia": "Contrato é isso: medir o que existe, registrar o que mudou e devolver cada sintoma ao dono da fronteira certa.",
     "morais": [

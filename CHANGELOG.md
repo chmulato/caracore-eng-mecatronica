@@ -19,6 +19,27 @@ livro <-> loja.
 
 ### Adicionado
 
+* **20/12/2026** (lote local, sem push): **visão linear da jornada +
+  premiação por etapa na missão «Três Dedos»** — acima da escada, uma barra
+  contínua que anda **só com acerto** (25% por gaveta, transição suave) e
+  registra **cada erro como losango ferrugem** na casa do bloco onde
+  aconteceu, com legenda «Progresso: N de 4 gavetas · M tropeços
+  registrados» e `role="progressbar"` com valores sonoros. Ao fechar cada
+  gaveta, uma **faixa de condecoração** popa em dourado nomeando o selo
+  conquistado — ★ «Selo da Observação/Comparação/Prova Direta/Registro» com
+  a frase do mérito («de primeira, sem um risco» vs «o tropeço ficou
+  marcado na barra») — e o degrau correspondente da escada dá um pulso de
+  pop; no caso fechado, a **coroa âmbar** «Selo do Caso Fechado — mural
+  completo: 4 de 4 selos». O roteiro ganhou `desafio.selo` por bloco +
+  `fim.selo`, e o `validarCenario` agora recusa bloco sem selo e fim sem
+  coroa (dentes provados). Função pura nova `linhaDoProgresso` (total,
+  feitos, pct, tropeços por casa) exportada na API. Cache v9 -> v10;
+  selftest 35 -> 39 (matemática da barra em caminho sujo e limpo, marcas do
+  DOM, transição e reduced-motion das animações novas); smoke confere barra
+  em 0% no nascimento, losango após o erro sem mover a barra, faixa de selo
+  com glifo certo nos 4 blocos clicados, barra 100% no encerramento e
+  zeragem total no reinício. Fotos inspecionadas: tropeço, visto, estrela,
+  coroa e o selo a 390 px (trilho 358 px, sem overflow).
 * **20/12/2026** (lote local, sem push): **desafio visual dentro da gaveta na
   missão «Três Dedos»** — cada bloco passa a mostrar um painel do desafio
   antes da pergunta: selo «Desafio N de 4», a **habilidade do método** em

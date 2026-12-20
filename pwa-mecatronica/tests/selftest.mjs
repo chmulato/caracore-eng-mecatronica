@@ -71,9 +71,9 @@ checar("os arquivos prometidos pelo service worker existem no disco", () => {
     assert(existsSync(path.resolve(base, e)), "precache promete " + e + ", que nao existe");
   });
 });
-checar("o cache do service worker comeca em v9", () => {
+checar("o cache do service worker comeca em v10", () => {
   const sw = readFileSync(path.join(base, "sw.js"), "utf8");
-  assert(/var CACHE_VERSION = "v9";/.test(sw), "CACHE_VERSION explicito v9 nao encontrado");
+  assert(/var CACHE_VERSION = "v10";/.test(sw), "CACHE_VERSION explicito v10 nao encontrado");
 });
 
 console.log("Grupo 2 — personagens Alex e Devia");
@@ -325,14 +325,17 @@ checar("o service worker so apaga caches da propria cerca e so intercepta o prop
 console.log("Grupo 7 — desafio visual dentro da gaveta (cena SVG inline)");
 const PECAS = ["garra", "mangueira", "sensor", "registro"];
 const HABILIDADES = ["Observar", "Relacionar", "Verificar", "Concluir"];
-checar("cada bloco nomeia habilidade, peca e lei do desafio, na ordem do metodo", () => {
+const SELOS = ["Selo da Observação", "Selo da Comparação", "Selo da Prova Direta", "Selo do Registro"];
+checar("cada bloco nomeia habilidade, peca, lei e selo do desafio, na ordem do metodo", () => {
   Object.keys(cenario.blocos).forEach((id, i) => {
     const d = cenario.blocos[id].desafio;
     assert(d, id + " sem bloco desafio");
     assert(d.habilidade === HABILIDADES[i], id + " com habilidade " + d.habilidade + ", esperada " + HABILIDADES[i]);
     assert(d.peca === PECAS[i], id + " com peca " + d.peca + ", esperada " + PECAS[i]);
+    assert(d.selo === SELOS[i], id + " com selo " + d.selo + ", esperada " + SELOS[i]);
     assert(d.lei.length >= 60 && d.lei.length <= 220, id + " lei fora da faixa: " + d.lei.length + " chars");
   });
+  assert(cenario.fim.selo === "Selo do Caso Fechado", "fim com coroa inesperada: " + cenario.fim.selo);
 });
 checar("a lei orienta sem nomear a jogada correta (nenhum id de opcao no texto)", () => {
   Object.keys(cenario.blocos).forEach((id) => {
@@ -352,6 +355,14 @@ checar("o motor recusa bloco sem desafio visivel (dente da guarda)", () => {
   clone2.blocos["cena-sensor"].desafio.peca = "turbina";
   assert(API.validarCenario(clone2).some((e) => e.includes("fora da cena")),
     "peca inventada deveria ser recusada");
+  const clone3 = JSON.parse(JSON.stringify(cenario));
+  delete clone3.blocos["cena-mangueira"].desafio.selo;
+  assert(API.validarCenario(clone3).some((e) => e.includes("cena-mangueira") && e.includes("desafio visivel")),
+    "bloco sem selo deveria ser recusado");
+  const clone4 = JSON.parse(JSON.stringify(cenario));
+  delete clone4.fim.selo;
+  assert(API.validarCenario(clone4).some((e) => e.includes("o fim sem o campo selo")),
+    "fim sem coroa deveria ser recusado");
 });
 checar("o painel do desafio e montado antes da pergunta e a cena e SVG inline", () => {
   const src = readFileSync(path.join(base, "js", "app.js"), "utf8");
@@ -371,6 +382,53 @@ checar("a cena apaga as pecas de fora e o reduced-motion desliga o halo", () => 
   assert(/@media \(prefers-reduced-motion: reduce\)[\s\S]{0,140}\.pc-ativa \.halo \{ animation: none/.test(css),
     "reduced-motion nao desliga o halo da cena");
   assert(!/url\(\s*['"]?https?:/i.test(css), "CSS aponta para URL externa");
+});
+
+console.log("Grupo 8 — visao linear do progresso + premiacao por etapa");
+checar("a linha do progresso anda so com acerto e conta cada tropeco na casa certa", () => {
+  assert(typeof API.linhaDoProgresso === "function", "linhaDoProgresso nao exportada");
+  const p0 = API.criarProgresso(cenario);
+  const l0 = API.linhaDoProgresso(cenario, p0);
+  assert(l0.total === 4 && l0.feitos === 0 && l0.pct === 0 && l0.tropecoTotal === 0,
+    "jornada recem-aberta: " + JSON.stringify(l0));
+  const errada = cenario.blocos["cena-sintoma"].opciones.find((o) => !o.correta);
+  const certa = cenario.blocos["cena-sintoma"].opciones.find((o) => o.correta);
+  API.escolher(cenario, p0, errada.id);
+  API.escolher(cenario, p0, errada.id === "desligar" ? "reset-adiantado" : "desligar");
+  API.escolher(cenario, p0, certa.id);
+  const l1 = API.linhaDoProgresso(cenario, p0);
+  assert(l1.feitos === 1 && l1.pct === 25, "barra nao andou 1 de 4: " + JSON.stringify(l1));
+  assert(l1.tropecoTotal === 2 && l1.tropecos.length === 1 && l1.tropecos[0].qtd === 2 &&
+    l1.tropecos[0].index === 0 && l1.tropecos[0].atalho === "Sintoma",
+    "tropecos nao concentrados na casa 1: " + JSON.stringify(l1.tropecos));
+  while (!p0.completo) {
+    API.escolher(cenario, p0, cenario.blocos[p0.atual].opciones.find((o) => o.correta).id);
+  }
+  const l4 = API.linhaDoProgresso(cenario, p0);
+  assert(l4.feitos === 4 && l4.pct === 100 && l4.tropecoTotal === 2,
+    "caso fechado sem barra cheia: " + JSON.stringify(l4));
+});
+checar("caminho limpo fecha a barra sem nenhum marco de tropeco", () => {
+  const p = API.criarProgresso(cenario);
+  while (!p.completo) {
+    API.escolher(cenario, p, cenario.blocos[p.atual].opciones.find((o) => o.correta).id);
+  }
+  const l = API.linhaDoProgresso(cenario, p);
+  assert(l.pct === 100 && l.tropecos.length === 0, "caminho limpo poluiu a barra: " + JSON.stringify(l));
+});
+checar("o mapa monta barra linear, marcos de tropeco, pop de degrau e faixa de selo", () => {
+  const src = readFileSync(path.join(base, "js", "app.js"), "utf8");
+  ["linha-progresso", "lp-fill", "lp-tropeco", "progressbar", "premiacao", "selo-icone", "premiado"]
+    .forEach((marca) => assert(src.includes(marca), "app.js sem a marca " + marca));
+  assert(src.includes('strip.setAttribute("role", "status")'), "faixa de selo sem role=status");
+});
+checar("a premiacao popa, a barra transiciona e o reduced-motion desliga as duas", () => {
+  const css = readFileSync(path.join(base, "styles.css"), "utf8");
+  assert(/\.lp-fill \{[\s\S]*?transition: width 0\.45s ease/.test(css), "barra sem transicao de largura");
+  assert(/@keyframes selo-pop/.test(css) && /@keyframes no-pop/.test(css), "faltam os pops da premiacao");
+  assert(/\.mapa-passo\.premiado \.mapa-no \{ animation: no-pop/.test(css), "degrau recém-condecorado sem pop");
+  assert(/@media \(prefers-reduced-motion: reduce\) \{\s*\.premiacao, \.mapa-passo\.premiado \.mapa-no \{ animation: none/.test(css),
+    "reduced-motion nao desliga selo e pop do degrau");
 });
 
 console.log("");

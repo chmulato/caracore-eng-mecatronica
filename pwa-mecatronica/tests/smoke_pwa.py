@@ -8,7 +8,7 @@ com `python -c "from importlib.metadata import version; print(version('playwrigh
 Cobre o roteiro do dono como portoes medidos:
   1. servidor HTTP estatico temporario (stdlib, sem npx) e abertura da cerca;
   2. manifest instalavel (id, start_url, scope, standalone, icones 192/512/
-     maskable) e Service Worker v9 com os 17 itens do precache (7 nucleos +
+     maskable) e Service Worker v10 com os 17 itens do precache (7 nucleos +
      6 retratos + 4 icones);
   3. offline real com recarga;
   4. fluxo Alex x Devia COM CLIKES: 1 erro propositado (contradicao sem
@@ -36,9 +36,10 @@ PWA_DIR = ROOT_DIR / "pwa-mecatronica"
 PORT = 4173
 BASE_URL = f"http://localhost:{PORT}/pwa-mecatronica/"
 STORAGE_KEY = "mecatronica-tres-dedos:progresso-v1"
-CACHE_ESPERADO = "mecatronica-tres-dedos-v9"
+CACHE_ESPERADO = "mecatronica-tres-dedos-v10"
 HABILIDADES = ["Observar", "Relacionar", "Verificar", "Concluir"]
 PECAS_CENA = ["garra", "mangueira", "sensor", "registro"]
+SELOS = ["Selo da Observação", "Selo da Comparação", "Selo da Prova Direta", "Selo do Registro"]
 
 
 class QuietHandler(SimpleHTTPRequestHandler):
@@ -92,6 +93,14 @@ def main():
                 "() => getComputedStyle(document.querySelector('.retrato-caixa .selo')).display === 'none'")
             assert selo_escondido, "o selo de letra deveria ficar oculto enquanto o retrato carrega"
 
+            # barra linear no zero antes de qualquer jogada
+            assert page.locator(".linha-progresso").count() == 1, "a barra linear nao abriu na bancada"
+            assert page.locator(".lp-fill").evaluate("e => e.style.width") == "0%", "a barra nao comeca em 0%"
+            assert "Progresso: 0 de 4 gavetas" in page.locator(".lp-legenda").inner_text(), \
+                f"legenda da barra no nascimento: {page.locator('.lp-legenda').inner_text()}"
+            assert page.locator(".lp-tropeco").count() == 0, "barra com tropeco antes da primeira jogada"
+            assert page.locator(".premiacao").count() == 0, "selo concedido antes de qualquer acerto"
+
             # 2. Manifest
             manifest_href = page.locator('link[rel="manifest"]').get_attribute("href")
             assert manifest_href, "Tag <link rel='manifest'> ausente"
@@ -109,26 +118,26 @@ def main():
             assert any("maskable" in i.get("purpose", "") for i in manifest.get("icons", [])), \
                 "manifest sem purpose maskable"
 
-            # 3. Service Worker e Cache Storage v9 (17 itens: 7 nucleos + 6 retratos + 4 icones)
+            # 3. Service Worker e Cache Storage v10 (17 itens: 7 nucleos + 6 retratos + 4 icones)
             page.wait_for_function("() => navigator.serviceWorker && navigator.serviceWorker.ready")
             sw_info = page.evaluate("""async () => {
                 const reg = await navigator.serviceWorker.ready;
                 const keys = await caches.keys();
-                const v9Key = keys.find(k => k.includes('v9'));
-                const cachedUrls = v9Key ? (await (await caches.open(v9Key)).keys()).map(r => r.url) : [];
+                const v10Key = keys.find(k => k.includes('v10'));
+                const cachedUrls = v10Key ? (await (await caches.open(v10Key)).keys()).map(r => r.url) : [];
                 return {
                     active: Boolean(reg.active),
                     cacheKeys: keys,
-                    v9Key,
+                    v10Key,
                     cachedCount: cachedUrls.length,
                     scope: reg.scope,
                 };
             }""")
             assert sw_info["active"], "Service Worker nao esta ativo"
-            assert sw_info["v9Key"] == CACHE_ESPERADO, \
-                f"Cache v9 nao encontrado. Chaves: {sw_info['cacheKeys']}"
+            assert sw_info["v10Key"] == CACHE_ESPERADO, \
+                f"Cache v10 nao encontrado. Chaves: {sw_info['cacheKeys']}"
             assert sw_info["cachedCount"] == 17, \
-                f"Esperado 17 itens no precache v9, achado {sw_info['cachedCount']}"
+                f"Esperado 17 itens no precache v10, achado {sw_info['cachedCount']}"
             assert sw_info["scope"].endswith("/pwa-mecatronica/"), \
                 f"escopo do SW fora da cerca: {sw_info['scope']}"
 
@@ -174,6 +183,12 @@ def main():
             lei_1 = page.locator(".desafio-lei").inner_text().lower()
             assert "anotar" in lei_1 or "regist" in lei_1, f"a lei do bloco 1 nao orienta o registro: {lei_1}"
 
+            # erro nao move a barra, mas deixa o losango de tropeco na casa 1
+            assert page.locator(".lp-fill").evaluate("e => e.style.width") == "0%", "o erro moveu a barra"
+            assert page.locator(".lp-tropeco").count() == 1, "o erro nao deixou marco na barra"
+            assert "1 tropeco registrado" in page.locator(".lp-legenda").inner_text().replace("ç", "c"), \
+                f"legenda apos o erro: {page.locator('.lp-legenda').inner_text()}"
+
             # 5b. os 4 blocos corretos ate 'Caso encerrado'
             for idx, (bloco_id, bloco) in enumerate(blocos.items()):
                 assert page.locator(".chip-hab").inner_text() == HABILIDADES[idx], \
@@ -184,6 +199,27 @@ def main():
                 alvo = page.locator(".gaveta").filter(has_text=correta["intencao"][:24]).first
                 alvo.click(timeout=5000)
                 page.wait_for_selector(".feedback-ok", timeout=5000)
+
+                # premiacao da etapa: faixa de selo nomeado + pop no degrau condecorado
+                assert page.locator(".premiacao").count() == 1, f"bloco {idx + 1} sem faixa de condecoracao"
+                txt_premio = page.locator(".premiacao").inner_text()
+                esperado = SELOS[idx] if idx < 3 else "Selo do Caso Fechado"
+                assert esperado in txt_premio, f"premiacao do bloco {idx + 1}: {txt_premio}"
+                assert page.locator(".mapa-passo.premiado").count() >= 1, \
+                    f"degrau do bloco {idx + 1} sem pop de condecorado"
+                if idx == 0:
+                    assert "tropeco ficou marcado" in txt_premio.replace("ç", "c"), \
+                        f"selo com tropeco sem aviso na faixa: {txt_premio}"
+                    assert page.locator(".premiacao .selo-icone").inner_text() == "✓", \
+                        "gaveta com tropeco nao ganhou o visto"
+                elif idx < 3:
+                    assert "de primeira, sem um risco" in txt_premio, \
+                        f"selo limpo sem a frase de destreza: {txt_premio}"
+                    assert page.locator(".premiacao .selo-icone").inner_text() == "★", \
+                        "gaveta limpa nao ganhou a estrela"
+                else:
+                    assert page.locator(".premiacao.fim").count() == 1, "coroa do caso fechado sem faixa fim"
+
                 avancar = page.locator(".botao-avancar")
                 if avancar.count() > 0:
                     avancar.click()
@@ -201,6 +237,11 @@ def main():
                 "o resumo do mapa nao celebrou o caso fechado"
             assert page.locator(".mapa-legenda").inner_text().strip(), "legenda do mapa vazia"
             assert page.locator(".desafio").count() == 0, "caso encerrado ainda oferece painel de desafio"
+            assert page.locator(".lp-fill").evaluate("e => e.style.width") == "100%", \
+                "a barra nao encheu no encerramento"
+            assert "4 de 4 gavetas" in page.locator(".lp-legenda").inner_text(), \
+                f"legenda no encerramento: {page.locator('.lp-legenda').inner_text()}"
+            assert page.locator(".lp-tropeco").count() == 1, "o losango do tropeco sumiu da barra cheia"
 
             # retratos do encerramento: alex fechado + devia ok, decodificados
             srcs_fim = page.evaluate("() => Array.from(document.querySelectorAll('img.retrato')).map(i => i.getAttribute('src'))")
@@ -259,6 +300,9 @@ def main():
                 "apos reiniciar o desafio nao voltou para Observar"
             assert page.locator(".pc-ativa").get_attribute("data-peca") == "garra", \
                 "apos reiniciar a peca acesa nao e a garra"
+            assert page.locator(".lp-fill").evaluate("e => e.style.width") == "0%", "reinicio nao zerou a barra"
+            assert page.locator(".lp-tropeco").count() == 0, "reinicio deixou losango de tropeco"
+            assert page.locator(".premiacao").count() == 0, "reinicio deixou faixa de selo"
 
             # 5e. responsividade real: tres viewports sem overflow horizontal
             for largura, altura in ((390, 844), (768, 1024), (1280, 800)):
@@ -285,7 +329,7 @@ def main():
             assert not console_errors, f"Erros no console: {console_errors}"
             assert not page_errors, f"Erros nao tratados na pagina: {page_errors}"
 
-            print("OK — Manifest instalavel (id/scope/standalone + icones 192/512/maskable), SW v9 ativo "
+            print("OK — Manifest instalavel (id/scope/standalone + icones 192/512/maskable), SW v10 ativo "
                   "(17 itens: 7 nucleos + 6 retratos + 4 icones) e escopo dentro da cerca, offline "
                   "funcional, fluxo Alex x Devia clicado de ponta a ponta (erro + 4 blocos + retrato do "
                   "encerramento + fallback textual + reinicio), mapa grafico do caso conferido no inicio, "

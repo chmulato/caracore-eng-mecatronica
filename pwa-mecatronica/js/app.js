@@ -83,6 +83,30 @@
     return "travado";
   }
 
+  /* Visao linear da jornada: a barra anda so com acertos, e cada tropeco
+     deixa um marco na casa do bloco onde aconteceu. */
+  function linhaDoProgresso(cenario, progresso) {
+    var passos = passosDoCaso(cenario);
+    var total = passos.length - 1;
+    var feitos = progresso.resolvidos.length;
+    var porBloco = {};
+    progresso.escolhas.forEach(function (e) {
+      if (!e.acertou) porBloco[e.bloco] = (porBloco[e.bloco] || 0) + 1;
+    });
+    var tropecos = [];
+    passos.forEach(function (s, i) {
+      if (s.id !== FIM && porBloco[s.id]) tropecos.push({ index: i, atalho: s.atalho, qtd: porBloco[s.id] });
+    });
+    var tropecoTotal = tropecos.reduce(function (a, t) { return a + t.qtd; }, 0);
+    return {
+      total: total,
+      feitos: feitos,
+      pct: total ? Math.round(feitos * 100 / total) : 0,
+      tropecos: tropecos,
+      tropecoTotal: tropecoTotal
+    };
+  }
+
   /* --------------------------- integridade ------------------------------ */
 
   function validarCenario(cenario) {
@@ -103,8 +127,8 @@
         if (!bloco[campo]) erros.push(id + " sem o campo " + campo);
       });
       var d = bloco.desafio;
-      if (!d || !d.habilidade || !d.peca || !d.lei) {
-        erros.push(id + " sem desafio visivel (habilidade, peca, lei)");
+      if (!d || !d.habilidade || !d.peca || !d.lei || !d.selo) {
+        erros.push(id + " sem desafio visivel (habilidade, peca, lei, selo)");
       } else if (DESAFIO_PECAS.indexOf(d.peca) === -1) {
         erros.push(id + " com peca fora da cena: " + d.peca);
       }
@@ -134,7 +158,7 @@
     Object.keys(cenario.blocos).forEach(function (id) {
       if (!alcancaveis[id]) erros.push(id + " esta orphan: nenhuma rota correta chega ate ele");
     });
-    ["alex", "devia", "morais"].forEach(function (campo) {
+    ["alex", "devia", "morais", "selo"].forEach(function (campo) {
       if (!cenario.fim[campo]) erros.push("o fim sem o campo " + campo);
     });
     if (!Array.isArray(cenario.fim.morais) || cenario.fim.morais.length < 1) erros.push("o fim precisa de ao menos uma moral");
@@ -241,7 +265,45 @@
     function renderMapa() {
       var passos = passosDoCaso(cenario);
       var totalBlocos = passos.length - 1;
+      var lp = linhaDoProgresso(cenario, progresso);
+      var premiadoId = null;
+      var premiacaoFim = false;
+      if (ultimoFeedback && ultimoFeedback.ok) {
+        premiadoId = progresso.resolvidos[progresso.resolvidos.length - 1] || null;
+        if (progresso.completo) premiacaoFim = true;
+      }
       var caixa = el("div", "mapa");
+
+      /* Barra linear: anda só com acerto; tropeço vira marco na casa do bloco. */
+      var barra = el("div", "linha-progresso");
+      var trilho = el("div", "lp-trilho");
+      trilho.setAttribute("role", "progressbar");
+      trilho.setAttribute("aria-valuenow", String(lp.feitos));
+      trilho.setAttribute("aria-valuemin", "0");
+      trilho.setAttribute("aria-valuemax", String(lp.total));
+      trilho.setAttribute("aria-valuetext", lp.feitos + " de " + lp.total + " gavetas");
+      var fill = el("div", "lp-fill");
+      fill.style.width = lp.pct + "%";
+      trilho.appendChild(fill);
+      for (var m = 1; m < lp.total; m += 1) {
+        var marco = el("span", "lp-marco");
+        marco.style.left = (m * 100 / lp.total) + "%";
+        trilho.appendChild(marco);
+      }
+      lp.tropecos.forEach(function (t) {
+        var tk = el("span", "lp-tropeco");
+        tk.style.left = (((t.index + 0.5) * 100) / lp.total) + "%";
+        tk.title = t.atalho + ": " + (t.qtd === 1 ? "1 tropeço" : t.qtd + " tropeços");
+        trilho.appendChild(tk);
+      });
+      barra.appendChild(trilho);
+      var lpTxt = "Progresso: " + lp.feitos + " de " + lp.total + " gavetas";
+      if (lp.tropecoTotal) {
+        lpTxt += " · " + lp.tropecoTotal + (lp.tropecoTotal === 1 ? " tropeço registrado" : " tropeços registrados");
+      }
+      barra.appendChild(el("p", "lp-legenda", lpTxt));
+      caixa.appendChild(barra);
+
       var escada = el("div", "mapa-escada");
       escada.setAttribute("role", "group");
       escada.setAttribute("aria-label", "Escada do caso");
@@ -250,7 +312,8 @@
         var st = estadoPasso(cenario, progresso, s.id);
         var feito = (st === "destreza" || st === "tropeco" || st === "feito");
         if (feito && s.id !== FIM) feitos += 1;
-        var col = el("div", "mapa-passo " + st + (feito ? " feito" : ""));
+        var acabouAgora = (s.id === FIM) ? premiacaoFim : (s.id === premiadoId);
+        var col = el("div", "mapa-passo " + st + (feito ? " feito" : "") + (acabouAgora ? " premiado" : ""));
         var glifo = feito ? (st === "destreza" ? "★" : "✓") : (s.id === FIM ? "⚑" : String(i + 1));
         col.appendChild(el("span", "mapa-no", glifo));
         col.appendChild(el("span", "mapa-rotulo", s.atalho));
@@ -265,6 +328,27 @@
         escada.appendChild(col);
       });
       caixa.appendChild(escada);
+
+      /* Condecoracao da jogada que acabou de fechar: selo nomeado, estrela ou
+         visto conforme o tropeço, coroa no caso fechado. */
+      if (premiadoId || premiacaoFim) {
+        var strip = el("div", "premiacao" + (premiacaoFim ? " fim" : ""));
+        strip.setAttribute("role", "status");
+        if (premiacaoFim) {
+          strip.appendChild(el("span", "selo-icone", "⚑"));
+          strip.appendChild(el("span", null, (cenario.fim.selo || "Caso encerrado") +
+            " — mural completo: " + totalBlocos + " de " + totalBlocos + " selos."));
+        } else {
+          var selo = (cenario.blocos[premiadoId] || {}).desafio || {};
+          var est = estadoPasso(cenario, progresso, premiadoId);
+          strip.appendChild(el("span", "selo-icone", est === "destreza" ? "★" : "✓"));
+          strip.appendChild(el("span", null, (selo.selo || "Gaveta concluída") + " — " +
+            (est === "destreza" ? "gaveta condecorada de primeira, sem um risco."
+                                : "gaveta concluída — o tropeço ficou marcado na barra.")));
+        }
+        caixa.appendChild(strip);
+      }
+
       var faltam = totalBlocos - feitos;
       var resumo = progresso.completo
         ? "Caso encerrado: " + totalBlocos + " de " + totalBlocos + " no mural."
@@ -501,6 +585,7 @@
     salvarProgresso: salvarProgresso,
     passosDoCaso: passosDoCaso,
     estadoPasso: estadoPasso,
+    linhaDoProgresso: linhaDoProgresso,
   };
   root.MecatronicaMissao = API;
   if (typeof document !== "undefined") {
