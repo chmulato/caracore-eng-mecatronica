@@ -19,6 +19,28 @@ livro <-> loja.
 
 ### Adicionado
 
+* **20/12/2026** (lote local, sem push): **os seis bustos de dialogo da cerca
+  ganham os rostos canonicos dos personagens** — `alex-foco/alerta/fechado`
+  eram uma mulher ruiva de oculos de protecao desenhada, e `devia-contrato/
+  objecao/ok` eram outra figura pintada; nenhum dos dois batia com a arte que a
+  vitrine e o livro ja usam. As seis imagens de `icons/portraits/` saem
+  refeitas das proprias referencias do dono (Alex fotografica, Devia pintada),
+  em 256x256 RGB WebP, no recorte circular de 56 px com `object-fit: cover`.
+  Peso: 59.690 -> 63.586 B o conjunto (teto do selftest 122.880 B; cada
+  arquivo entre 1.000 e 40.960 B). Digests: `864eb7dfe141` -> `0d90d4ee3b9f`,
+  `a08160b24668` -> `dbf51e0029f9`, `32c9c55ce324` -> `713a84cb7786`,
+  `6cec0c1077f1` -> `fdbfe7dff4a3`, `cc173f5ef479` -> `967ad6d546d3`,
+  `1597537096a3` -> `233a616e0fe5`. O espelho `docs/pwa-mecatronica/` recebe os
+  mesmos 6 blobs; `app.js`, `styles.css`, `index.html` e o `PRECACHE` nao se
+  mexem porque os nomes dos arquivos sao os mesmos (12 caminhos no lote: 6 de
+  fonte + 6 de espelho). Cache da missao
+  **v14 -> v15**, com o pino do selftest e os do smoke (inclusive a variavel
+  `v14Key`, que passa a `chaveCache` para nao mentir na proxima subida) no
+  mesmo commit. Selftest **53/53**, `tests/test_pwa.py` **24/24** (a guarda do
+  espelho byte a byte e a contagem de 17 arquivos da cerca passam), smoke
+  **rc 0** com o SW v15 no ar e os 17 itens do precache; os dois retratos do
+  primeiro bloco carregam com `naturalWidth=256` em 390 e em 1280, sem cair no
+  selo de letra.
 * **20/12/2026** (lote local, sem push): **paridade do parser $CCK com o motor
   da PWA** — `kart_telemetry/parser.py` passa a seguir quadro a quadro a ordem
   de checagem de `parseFrame()` em `app/assets/js/kart.js`: `>` vira ACK e

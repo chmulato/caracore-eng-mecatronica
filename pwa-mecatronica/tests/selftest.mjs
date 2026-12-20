@@ -71,9 +71,9 @@ checar("os arquivos prometidos pelo service worker existem no disco", () => {
     assert(existsSync(path.resolve(base, e)), "precache promete " + e + ", que nao existe");
   });
 });
-checar("o cache do service worker comeca em v14", () => {
+checar("o cache do service worker comeca em v15", () => {
   const sw = readFileSync(path.join(base, "sw.js"), "utf8");
-  assert(/var CACHE_VERSION = "v14";/.test(sw), "CACHE_VERSION explicito v14 nao encontrado");
+  assert(/var CACHE_VERSION = "v15";/.test(sw), "CACHE_VERSION explicito v15 nao encontrado");
 });
 
 console.log("Grupo 2 — personagens Alex e Devia");
