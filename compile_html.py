@@ -759,6 +759,7 @@ def main():
         '            <li class="nav-divider" aria-hidden="true"></li>',
         '            <li><a class="nav-external" href="https://www.caracore.com.br/" target="_blank" rel="noopener">Cara Core Informática ↗</a></li>',
         '            <li><a class="nav-external" href="https://download.caracore.com.br/download.html#rebeldia" target="_blank" rel="noopener">Central de Downloads ↗</a></li>',
+        '            <li><a class="nav-external" href="https://caracol.caracore.com.br/" target="_blank" rel="noopener">Caracol Lab · escola ↗</a></li>',
         '            <li><a class="nav-external" href="https://www.caracore.com.br/portfolio.html" target="_blank" rel="noopener">Outros produtos ↗</a></li>',
     ])
 
@@ -778,12 +779,14 @@ def main():
                 <h1 class="cover-title">A Rebeldia da Mecatrônica</h1>
                 <p class="cover-subtitle">Romance Instrutivo de Tecnologia e Sociedade</p>
                 <p class="cover-publisher">Cara Core Informática</p>
-                <p class="cover-positioning">Um livro da Cara Core Informática: engenharia contada como história, com desafios práticos.</p>
+                <p class="cover-positioning">Um livro da Cara Core Informática e material da escola Caracol Lab: engenharia contada como história, com desafios práticos.</p>
                 <div class="cover-badges">
                     <span class="status-badge status-available">Livro · Disponível</span>
                     <span class="status-badge status-pilot">App Universo Rebeldia · Piloto</span>
+                    <span class="status-badge status-pilot">Três Dedos · Missão de bancada</span>
                 </div>
                 <a href="app/" class="app-cta-btn">Entrar no Universo Rebeldia</a>
+                <a href="pwa-mecatronica/" class="app-cta-btn">Abrir a missão Três Dedos</a>
                 <a href="romance_instrutivo.pdf" class="download-cta-btn" download>Baixar PDF</a>
                 <p class="cover-access">Leitura online e PDF gratuitos.</p>
                 <div class="dedication">
@@ -814,6 +817,7 @@ def main():
                 <a href="https://eng.caracore.com.br/">eng.caracore.com.br</a>
                 <a href="app/">Universo Rebeldia (app)</a>
                 <a href="https://download.caracore.com.br/download.html#rebeldia">Central de Downloads</a>
+                <a href="https://caracol.caracore.com.br/wiki/projeto-rebeldia.html">Wiki da escola · ficha do livro</a>
                 <a href="https://www.caracore.com.br/portfolio.html">Portfólio</a>
                 <a href="https://www.caracore.com.br/ecosistema.html#roadmap">Ecossistema</a>
             </nav>

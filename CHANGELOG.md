@@ -19,6 +19,35 @@ livro <-> loja.
 
 ### Adicionado
 
+* **20/12/2026** (lote local, sem push): **reciprocidade com a loja da escola —
+  a vitrine nomeia o Caracol Lab e devolve o link da ficha** — `compile_html.py`
+  (+5/−1) e `docs/index.html` regenerado (+3/−1): a frase do ápice passa a
+  «Um livro da Cara Core Informática **e material da escola Caracol Lab**:
+  engenharia contada como história, com desafios práticos»; a gaveta de navegação
+  ganha `Caracol Lab · escola ↗` → `https://caracol.caracore.com.br/`; o rodapé
+  ganha `Wiki da escola · ficha do livro` →
+  `https://caracol.caracore.com.br/wiki/projeto-rebeldia.html`. **Nenhum binário
+  novo e nenhuma carga externa**: são três âncoras, o `PRECACHE` e os
+  `service-worker.js` não se mexem, e o app fica intocado de propósito — mexer em
+  `docs/app/index.html` exigiria subir a revisão do cache e reabrir o portão da
+  PWA por uma linha de texto.
+  **Deriva achada ao medir (e consertada aqui):** o gerador **não** emitia as duas
+  linhas do CTA da missão que `ef25fa9` escreveu à mão na vitrine — um
+  `python compile_html.py` apagava o selo «Três Dedos · Missão de bancada» e o
+  botão «Abrir a missão Três Dedos», e o `test_ctas_point_to_support_app` era
+  justamente o portão que cairia. As duas linhas entram no molde. Prova: regenerar
+  a partir do commit anterior, numa cópia limpa, dava **−2** linhas; regenerar
+  agora dá **exatamente as minhas 3** e a segunda rodada é **byte-idêntica**
+  (gerador idempotente).
+  **Portão 24/24 antes × depois** (`python -m pytest tests/ -q`, 65,34 s →
+  41,57 s), com os pinos remidos: `ecosistema.html#roadmap` ainda **2** na
+  vitrine, `class="character-card"` ainda **5**, `Três Dedos` presente,
+  `ecossistema#roadmap` (o quebrado) ausente dos quatro arquivos varridos.
+  `git diff --check` rc 0, BOM 0, U+FFFD 0, blobs em LF como antes.
+  **Dependência de ordem declarada:** a ficha ainda é **404 no ar** — os commits
+  da loja (`2ea968b`, `24b696e`, `95f624b`, `af6ab00`) não foram empurrados. Se só
+  a casa do livro subir, o rodapé aponta para página que não existe; a ordem
+  segura é **loja → casa do livro**.
 * **20/12/2026** (lote local, sem push): **guia de leitura na aba História — a
   etapa de agora explicada para leigo + a fila do que já se aprendeu** — a aba
   passa a abrir, sempre, com um painel entre a história e as fichas:
