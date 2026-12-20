@@ -70,7 +70,7 @@ livro <-> loja.
   (`d94f08db…` aposentado); o gate pina os valores novos e `caracore-loja`
   repina os mesmos em `ba8d954` (cartão, JSON do catálogo, memória).
 
-* **19/12/2026** (lote local, sem push): a contagem da Linha do tempo concorda
+* **19/12/2026** (publicado em `09aa4c3`): a contagem da Linha do tempo concorda
   em português — «1 marco» quando o filtro deixa um único evento (antes,
   «1 marcos»); cache v21 -> v22 com o pino no gate, e o contrato da tela
   passa a exigir «10 marcos» na abertura e «1 marco» no filtro Robótica.
@@ -121,11 +121,12 @@ livro <-> loja.
   no cartão, no JSON do catálogo e na memória da oficina. Sem tags e sem
   releases nos dois repositórios.
 * Série da noite de 19/12: `63daf40` -> `5681935` -> `6be481a` -> `9189a0d` ->
-  `e0055a1` -> `8e0b778`, empurrada em fast-forward para `origin/master`; o Par
-  da loja `ba8d954` também foi empurrado. Deploy conferido pelos bytes servidos
-  (`/app/service-worker.js` com `v21`, `/robots.txt` em 200, `/app/index.html`
-  com as duas telas novas no menu e o PDF em 19.258.658 bytes) com
-  cache-buster. Sem tags e sem releases nos dois repositórios.
+  `e0055a1` -> `8e0b778` -> `6bb2fbe` -> `09aa4c3`, empurrada em fast-forward
+  para `origin/master`; o Par da loja `ba8d954` também foi empurrado. Deploy
+  conferido pelos bytes servidos (`/app/service-worker.js` com `v22` e o
+  ternário «marco/marcos» no `/app/assets/js/app.js`, `/robots.txt` em 200,
+  `/app/index.html` com as duas telas novas no menu e o PDF em 19.258.658
+  bytes) com cache-buster. Sem tags e sem releases nos dois repositórios.
 
 ---
 
