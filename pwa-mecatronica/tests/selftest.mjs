@@ -70,9 +70,9 @@ checar("os arquivos prometidos pelo service worker existem no disco", () => {
     assert(existsSync(path.resolve(base, e)), "precache promete " + e + ", que nao existe");
   });
 });
-checar("o cache do service worker comeca em v6", () => {
+checar("o cache do service worker comeca em v7", () => {
   const sw = readFileSync(path.join(base, "sw.js"), "utf8");
-  assert(/var CACHE_VERSION = "v6";/.test(sw), "CACHE_VERSION explicito v6 nao encontrado");
+  assert(/var CACHE_VERSION = "v7";/.test(sw), "CACHE_VERSION explicito v7 nao encontrado");
 });
 
 console.log("Grupo 2 — personagens Alex e Devia");
@@ -94,6 +94,22 @@ checar("devia tem a grafia canonica sem acento", () => {
   assert(typeof devia.papel === "string" && devia.papel.length > 0, "devia sem papel definido");
   assert(typeof devia.titulo === "string" && devia.titulo.includes("Reino OIDC"),
     "devia sem titulo vinculado ao Reino OIDC");
+});
+checar("a ficha da Devia nomeia o reino e convida com URL pinada", () => {
+  const devia = cenario.personagens.find((p) => p.id === "devia");
+  assert(devia.reino, "devia sem campo reino");
+  assert(devia.reino.nome === "Reino da Identidade Federada", "nome do reino inesperado: " + devia.reino.nome);
+  assert(devia.reino.url === "https://oidc.caracore.com.br/", "URL do reino inesperada: " + devia.reino.url);
+  assert(/entidades federadas/.test(devia.reino.convite), "o convite nao nomeia as entidades federadas");
+  assert(devia.reino.convite.length > 80 && devia.reino.convite.length < 480,
+    "convite fora da faixa de tamanho: " + devia.reino.convite.length + " chars");
+});
+checar("o app renderiza o convite como link noopener sem pedir nada de fora", () => {
+  const src = readFileSync(path.join(base, "js", "app.js"), "utf8");
+  assert(src.includes("p.reino"), "renderHistoria nao le o campo reino");
+  assert(src.includes('link.rel = "noopener noreferrer"'), "link do reino sem noopener");
+  assert(src.includes('link.target = "_blank"'), "link do reino sem _blank");
+  assert(!/fetch\(\s*["']https?:/.test(src), "a pagina pede algo a uma origem externa so de abrir");
 });
 
 console.log("Grupo 3 — fluxo principal de diagnostico (acerto e erro)");
@@ -219,7 +235,7 @@ checar("a camada gotica e serifada do sistema e nao puxa nada de fora", () => {
 });
 checar("os alvos interativos mantem o piso de 44px no CSS", () => {
   const css = readFileSync(path.join(base, "styles.css"), "utf8");
-  [".aba", ".gaveta", ".botao-linha", ".botao-avancar"].forEach((classe) => {
+  [".aba", ".gaveta", ".botao-linha", ".botao-avancar", ".ficha-reino"].forEach((classe) => {
     const m = css.match(new RegExp("\\" + classe + "\\s*\\{[^}]*\\}"));
     assert(m, "classe " + classe + " sumiu do CSS");
     assert(/min-height:\s*44px/.test(m[0]), classe + " sem piso de 44px");

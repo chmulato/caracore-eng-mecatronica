@@ -263,6 +263,14 @@
         cartao.appendChild(el("strong", null, p.nome));
         cartao.appendChild(el("p", null, p.papel));
         if (p.nota) cartao.appendChild(el("p", "nota", p.nota));
+        if (p.reino) {
+          cartao.appendChild(el("p", "reino-convite", p.reino.convite));
+          var link = el("a", "ficha-reino", p.reino.rotulo + " ↗");
+          link.href = p.reino.url;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          cartao.appendChild(link);
+        }
         dupla.appendChild(cartao);
       });
       raiz.appendChild(dupla);

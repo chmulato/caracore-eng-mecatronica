@@ -19,6 +19,24 @@ livro <-> loja.
 
 ### Adicionado
 
+* **20/12/2026** (lote local, sem push): **Devia ganha a explicação do reino de
+  origem para leigos** — a ficha da personagem na aba «História» da missão
+  «Três Dedos» recebe o campo `reino`: uma explicação em linguagem leiga (o
+  reino onde as entidades federadas — cada loja, sistema e robô — combinam
+  entre si quem é quem e até onde vai a palavra de cada um) e o convite para
+  conhecer o **Reino da Identidade Federada (Reino OIDC)** em
+  `https://oidc.caracore.com.br/`, vivo (HTTP 200) e conferido antes de o
+  convite ser publicado. O link renderiza `target="_blank"` com
+  `rel="noopener noreferrer"` e não gera tráfego de existir: o smoke reconfere
+  a sessão com zero requisições externas e mede o alvo de toque do convite
+  (≥44 px). Divergência medida e declarada: o despacho grafou «Reino das
+  *Entidades* Federadas», mas o título publicado no domínio é «Reino da
+  *Identidade* Federada» — a copy seguiu o título do site para o visitante
+  chegar numa porta com o nome que lê na ficha, e «entidades federadas»
+  permanece como termo dentro do convite. Cache da missão v6 -> v7; o gate
+  sobe para 27 auto-verificações (URL pinada, noopener, piso de 44 px e zero
+  tráfego do convite) e o smoke ganha a perna clicada da aba História.
+
 * **19/12/2026** (lote local, sem push): o CTA da vitrine e da barra lateral
   passa a nomear a aplicação de apoio recém-publicada na cerca — a missão
   **Três Dedos: o Vazamento**. `docs/index.html` ganha o botão «Abrir a missão

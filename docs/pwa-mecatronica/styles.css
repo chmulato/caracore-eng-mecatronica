@@ -9,6 +9,7 @@
   --linha: #2c3d52;
   --alex: #b4552d;
   --devia: #347595;
+  --devia-claro: #8fc7e8;
   --ok: #3f9c5d;
   --erro: #e07a5f;
   --ferrugem: #8a3b1e;
@@ -273,6 +274,23 @@ main {
 .ficha-devia { border-top: 4px solid var(--devia); }
 .ficha p { margin: 6px 0 0; }
 .ficha .nota { font-size: 0.82rem; color: var(--tinta-suave); }
+.ficha .reino-convite { font-size: 0.9rem; color: var(--tinta); }
+
+.ficha-reino {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 10px;
+  padding: 10px 16px;
+  border: 1px solid var(--devia);
+  border-radius: 8px;
+  background: rgba(52, 117, 149, 0.14);
+  color: var(--devia-claro);
+  font-weight: 600;
+  text-decoration: none;
+}
+.ficha-reino:hover { background: rgba(52, 117, 149, 0.28); }
+.ficha-reino:focus-visible { outline: 2px solid var(--devia-claro); outline-offset: 2px; }
 
 .rodape {
   border-top: 1px solid var(--linha);

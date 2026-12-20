@@ -16,7 +16,13 @@
       "id": "devia",
       "nome": "Devia",
       "papel": "Contrato e fronteira: define o que vale como sinal, exige registro e devolve cada leitura à sua área de competência.",
-      "titulo": "Integradora Suprema do Reino OIDC"
+      "titulo": "Integradora Suprema do Reino OIDC",
+      "reino": {
+        "nome": "Reino da Identidade Federada",
+        "url": "https://oidc.caracore.com.br/",
+        "rotulo": "Conhecer o Reino OIDC",
+        "convite": "A Devia não nasceu neste livro. Ela vem do Reino da Identidade Federada — o Reino OIDC —, onde as entidades federadas combinam entre si quem é quem e até onde vai a palavra de cada uma: uma loja confia num cliente sem saber a senha dele, um robô obedece sem desconfiar da ordem. É desse jeito de combinar que ela trouxe a mania de exigir registro antes de acreditar. Quer ver de onde ela fala?"
+      }
     }
   ],
   "inicio": "cena-sintoma",

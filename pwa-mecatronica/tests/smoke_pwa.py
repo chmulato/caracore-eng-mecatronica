@@ -8,7 +8,7 @@ com `python -c "from importlib.metadata import version; print(version('playwrigh
 Cobre o roteiro do dono como portoes medidos:
   1. servidor HTTP estatico temporario (stdlib, sem npx) e abertura da cerca;
   2. manifest instalavel (id, start_url, scope, standalone, icones 192/512/
-     maskable) e Service Worker v6 com os 17 itens do precache (7 nucleos +
+     maskable) e Service Worker v7 com os 17 itens do precache (7 nucleos +
      6 retratos + 4 icones);
   3. offline real com recarga;
   4. fluxo Alex x Devia COM CLIKES: 1 erro propositado (contradicao sem
@@ -34,7 +34,7 @@ PWA_DIR = ROOT_DIR / "pwa-mecatronica"
 PORT = 4173
 BASE_URL = f"http://localhost:{PORT}/pwa-mecatronica/"
 STORAGE_KEY = "mecatronica-tres-dedos:progresso-v1"
-CACHE_ESPERADO = "mecatronica-tres-dedos-v6"
+CACHE_ESPERADO = "mecatronica-tres-dedos-v7"
 
 
 class QuietHandler(SimpleHTTPRequestHandler):
@@ -105,26 +105,26 @@ def main():
             assert any("maskable" in i.get("purpose", "") for i in manifest.get("icons", [])), \
                 "manifest sem purpose maskable"
 
-            # 3. Service Worker e Cache Storage v6 (17 itens: 7 nucleos + 6 retratos + 4 icones)
+            # 3. Service Worker e Cache Storage v7 (17 itens: 7 nucleos + 6 retratos + 4 icones)
             page.wait_for_function("() => navigator.serviceWorker && navigator.serviceWorker.ready")
             sw_info = page.evaluate("""async () => {
                 const reg = await navigator.serviceWorker.ready;
                 const keys = await caches.keys();
-                const v6Key = keys.find(k => k.includes('v6'));
-                const cachedUrls = v6Key ? (await (await caches.open(v6Key)).keys()).map(r => r.url) : [];
+                const v7Key = keys.find(k => k.includes('v7'));
+                const cachedUrls = v7Key ? (await (await caches.open(v7Key)).keys()).map(r => r.url) : [];
                 return {
                     active: Boolean(reg.active),
                     cacheKeys: keys,
-                    v6Key,
+                    v7Key,
                     cachedCount: cachedUrls.length,
                     scope: reg.scope,
                 };
             }""")
             assert sw_info["active"], "Service Worker nao esta ativo"
-            assert sw_info["v6Key"] == CACHE_ESPERADO, \
-                f"Cache v6 nao encontrado. Chaves: {sw_info['cacheKeys']}"
+            assert sw_info["v7Key"] == CACHE_ESPERADO, \
+                f"Cache v7 nao encontrado. Chaves: {sw_info['cacheKeys']}"
             assert sw_info["cachedCount"] == 17, \
-                f"Esperado 17 itens no precache v5, achado {sw_info['cachedCount']}"
+                f"Esperado 17 itens no precache v7, achado {sw_info['cachedCount']}"
             assert sw_info["scope"].endswith("/pwa-mecatronica/"), \
                 f"escopo do SW fora da cerca: {sw_info['scope']}"
 
@@ -193,6 +193,18 @@ def main():
             page.wait_for_selector(".dupla", timeout=5000)
             fichas = page.locator(".ficha").all_inner_texts()
             assert len(fichas) == 2 and "Alex moderno" in fichas[0] and "Devia" in fichas[1]
+
+            # convite ao Reino OIDC na ficha da Devia: link real, noopener, sem trafego externo
+            reino = page.locator(".ficha-devia a.ficha-reino")
+            assert reino.count() == 1, f"convite do reino ausente na ficha da Devia ({reino.count()} links)"
+            assert reino.get_attribute("href") == "https://oidc.caracore.com.br/", \
+                f"href do reino inesperado: {reino.get_attribute('href')}"
+            assert "noopener" in (reino.get_attribute("rel") or ""), "link do reino sem noopener"
+            assert "entidades federadas" in page.locator(".ficha-devia .reino-convite").inner_text().lower(), \
+                "o convite renderizado nao nomeia as entidades federadas"
+            altura_reino = reino.evaluate("e => e.getBoundingClientRect().height")
+            assert altura_reino >= 44, f"alvo do convite com {round(altura_reino)} px de altura"
+            assert not external_requests, f"o convite gerou trafego externo so de existir: {external_requests}"
             page.get_by_role("button", name="Bancada").click()
             page.get_by_role("button", name="Reiniciar o cenario").click()
             page.wait_for_selector(".gaveta", timeout=5000)
@@ -225,7 +237,7 @@ def main():
             assert not console_errors, f"Erros no console: {console_errors}"
             assert not page_errors, f"Erros nao tratados na pagina: {page_errors}"
 
-            print("OK — Manifest instalavel (id/scope/standalone + icones 192/512/maskable), SW v6 ativo "
+            print("OK — Manifest instalavel (id/scope/standalone + icones 192/512/maskable), SW v7 ativo "
                   "(17 itens: 7 nucleos + 6 retratos + 4 icones) e escopo dentro da cerca, offline "
                   "funcional, fluxo Alex x Devia clicado de ponta a ponta (erro + 4 blocos + retrato do "
                   "encerramento + fallback textual + reinicio), 390x844/768x1024/1280x800 sem overflow "
