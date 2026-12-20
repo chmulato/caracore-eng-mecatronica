@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 STATE_KEY = "universo-rebeldia-state-v1"
 # Pino do gate: mudar app/** ou docs/app/** exige subir CACHE_NAME no service
 # worker e este pino no mesmo commit, ou os clientes ficam com cache velho.
-CACHE_VERSION = "v21"
+CACHE_VERSION = "v22"
 
 
 class QuietHandler(SimpleHTTPRequestHandler):
@@ -226,11 +226,12 @@ class JourneyTests(unittest.TestCase):
         expect(self.page.locator(".primary-nav a[href=\"#/conceitos\"]")).to_have_count(1)
         self.open("#/timeline")
         expect(self.page.locator("#technology-timeline .timeline-event")).to_have_count(10)
+        expect(self.page.locator("#timeline-count")).to_have_text("10 marcos")
         expect(self.page.locator("#timeline-filters button")).to_have_count(7)
         expect(self.page.locator(".primary-nav a[href=\"#/timeline\"]")).to_have_count(1)
         self.page.locator('#timeline-filters button[data-timeline-category="robotica"]').click()
         expect(self.page.locator("#technology-timeline .timeline-event")).to_have_count(1)
-        expect(self.page.locator("#timeline-count")).to_have_text("1 marcos")
+        expect(self.page.locator("#timeline-count")).to_have_text("1 marco")
 
     def test_storage_failures_are_explicit(self):
         self.open("#/refletir?c=01_cascavel_z80")

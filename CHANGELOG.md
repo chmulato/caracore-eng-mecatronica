@@ -70,6 +70,17 @@ livro <-> loja.
   (`d94f08db…` aposentado); o gate pina os valores novos e `caracore-loja`
   repina os mesmos em `ba8d954` (cartão, JSON do catálogo, memória).
 
+* **19/12/2026** (lote local, sem push): a contagem da Linha do tempo concorda
+  em português — «1 marco» quando o filtro deixa um único evento (antes,
+  «1 marcos»); cache v21 -> v22 com o pino no gate, e o contrato da tela
+  passa a exigir «10 marcos» na abertura e «1 marco» no filtro Robótica.
+
+### Nota de migração de cache (v21 -> v22)
+
+* O cache sobe de `v21` para `v22` pela correção de concordância na linha do
+  tempo. Com `SKIP_WAITING` ativo desde `14c3cce`, a troca se aplica **sem
+  fechar e reabrir**.
+
 ### Nota de migração de cache (v20 -> v21)
 
 * O cache sobe de `v20` para `v21` pela reativação das duas telas. Com

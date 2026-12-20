@@ -1076,7 +1076,8 @@
     const events = activeTimelineCategory === "all"
       ? timeline
       : timeline.filter((event) => event.category === activeTimelineCategory);
-    document.querySelector("#timeline-count").textContent = `${events.length} marcos`;
+    document.querySelector("#timeline-count").textContent =
+      `${events.length} ${events.length === 1 ? "marco" : "marcos"}`;
     document.querySelector("#timeline-filters").innerHTML = timelineCategories().map((category) =>
       `<button class="encyclopedia-filter${category.id === activeTimelineCategory ? " active" : ""}" type="button" data-timeline-category="${escapeHtml(category.id)}" aria-pressed="${category.id === activeTimelineCategory}">${escapeHtml(category.title)}</button>`
     ).join("");
