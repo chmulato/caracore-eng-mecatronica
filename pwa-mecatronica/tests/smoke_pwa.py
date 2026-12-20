@@ -7,13 +7,15 @@ com `python -c "from importlib.metadata import version; print(version('playwrigh
 
 Cobre o roteiro do dono como portoes medidos:
   1. servidor HTTP estatico temporario (stdlib, sem npx) e abertura da cerca;
-  2. manifest e Service Worker v3 com os 13 itens do precache
-     (7 nucleos + 6 retratos de dialogo);
+  2. manifest instalavel (id, start_url, scope, standalone) e Service Worker
+     v4 com os 13 itens do precache (7 nucleos + 6 retratos de dialogo);
   3. offline real com recarga;
   4. fluxo Alex x Devia COM CLIKES: 1 erro propositado (contradicao sem
      avancar), os 4 blocos corretos ate 'Caso encerrado', alternancia de abas
      e reinicio; os retratos decodificam e o selo de letra volta como
      fallback textual se um retrato falhar;
+  4b. responsividade real: 390x844, 768x1024 e 1280x800 sem overflow
+     horizontal, com alvos de toque >= 44 px medidos no celular;
   5. importador local de snapshot (aba Kart): CSV valido resume anomalia e
      arquivo malformado e rejeitado sem quebrar a UI;
   6. localStorage conferido DEPOIS da interacao: so a chave do jogo, sem
@@ -35,7 +37,7 @@ PWA_DIR = ROOT_DIR / "pwa-mecatronica"
 PORT = 4173
 BASE_URL = f"http://localhost:{PORT}/pwa-mecatronica/"
 STORAGE_KEY = "mecatronica-tres-dedos:progresso-v1"
-CACHE_ESPERADO = "mecatronica-tres-dedos-v3"
+CACHE_ESPERADO = "mecatronica-tres-dedos-v4"
 
 CSV_SNAPSHOT = "\n".join([
     "id,seq_ms,recorded_at_utc,rpm,temp_decidegc,batt_mv,ax_mg,ay_mg,az_mg,flags,raw_frame",
@@ -92,6 +94,9 @@ def main():
                 ".every(i => i.complete && i.naturalWidth >= 64)", timeout=8000)
             assert page.locator("img.retrato").count() == 2, \
                 f"esperado 2 retratos na bancada, achado {page.locator('img.retrato').count()}"
+            selo_escondido = page.evaluate(
+                "() => getComputedStyle(document.querySelector('.retrato-caixa .selo')).display === 'none'")
+            assert selo_escondido, "o selo de letra deveria ficar oculto enquanto o retrato carrega"
 
             # 2. Manifest
             manifest_href = page.locator('link[rel="manifest"]').get_attribute("href")
@@ -102,26 +107,28 @@ def main():
             for campo in ("name", "short_name", "start_url", "display", "icons"):
                 assert manifest.get(campo), f"Campo '{campo}' ausente no manifest"
             assert manifest["display"] == "standalone", f"display inesperado: {manifest['display']}"
+            assert manifest.get("id"), "manifest sem id explicito"
+            assert manifest.get("scope") == "./", f"scope inesperada: {manifest.get('scope')}"
 
-            # 3. Service Worker e Cache Storage v3 (13 itens: 7 nucleos + 6 retratos)
+            # 3. Service Worker e Cache Storage v4 (13 itens: 7 nucleos + 6 retratos)
             page.wait_for_function("() => navigator.serviceWorker && navigator.serviceWorker.ready")
             sw_info = page.evaluate("""async () => {
                 const reg = await navigator.serviceWorker.ready;
                 const keys = await caches.keys();
-                const v3Key = keys.find(k => k.includes('v3'));
-                const cachedUrls = v3Key ? (await (await caches.open(v3Key)).keys()).map(r => r.url) : [];
+                const v4Key = keys.find(k => k.includes('v4'));
+                const cachedUrls = v4Key ? (await (await caches.open(v4Key)).keys()).map(r => r.url) : [];
                 return {
                     active: Boolean(reg.active),
                     cacheKeys: keys,
-                    v3Key,
+                    v4Key,
                     cachedCount: cachedUrls.length,
                 };
             }""")
             assert sw_info["active"], "Service Worker nao esta ativo"
-            assert sw_info["v3Key"] == CACHE_ESPERADO, \
-                f"Cache v3 nao encontrado. Chaves: {sw_info['cacheKeys']}"
+            assert sw_info["v4Key"] == CACHE_ESPERADO, \
+                f"Cache v4 nao encontrado. Chaves: {sw_info['cacheKeys']}"
             assert sw_info["cachedCount"] == 13, \
-                f"Esperado 13 itens no precache v3, achado {sw_info['cachedCount']}"
+                f"Esperado 13 itens no precache v4, achado {sw_info['cachedCount']}"
 
             # 4. Offline real
             context.set_offline(True)
@@ -165,12 +172,13 @@ def main():
                 "() => Array.from(document.querySelectorAll('img.retrato'))"
                 ".every(i => i.complete && i.naturalWidth >= 64)", timeout=8000)
 
-            # fallback textual: retrato quebrado devolve o selo de letra
+            # fallback textual: retrato quebrado devolve o selo de letra (display real)
             fallback_ok = page.evaluate("""() => {
                 const caixa = document.querySelector('.retrato-caixa');
                 const img = caixa.querySelector('img.retrato');
                 img.dispatchEvent(new Event('error'));
-                return caixa.querySelector('.selo').hidden === false && img.hidden === true;
+                return getComputedStyle(caixa.querySelector('.selo')).display !== 'none'
+                    && getComputedStyle(img).display === 'none';
             }""")
             assert fallback_ok, "o selo de letra nao voltou quando o retrato falhou"
 
@@ -193,6 +201,26 @@ def main():
             assert page.locator(".trilha-ponto").inner_text() == "Gaveta 1 de 4"
             progresso2 = json.loads(page.evaluate("(k) => localStorage.getItem(k)", STORAGE_KEY))
             assert progresso2["atual"] == "cena-sintoma" and progresso2["completo"] is False
+
+            # 5e. responsividade real: tres viewports sem overflow horizontal
+            for largura, altura in ((390, 844), (768, 1024), (1280, 800)):
+                page.set_viewport_size({"width": largura, "height": altura})
+                page.wait_for_timeout(200)
+                med = page.evaluate("""() => {
+                    const de = document.scrollingElement || document.documentElement;
+                    const ofensores = Array.from(document.querySelectorAll('main *, .topo *, .abas *, .rodape *'))
+                        .filter(e => e.getBoundingClientRect().right > window.innerWidth + 1)
+                        .map(e => e.className || e.tagName);
+                    return {sw: de.scrollWidth, cw: de.clientWidth, ofensores};
+                }""")
+                assert med["sw"] <= med["cw"], \
+                    f"overflow horizontal em {largura}x{altura}: scrollWidth {med['sw']} > clientWidth {med['cw']}"
+                assert not med["ofensores"], f"elementos fora da tela em {largura}x{altura}: {med['ofensores'][:5]}"
+                if largura == 390:
+                    pequenos = page.evaluate("""() => Array.from(document.querySelectorAll('.aba, .gaveta, .botao-linha'))
+                        .filter(b => b.getBoundingClientRect().height < 44)
+                        .map(b => (b.className || b.tagName) + ':' + Math.round(b.getBoundingClientRect().height))""")
+                    assert not pequenos, f"alvos de toque abaixo de 44 px a 390x844: {pequenos}"
 
             # 6. importador de snapshot (aba Kart), somente leitura
             page.get_by_role("button", name="Kart").click()
@@ -232,11 +260,12 @@ def main():
             assert not console_errors, f"Erros no console: {console_errors}"
             assert not page_errors, f"Erros nao tratados na pagina: {page_errors}"
 
-            print("OK — Manifest valido, SW v3 ativo (13 itens: 7 nucleos + 6 retratos), offline "
-                  "funcional, fluxo Alex x Devia clicado de ponta a ponta (erro + 4 blocos + retrato do "
-                  "encerramento + fallback textual + reinicio), importador de snapshot resume anomalia e "
-                  "rejeita malformado sem quebrar, localStorage so com o progresso do jogo e zero erros "
-                  "de console.")
+            print("OK — Manifest instalavel (id/scope/standalone), SW v4 ativo (13 itens: 7 nucleos + "
+                  "6 retratos), offline funcional, fluxo Alex x Devia clicado de ponta a ponta (erro + "
+                  "4 blocos + retrato do encerramento + fallback textual + reinicio), 390x844/768x1024/"
+                  "1280x800 sem overflow horizontal com alvos >= 44 px, importador de snapshot resume "
+                  "anomalia e rejeita malformado sem quebrar, localStorage so com o progresso do jogo e "
+                  "zero erros de console.")
             browser.close()
     finally:
         server.shutdown()

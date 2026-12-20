@@ -1,4 +1,5 @@
 {
+  "id": "./",
   "name": "Três Dedos: o Vazamento — Mecatrônica",
   "short_name": "Tres Dedos",
   "description": "Missão educativa offline na bancada de Alex e Devia: descubra os dois vazamentos do AMR 12.",
@@ -8,8 +9,8 @@
   "orientation": "portrait",
   "lang": "pt-BR",
   "dir": "ltr",
-  "background_color": "#0f172a",
-  "theme_color": "#0f172a",
+  "background_color": "#0c1219",
+  "theme_color": "#0c1219",
   "icons": [
     {
       "src": "./icons/icone.svg",

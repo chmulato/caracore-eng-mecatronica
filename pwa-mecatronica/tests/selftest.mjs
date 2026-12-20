@@ -70,9 +70,9 @@ checar("os arquivos prometidos pelo service worker existem no disco", () => {
     assert(existsSync(path.resolve(base, e)), "precache promete " + e + ", que nao existe");
   });
 });
-checar("o cache do service worker comeca em v3", () => {
+checar("o cache do service worker comeca em v4", () => {
   const sw = readFileSync(path.join(base, "sw.js"), "utf8");
-  assert(/var CACHE_VERSION = "v3";/.test(sw), "CACHE_VERSION explicito v3 nao encontrado");
+  assert(/var CACHE_VERSION = "v4";/.test(sw), "CACHE_VERSION explicito v4 nao encontrado");
 });
 
 console.log("Grupo 2 — personagens Alex e Devia");
@@ -258,6 +258,35 @@ checar("o motor mapeia expressao por bloco e mantem fallback textual", () => {
   });
   assert(/img\.addEventListener\("error"/.test(src), "retrato sem fallback quando a imagem falha");
   assert(/selo\.hidden = false/.test(src), "selo de letra nao e devolvido no fallback");
+});
+
+console.log("Grupo 6 — instalacao no Chrome e camada gotica editorial");
+const manifest = JSON.parse(readFileSync(path.join(base, "manifest.webmanifest"), "utf8"));
+checar("o manifest e instalavel: id, start_url, scope, standalone e icones no disco", () => {
+  assert(manifest.id === "./", "manifest sem id explicito: " + manifest.id);
+  assert(manifest.start_url === "./", "start_url inesperada: " + manifest.start_url);
+  assert(manifest.scope === "./", "scope inesperada: " + manifest.scope);
+  assert(manifest.display === "standalone", "display inesperado: " + manifest.display);
+  assert(/^#[0-9a-fA-F]{6}$/.test(manifest.theme_color || ""), "theme_color invalido");
+  assert(Array.isArray(manifest.icons) && manifest.icons.length >= 1, "manifest sem icones");
+  manifest.icons.forEach((i) => {
+    assert(existsSync(path.resolve(base, i.src)), "icone aponta para arquivo ausente: " + i.src);
+  });
+});
+checar("a camada gotica e serifada do sistema e nao puxa nada de fora", () => {
+  const css = readFileSync(path.join(base, "styles.css"), "utf8");
+  assert(/--serifada:\s*Georgia/.test(css), "sem pilha serifada do sistema");
+  assert(!/@font-face/.test(css), "@font-face e dependencia externa");
+  assert(!/url\(\s*['"]?https?:/i.test(css), "CSS aponta para URL externa");
+  assert(/object-fit:\s*cover/.test(css), "retrato sem object-fit cover");
+});
+checar("os alvos interativos mantem o piso de 44px no CSS", () => {
+  const css = readFileSync(path.join(base, "styles.css"), "utf8");
+  [".aba", ".gaveta", ".botao-linha", ".botao-avancar", ".arquivo-snapshot"].forEach((classe) => {
+    const m = css.match(new RegExp("\\" + classe + "\\s*\\{[^}]*\\}"));
+    assert(m, "classe " + classe + " sumiu do CSS");
+    assert(/min-height:\s*44px/.test(m[0]), classe + " sem piso de 44px");
+  });
 });
 
 console.log("");
