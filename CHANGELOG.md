@@ -19,10 +19,10 @@ livro <-> loja.
 
 ### Adicionado
 
-* **19/12/2026** (lote local, sem push): `docs/robots.txt` — o site respondia
+* **19/12/2026** (publicado em `8e0b778`): `docs/robots.txt` — o site respondia
   404 para robôs de busca; política mínima `User-agent: * / Allow: /`, sem
   sitemap porque o site tem duas URLs-réguia (`/` e `/app/`).
-* **19/12/2026** (lote local, sem push): o Mapa de conceitos e a Linha do
+* **19/12/2026** (publicado em `e0055a1`): o Mapa de conceitos e a Linha do
   tempo saem do ostracismo — `conceitos` e `timeline` entram na whitelist do
   roteador, `start()` passa a carregar e validar `data/conceitos.json` (5
   áreas, 16 conexões) e `data/timeline.json` (10 marcos), o menu lateral
@@ -109,10 +109,11 @@ livro <-> loja.
 * Par da loja: `caracore-loja` em `9214af4` repinou os mesmos valores do PDF
   no cartão, no JSON do catálogo e na memória da oficina. Sem tags e sem
   releases nos dois repositórios.
-* Série da noite de 19/12: `63daf40` -> `5681935` -> `6be481a` -> o commit
-  deste registro, empurrada em fast-forward para `origin/master`; o Par da
-  loja `ba8d954` também é empurrado. Deploy conferido pelos bytes servidos
-  (`/app/service-worker.js` com `v20` e o PDF em 19.258.658 bytes) com
+* Série da noite de 19/12: `63daf40` -> `5681935` -> `6be481a` -> `9189a0d` ->
+  `e0055a1` -> `8e0b778`, empurrada em fast-forward para `origin/master`; o Par
+  da loja `ba8d954` também foi empurrado. Deploy conferido pelos bytes servidos
+  (`/app/service-worker.js` com `v21`, `/robots.txt` em 200, `/app/index.html`
+  com as duas telas novas no menu e o PDF em 19.258.658 bytes) com
   cache-buster. Sem tags e sem releases nos dois repositórios.
 
 ---
