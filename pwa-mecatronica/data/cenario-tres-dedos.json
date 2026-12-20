@@ -30,6 +30,11 @@
     "cena-sintoma": {
       "titulo": "A garra que desce sem força",
       "atalho": "Sintoma",
+      "desafio": {
+        "habilidade": "Observar",
+        "peca": "garra",
+        "lei": "O desafio mora na peça acesa: registrar o que a máquina faz antes de encostar nela. Quem anota primeiro escolhe pela evidência, não pelo impulso."
+      },
       "alex": "O AMR 12 parou no corredor e a garra desceu devagar, como se estivesse com preguiça. Tem algo fugindo nessa máquina.",
       "devia": "Antes de tocar em qualquer coisa, combinamos o que vale como sinal: o tempo de descida, o barulho e o rastro no chão. Sem registro, não existe diagnóstico — existe folclore.",
       "pergunta": "Qual bloco de intenção você coloca primeiro na bancada?",
@@ -58,6 +63,11 @@
     "cena-mangueira": {
       "titulo": "A caça à mangueira",
       "atalho": "Mangueira",
+      "desafio": {
+        "habilidade": "Relacionar",
+        "peca": "mangueira",
+        "lei": "Testar é comparar: medir, mexer em uma coisa só, medir de novo. Trocar peça sem medir os dois lados é palpite com chave de fenda."
+      },
       "alex": "Chiado fino cheira a ar escapando. Em bancada velha, a suspeita número um é sempre uma conexão frouxa. Vamos testar sem quebrar nada.",
       "devia": "Teste de verdade é comparação: a mesma medição antes e depois do aperto. Se você não mediu os dois lados, não provou nada — só fez ginástica.",
       "pergunta": "Como você testa a hipótese da mangueira?",
@@ -86,6 +96,11 @@
     "cena-sensor": {
       "titulo": "O número que não se mexe",
       "atalho": "Sensor",
+      "desafio": {
+        "habilidade": "Verificar",
+        "peca": "sensor",
+        "lei": "Um número só vale se algo de verdade o mede: confrontar a tela com um instrumento independente antes de acreditar nela."
+      },
       "alex": "Se o ar fere por dentro e a mangueira está firme, falta escutar o que a máquina conta. Mas a tela jura que a pressão está estável.",
       "devia": "Todo sensor conta uma história dentro de um contrato: o que ele pode ver, de onde, e com que frequência. Fora dessa fronteira ele não mente — nunca soube.",
       "pergunta": "O que você faz com o número de pressão na tela?",
@@ -114,6 +129,11 @@
     "cena-diagnostico": {
       "titulo": "Duas fugas, um relatório",
       "atalho": "Diagnóstico",
+      "desafio": {
+        "habilidade": "Concluir",
+        "peca": "registro",
+        "lei": "Fechar o caso é isolar cada fuga com medição e deixar registro na frota. Consertar sem prova é sorte emprestada de amanhã."
+      },
       "alex": "Retrato fechado: o vedador interno da garra deixa o ar vazar, e o sensor travado deixa a verdade vazar. Duas fugas, um turno.",
       "devia": "A fronteira fecha aqui: cada defeito registrado com medição, hora e o que foi tocado. O ritual dos três dedos é cortesia de despedida, não ferramenta de ataque.",
       "pergunta": "Como você fecha o caso?",

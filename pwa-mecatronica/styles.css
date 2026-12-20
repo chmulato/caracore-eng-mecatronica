@@ -182,6 +182,66 @@ main {
 .mapa-resumo { margin: 10px 0 0; font-size: 0.88rem; color: var(--tinta); text-align: center; }
 .mapa-legenda { margin: 4px 0 0; font-size: 0.72rem; color: var(--tinta-suave); text-align: center; }
 
+/* Painel do desafio: a cena da máquina desenhada em SVG inline, com a peça
+   em jogo acesa (halo âmbar) e as outras apagadas — orientação visual para
+   a resposta, sem entregar a resposta. */
+.desafio {
+  background: var(--cartao);
+  border: 1px solid var(--linha);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin: 0 0 12px;
+  box-shadow: inset 0 0 0 1px rgba(237, 230, 214, 0.04);
+}
+.desafio-cab { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 6px; }
+.desafio-num {
+  font-size: 0.76rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--tinta-suave);
+}
+.chip-hab {
+  font-family: var(--serifada);
+  font-weight: 700;
+  font-size: 0.86rem;
+  color: var(--ouro);
+  border: 1px solid var(--ouro);
+  border-radius: 999px;
+  padding: 2px 12px;
+}
+.cena { display: block; width: 100%; max-width: 430px; height: auto; margin: 2px auto 4px; }
+.pc {
+  fill: none;
+  stroke: var(--tinta-suave);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.42;
+}
+.pc text { fill: var(--tinta-suave); stroke: none; font-family: var(--serifada); letter-spacing: 0.06em; }
+.pc .enchimento { fill: rgba(237, 230, 214, 0.06); }
+.pc .gota { fill: var(--devia-claro); stroke: none; }
+.pc .halo { display: none; }
+.pc-ativa { opacity: 1; stroke: var(--tinta); }
+.pc-ativa text { fill: var(--ouro); stroke: none; }
+.pc-ativa .halo {
+  display: block;
+  fill: none;
+  stroke: var(--alex);
+  stroke-width: 1.6;
+  stroke-dasharray: 5 4;
+  animation: desafio-brilho 2.4s ease-out infinite;
+}
+@keyframes desafio-brilho {
+  0% { opacity: 0.55; }
+  50% { opacity: 1; }
+  100% { opacity: 0.55; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pc-ativa .halo { animation: none; opacity: 0.9; }
+}
+.desafio-lei { margin: 6px 0 0; font-family: var(--serifada); font-size: 0.92rem; color: var(--tinta); }
+
 .cartao-titulo {
   margin: 0 0 12px;
   font-family: var(--serifada);

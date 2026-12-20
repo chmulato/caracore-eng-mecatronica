@@ -19,6 +19,22 @@ livro <-> loja.
 
 ### Adicionado
 
+* **20/12/2026** (lote local, sem push): **desafio visual dentro da gaveta na
+  missão «Três Dedos»** — cada bloco passa a mostrar um painel do desafio
+  antes da pergunta: selo «Desafio N de 4», a **habilidade do método** em
+  ordem (Observar → Relacionar → Verificar → Concluir), o **circuito da
+  máquina desenhado em SVG inline** (garra, mangueira com válvula, sensor com
+  mostrador «6,0 bar», caderno de registro — zero arquivo novo, zero carga
+  externa) com a peça do desafio **acesa sob halo âmbar tracejado** e as
+  demais apagadas, e uma **lei** que orienta o critério da resposta certa
+  sem nomear nenhuma jogada (o selftest veda copiar a intenção de qualquer
+  opção). O `validarCenario` agora recusa bloco sem `desafio` (habilidade,
+  peça, lei) ou com peça fora da cena — dente provado. Cache v8 -> v9;
+  selftest 30 -> 35 (contrato do JSON por bloco, recusa de bloco sem
+  desafio, ordem painel→pergunta no código, apagamento das peças e
+  reduced-motion do halo); smoke confere chip + peça acesa nos 4 blocos,
+  sumiço do painel no caso encerrado e volta ao Observar no reinício. Fotos
+  inspecionadas em 1280 (4 blocos) e 390 px (cena 328×114, sem overflow).
 * **20/12/2026** (lote local, sem push): **mapa gráfico do caso na missão
   «Três Dedos»** — a bancada ganha uma escada visual de 5 degraus (Sintoma →
   Mangueira → Sensor → Diagnóstico → Encerrado) desenhada a partir do

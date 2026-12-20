@@ -8,7 +8,7 @@ com `python -c "from importlib.metadata import version; print(version('playwrigh
 Cobre o roteiro do dono como portoes medidos:
   1. servidor HTTP estatico temporario (stdlib, sem npx) e abertura da cerca;
   2. manifest instalavel (id, start_url, scope, standalone, icones 192/512/
-     maskable) e Service Worker v8 com os 17 itens do precache (7 nucleos +
+     maskable) e Service Worker v9 com os 17 itens do precache (7 nucleos +
      6 retratos + 4 icones);
   3. offline real com recarga;
   4. fluxo Alex x Devia COM CLIKES: 1 erro propositado (contradicao sem
@@ -36,7 +36,9 @@ PWA_DIR = ROOT_DIR / "pwa-mecatronica"
 PORT = 4173
 BASE_URL = f"http://localhost:{PORT}/pwa-mecatronica/"
 STORAGE_KEY = "mecatronica-tres-dedos:progresso-v1"
-CACHE_ESPERADO = "mecatronica-tres-dedos-v8"
+CACHE_ESPERADO = "mecatronica-tres-dedos-v9"
+HABILIDADES = ["Observar", "Relacionar", "Verificar", "Concluir"]
+PECAS_CENA = ["garra", "mangueira", "sensor", "registro"]
 
 
 class QuietHandler(SimpleHTTPRequestHandler):
@@ -107,26 +109,26 @@ def main():
             assert any("maskable" in i.get("purpose", "") for i in manifest.get("icons", [])), \
                 "manifest sem purpose maskable"
 
-            # 3. Service Worker e Cache Storage v8 (17 itens: 7 nucleos + 6 retratos + 4 icones)
+            # 3. Service Worker e Cache Storage v9 (17 itens: 7 nucleos + 6 retratos + 4 icones)
             page.wait_for_function("() => navigator.serviceWorker && navigator.serviceWorker.ready")
             sw_info = page.evaluate("""async () => {
                 const reg = await navigator.serviceWorker.ready;
                 const keys = await caches.keys();
-                const v8Key = keys.find(k => k.includes('v8'));
-                const cachedUrls = v8Key ? (await (await caches.open(v8Key)).keys()).map(r => r.url) : [];
+                const v9Key = keys.find(k => k.includes('v9'));
+                const cachedUrls = v9Key ? (await (await caches.open(v9Key)).keys()).map(r => r.url) : [];
                 return {
                     active: Boolean(reg.active),
                     cacheKeys: keys,
-                    v8Key,
+                    v9Key,
                     cachedCount: cachedUrls.length,
                     scope: reg.scope,
                 };
             }""")
             assert sw_info["active"], "Service Worker nao esta ativo"
-            assert sw_info["v8Key"] == CACHE_ESPERADO, \
-                f"Cache v8 nao encontrado. Chaves: {sw_info['cacheKeys']}"
+            assert sw_info["v9Key"] == CACHE_ESPERADO, \
+                f"Cache v9 nao encontrado. Chaves: {sw_info['cacheKeys']}"
             assert sw_info["cachedCount"] == 17, \
-                f"Esperado 17 itens no precache v8, achado {sw_info['cachedCount']}"
+                f"Esperado 17 itens no precache v9, achado {sw_info['cachedCount']}"
             assert sw_info["scope"].endswith("/pwa-mecatronica/"), \
                 f"escopo do SW fora da cerca: {sw_info['scope']}"
 
@@ -160,8 +162,24 @@ def main():
             assert "Faltam 4 passos" in page.locator(".mapa-resumo").inner_text(), \
                 "o resumo do mapa nao conta os degraus que faltam"
 
+            # painel do desafio no bloco 1: chip Observar, exatamente uma peca acesa (garra), cena SVG inline
+            assert page.locator(".desafio").count() == 1, "o painel do desafio nao abriu na bancada"
+            assert page.locator(".chip-hab").inner_text() == "Observar", \
+                f"chip de habilidade no bloco 1: {page.locator('.chip-hab').inner_text()}"
+            assert page.locator("svg.cena").count() == 1, "a cena nao e um SVG inline unico"
+            assert page.locator(".pc-ativa").count() == 1, "mais de uma peca acesa na cena"
+            assert page.locator(".pc-ativa").get_attribute("data-peca") == "garra", \
+                f"peca acesa no bloco 1: {page.locator('.pc-ativa').get_attribute('data-peca')}"
+            assert page.locator(".desafio img").count() == 0, "a cena do desafio carregou imagem"
+            lei_1 = page.locator(".desafio-lei").inner_text().lower()
+            assert "anotar" in lei_1 or "regist" in lei_1, f"a lei do bloco 1 nao orienta o registro: {lei_1}"
+
             # 5b. os 4 blocos corretos ate 'Caso encerrado'
-            for bloco_id, bloco in blocos.items():
+            for idx, (bloco_id, bloco) in enumerate(blocos.items()):
+                assert page.locator(".chip-hab").inner_text() == HABILIDADES[idx], \
+                    f"habilidade no bloco {idx + 1}: {page.locator('.chip-hab').inner_text()}"
+                assert page.locator(".pc-ativa").get_attribute("data-peca") == PECAS_CENA[idx], \
+                    f"peca acesa no bloco {idx + 1}: {page.locator('.pc-ativa').get_attribute('data-peca')}"
                 correta = next(o for o in bloco["opciones"] if o.get("correta"))
                 alvo = page.locator(".gaveta").filter(has_text=correta["intencao"][:24]).first
                 alvo.click(timeout=5000)
@@ -182,6 +200,7 @@ def main():
             assert "Caso encerrado: 4 de 4" in page.locator(".mapa-resumo").inner_text(), \
                 "o resumo do mapa nao celebrou o caso fechado"
             assert page.locator(".mapa-legenda").inner_text().strip(), "legenda do mapa vazia"
+            assert page.locator(".desafio").count() == 0, "caso encerrado ainda oferece painel de desafio"
 
             # retratos do encerramento: alex fechado + devia ok, decodificados
             srcs_fim = page.evaluate("() => Array.from(document.querySelectorAll('img.retrato')).map(i => i.getAttribute('src'))")
@@ -236,6 +255,10 @@ def main():
             assert page.locator(".mapa-passo.feito").count() == 0, "reinicio deixou estrelas no mapa"
             assert "Faltam 4 passos" in page.locator(".mapa-resumo").inner_text(), \
                 "o mapa nao zerou a contagem apos reiniciar"
+            assert page.locator(".chip-hab").inner_text() == "Observar", \
+                "apos reiniciar o desafio nao voltou para Observar"
+            assert page.locator(".pc-ativa").get_attribute("data-peca") == "garra", \
+                "apos reiniciar a peca acesa nao e a garra"
 
             # 5e. responsividade real: tres viewports sem overflow horizontal
             for largura, altura in ((390, 844), (768, 1024), (1280, 800)):
@@ -262,11 +285,12 @@ def main():
             assert not console_errors, f"Erros no console: {console_errors}"
             assert not page_errors, f"Erros nao tratados na pagina: {page_errors}"
 
-            print("OK — Manifest instalavel (id/scope/standalone + icones 192/512/maskable), SW v8 ativo "
+            print("OK — Manifest instalavel (id/scope/standalone + icones 192/512/maskable), SW v9 ativo "
                   "(17 itens: 7 nucleos + 6 retratos + 4 icones) e escopo dentro da cerca, offline "
                   "funcional, fluxo Alex x Devia clicado de ponta a ponta (erro + 4 blocos + retrato do "
                   "encerramento + fallback textual + reinicio), mapa grafico do caso conferido no inicio, "
-                  "no encerramento (estrelas e tropeco) e apos reinicio, 390x844/768x1024/1280x800 sem "
+                  "no encerramento (estrelas e tropeco) e apos reinicio, painel de desafio com cena SVG "
+                  "inline e peca acesa conferido nos 4 blocos, 390x844/768x1024/1280x800 sem "
                   "overflow horizontal com alvos >= 44 px, localStorage so com o progresso do jogo e zero "
                   "erros de console.")
             browser.close()

@@ -71,9 +71,9 @@ checar("os arquivos prometidos pelo service worker existem no disco", () => {
     assert(existsSync(path.resolve(base, e)), "precache promete " + e + ", que nao existe");
   });
 });
-checar("o cache do service worker comeca em v8", () => {
+checar("o cache do service worker comeca em v9", () => {
   const sw = readFileSync(path.join(base, "sw.js"), "utf8");
-  assert(/var CACHE_VERSION = "v8";/.test(sw), "CACHE_VERSION explicito v8 nao encontrado");
+  assert(/var CACHE_VERSION = "v9";/.test(sw), "CACHE_VERSION explicito v9 nao encontrado");
 });
 
 console.log("Grupo 2 — personagens Alex e Devia");
@@ -320,6 +320,57 @@ checar("o service worker so apaga caches da propria cerca e so intercepta o prop
   assert(/startsWith\(CACHE_PREFIX\)/.test(sw), "activate nao filtra pelo prefixo da cerca");
   assert(/var CACHE_PREFIX = "mecatronica-tres-dedos-";/.test(sw), "sem a constante de prefixo");
   assert(/self\.registration\.scope/.test(sw), "fetch nao confere o escopo da registracao");
+});
+
+console.log("Grupo 7 — desafio visual dentro da gaveta (cena SVG inline)");
+const PECAS = ["garra", "mangueira", "sensor", "registro"];
+const HABILIDADES = ["Observar", "Relacionar", "Verificar", "Concluir"];
+checar("cada bloco nomeia habilidade, peca e lei do desafio, na ordem do metodo", () => {
+  Object.keys(cenario.blocos).forEach((id, i) => {
+    const d = cenario.blocos[id].desafio;
+    assert(d, id + " sem bloco desafio");
+    assert(d.habilidade === HABILIDADES[i], id + " com habilidade " + d.habilidade + ", esperada " + HABILIDADES[i]);
+    assert(d.peca === PECAS[i], id + " com peca " + d.peca + ", esperada " + PECAS[i]);
+    assert(d.lei.length >= 60 && d.lei.length <= 220, id + " lei fora da faixa: " + d.lei.length + " chars");
+  });
+});
+checar("a lei orienta sem nomear a jogada correta (nenhum id de opcao no texto)", () => {
+  Object.keys(cenario.blocos).forEach((id) => {
+    const d = cenario.blocos[id].desafio;
+    cenario.blocos[id].opciones.forEach((o) => {
+      assert(!d.lei.includes(o.intencao), id + " lei copia a intencao " + o.id);
+    });
+  });
+});
+checar("o motor recusa bloco sem desafio visivel (dente da guarda)", () => {
+  const clone = JSON.parse(JSON.stringify(cenario));
+  delete clone.blocos["cena-sensor"].desafio;
+  const erros = API.validarCenario(clone);
+  assert(erros.some((e) => e.includes("cena-sensor") && e.includes("desafio visivel")),
+    "validarCenario deixou passar bloco sem desafio: " + JSON.stringify(erros));
+  const clone2 = JSON.parse(JSON.stringify(cenario));
+  clone2.blocos["cena-sensor"].desafio.peca = "turbina";
+  assert(API.validarCenario(clone2).some((e) => e.includes("fora da cena")),
+    "peca inventada deveria ser recusada");
+});
+checar("o painel do desafio e montado antes da pergunta e a cena e SVG inline", () => {
+  const src = readFileSync(path.join(base, "js", "app.js"), "utf8");
+  assert(src.includes("createElementNS"), "cena nao desenhada com createElementNS (SVG inline)");
+  const iBancada = src.indexOf("function renderBancada()");
+  assert(iBancada > -1, "renderBancada sumiu");
+  const iDesafio = src.indexOf("renderDesafio(bloco)", iBancada);
+  const iPergunta = src.indexOf('el("p", "pergunta"', iBancada);
+  assert(iDesafio > -1 && iPergunta > iDesafio, "o painel do desafio nao vem antes da pergunta");
+  assert(src.includes("pc-ativa"), "cena sem classe de peca acesa");
+  assert(!src.includes("<image"), "SVG convidando imagem externa");
+});
+checar("a cena apaga as pecas de fora e o reduced-motion desliga o halo", () => {
+  const css = readFileSync(path.join(base, "styles.css"), "utf8");
+  assert(/\.pc \{[\s\S]*?opacity:\s*0\.42/.test(css), "pecas de fora nao ficam apagadas");
+  assert(/\.pc-ativa \.halo \{[\s\S]*?animation: desafio-brilho/.test(css), "peca acesa sem halo pulsante");
+  assert(/@media \(prefers-reduced-motion: reduce\)[\s\S]{0,140}\.pc-ativa \.halo \{ animation: none/.test(css),
+    "reduced-motion nao desliga o halo da cena");
+  assert(!/url\(\s*['"]?https?:/i.test(css), "CSS aponta para URL externa");
 });
 
 console.log("");

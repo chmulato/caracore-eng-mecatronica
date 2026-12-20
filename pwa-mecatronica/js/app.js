@@ -6,6 +6,10 @@
 
   var PROGRESSO_KEY = "mecatronica-tres-dedos:progresso-v1";
   var FIM = "fim";
+  var SVGNS = "http://www.w3.org/2000/svg";
+  /* Pecas do circuito desenhado na bancada — a cena e 100% inline (SVG
+     gerado em codigo), entao nao ha arquivo novo nem carga externa. */
+  var DESAFIO_PECAS = ["garra", "mangueira", "sensor", "registro"];
 
   /* ------------------------------- estado ------------------------------- */
 
@@ -98,6 +102,12 @@
       ["titulo", "alex", "devia", "pergunta", "opciones"].forEach(function (campo) {
         if (!bloco[campo]) erros.push(id + " sem o campo " + campo);
       });
+      var d = bloco.desafio;
+      if (!d || !d.habilidade || !d.peca || !d.lei) {
+        erros.push(id + " sem desafio visivel (habilidade, peca, lei)");
+      } else if (DESAFIO_PECAS.indexOf(d.peca) === -1) {
+        erros.push(id + " com peca fora da cena: " + d.peca);
+      }
       var corretas = bloco.opciones.filter(function (o) { return o.correta; });
       if (corretas.length !== 1) erros.push(id + " precisa de exatamente uma opcao correta");
       bloco.opciones.forEach(function (o) {
@@ -266,6 +276,104 @@
       return caixa;
     }
 
+    function svgNo(nome, attrs, texto) {
+      var no = document.createElementNS(SVGNS, nome);
+      if (attrs) Object.keys(attrs).forEach(function (k) { no.setAttribute(k, attrs[k]); });
+      if (texto !== undefined) no.textContent = texto;
+      return no;
+    }
+
+    var ROTULO_PECA = {
+      garra: "a garra",
+      mangueira: "a mangueira com a válvula",
+      sensor: "o sensor e o mostrador",
+      registro: "o caderno de registro"
+    };
+
+    /* Circuito pneumático do AMR 12 desenhado em código, sem arquivo nem
+       carga externa: garra, mangueira com válvula, sensor com mostrador e o
+       caderno da frota. A peça do desafio vem acesa; as outras, apagadas. */
+    function buildCena(peca) {
+      var svg = svgNo("svg", {
+        viewBox: "0 0 300 104",
+        "class": "cena",
+        role: "img",
+        "aria-label": "Circuito da máquina com " + (ROTULO_PECA[peca] || peca) + " em destaque"
+      });
+      var pecas = {
+        garra: {
+          halo: [8, 20, 46, 58],
+          partes: [
+            ["rect", { x: 16, y: 26, width: 30, height: 20, rx: 3 }, null, "enchimento"],
+            ["path", { d: "M22 46 V56 M31 46 V58 M40 46 V56" }, null, null],
+            ["rect", { x: 14, y: 58, width: 34, height: 16, rx: 2 }, null, "enchimento"]
+          ],
+          rotulo: "garra"
+        },
+        mangueira: {
+          halo: [44, 12, 66, 46],
+          partes: [
+            ["path", { d: "M46 36 C 66 36, 70 22, 92 22" }, null, null],
+            ["rect", { x: 92, y: 15, width: 14, height: 14, rx: 2 }, null, "enchimento"],
+            ["path", { d: "M95 18 L104 26 M104 18 L95 26" }, null, null],
+            ["circle", { cx: 66, cy: 46, r: 2.4 }, null, "gota"],
+            ["circle", { cx: 76, cy: 53, r: 2 }, null, "gota"]
+          ],
+          rotulo: "mangueira"
+        },
+        sensor: {
+          halo: [112, 4, 92, 36],
+          partes: [
+            ["path", { d: "M106 22 H128" }, null, null],
+            ["circle", { cx: 134, cy: 22, r: 6 }, null, "enchimento"],
+            ["path", { d: "M140 22 H158" }, null, null],
+            ["rect", { x: 158, y: 10, width: 38, height: 24, rx: 3 }, null, "enchimento"],
+            ["text", { x: 177, y: 25, "text-anchor": "middle", "font-size": 8 }, "6,0 bar", null]
+          ],
+          rotulo: "sensor"
+        },
+        registro: {
+          halo: [214, 6, 52, 52],
+          partes: [
+            ["rect", { x: 222, y: 14, width: 36, height: 42, rx: 3 }, null, "enchimento"],
+            ["rect", { x: 233, y: 10, width: 14, height: 7, rx: 2 }, null, null],
+            ["path", { d: "M228 26 H252 M228 34 H252 M228 42 H246" }, null, null]
+          ],
+          rotulo: "registro"
+        }
+      };
+      Object.keys(pecas).forEach(function (nome) {
+        var p = pecas[nome];
+        var g = svgNo("g", { "class": "pc" + (nome === peca ? " pc-ativa" : ""), "data-peca": nome });
+        g.appendChild(svgNo("rect", {
+          x: p.halo[0], y: p.halo[1], width: p.halo[2], height: p.halo[3], rx: 8, "class": "halo"
+        }));
+        p.partes.forEach(function (def) {
+          var no = svgNo(def[0], def[1], def[2]);
+          if (def[3]) no.setAttribute("class", def[3]);
+          g.appendChild(no);
+        });
+        g.appendChild(svgNo("text", {
+          x: p.halo[0] + p.halo[2] / 2, y: 96, "text-anchor": "middle", "font-size": 8
+        }, p.rotulo));
+        svg.appendChild(g);
+      });
+      return svg;
+    }
+
+    function renderDesafio(bloco) {
+      var d = bloco.desafio;
+      var caixa = el("div", "desafio");
+      var cab = el("div", "desafio-cab");
+      var total = Object.keys(cenario.blocos).length;
+      cab.appendChild(el("span", "desafio-num", "Desafio " + (progresso.resolvidos.length + 1) + " de " + total));
+      cab.appendChild(el("span", "chip-hab", d.habilidade));
+      caixa.appendChild(cab);
+      caixa.appendChild(buildCena(d.peca));
+      caixa.appendChild(el("p", "desafio-lei", d.lei));
+      return caixa;
+    }
+
     function renderBancada() {
       raiz.innerHTML = "";
       var barra = el("div", "trilha");
@@ -299,6 +407,7 @@
       raiz.appendChild(el("h2", "cartao-titulo", bloco.titulo));
       raiz.appendChild(fala("alex", bloco.alex, expressoes.alex || "foco"));
       raiz.appendChild(fala("devia", bloco.devia, expressoes.devia || "contrato"));
+      raiz.appendChild(renderDesafio(bloco));
       raiz.appendChild(el("p", "pergunta", bloco.pergunta));
       var gavetas = el("div", "gavetas");
       bloco.opciones.forEach(function (o) {
