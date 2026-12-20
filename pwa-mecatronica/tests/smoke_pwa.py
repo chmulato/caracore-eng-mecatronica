@@ -8,7 +8,7 @@ com `python -c "from importlib.metadata import version; print(version('playwrigh
 Cobre o roteiro do dono como portoes medidos:
   1. servidor HTTP estatico temporario (stdlib, sem npx) e abertura da cerca;
   2. manifest instalavel (id, start_url, scope, standalone, icones 192/512/
-     maskable) e Service Worker v12 com os 17 itens do precache (7 nucleos +
+     maskable) e Service Worker v13 com os 17 itens do precache (7 nucleos +
      6 retratos + 4 icones);
   3. offline real com recarga;
   4. fluxo Alex x Devia COM CLIKES: 1 erro propositado (contradicao sem
@@ -21,6 +21,11 @@ Cobre o roteiro do dono como portoes medidos:
      768x1024 e 1280x800 sem overflow horizontal, com alvos de toque >= 44 px
      medidos no celular, os rotulos da cena SVG altos e sem choque a 320 px e
      o pop da faixa de selo dentro da borda a 640x360;
+  4c. guia de leitura na aba Historia: a prosa simples da etapa de agora e a
+     fila do que ja se atravessou, conferidas no nascimento (1 de 4, caminho
+     vazio), no meio (2 de 4, 1 selo na fila) e no caso fechado (4 licoes, sem
+     desafio aberto), com botao que devolve a bancada e o painel cabendo nos
+     cinco viewports;
   5. localStorage conferido DEPOIS da interacao: so a chave do jogo, sem
      segredo.
 
@@ -38,7 +43,7 @@ PWA_DIR = ROOT_DIR / "pwa-mecatronica"
 PORT = 4173
 BASE_URL = f"http://localhost:{PORT}/pwa-mecatronica/"
 STORAGE_KEY = "mecatronica-tres-dedos:progresso-v1"
-CACHE_ESPERADO = "mecatronica-tres-dedos-v12"
+CACHE_ESPERADO = "mecatronica-tres-dedos-v13"
 HABILIDADES = ["Observar", "Relacionar", "Verificar", "Concluir"]
 PECAS_CENA = ["garra", "mangueira", "sensor", "registro"]
 SELOS = ["Selo da Observação", "Selo da Comparação", "Selo da Prova Direta", "Selo do Registro"]
@@ -104,6 +109,23 @@ def main():
             assert page.locator(".lp-tropeco").count() == 0, "barra com tropeco antes da primeira jogada"
             assert page.locator(".premiacao").count() == 0, "selo concedido antes de qualquer acerto"
 
+            # 1b. guia de leitura na aba Historia: existe antes da primeira jogada
+            page.get_by_role("button", name="História").click()
+            page.wait_for_selector(".guia", timeout=5000)
+            assert "O desafio de agora: Observar" in page.locator(".guia-titulo").inner_text(), \
+                f"titulo do guia no nascimento: {page.locator('.guia-titulo').inner_text()}"
+            assert "Etapa 1 de 4" in page.locator(".guia-etapa").inner_text(), \
+                f"etapa anunciada no guia: {page.locator('.guia-etapa').inner_text()}"
+            assert page.locator(".guia-texto").inner_text() == blocos["cena-sintoma"]["desafio"]["guia"], \
+                "o guia da aba Historia nao e a prosa simples da etapa 1"
+            assert blocos["cena-sintoma"]["desafio"]["licao"] in page.locator(".guia-ensina").inner_text(), \
+                "o guia nao diz o que a etapa ensina"
+            assert page.locator(".aprendido-vazio").count() == 1, "nascimento sem o aviso de caminho ainda vazio"
+            assert page.locator(".aprendido-item").count() == 0, "nascimento com aprendizado inventado"
+            page.locator(".guia-ir").click()
+            page.wait_for_selector(".gaveta", timeout=5000)
+            assert page.locator(".aba.ativa").inner_text() == "Bancada", "o botao do guia nao devolveu a bancada"
+
             # 2. Manifest
             manifest_href = page.locator('link[rel="manifest"]').get_attribute("href")
             assert manifest_href, "Tag <link rel='manifest'> ausente"
@@ -121,26 +143,26 @@ def main():
             assert any("maskable" in i.get("purpose", "") for i in manifest.get("icons", [])), \
                 "manifest sem purpose maskable"
 
-            # 3. Service Worker e Cache Storage v12 (17 itens: 7 nucleos + 6 retratos + 4 icones)
+            # 3. Service Worker e Cache Storage v13 (17 itens: 7 nucleos + 6 retratos + 4 icones)
             page.wait_for_function("() => navigator.serviceWorker && navigator.serviceWorker.ready")
             sw_info = page.evaluate("""async () => {
                 const reg = await navigator.serviceWorker.ready;
                 const keys = await caches.keys();
-                const v12Key = keys.find(k => k.includes('v12'));
-                const cachedUrls = v12Key ? (await (await caches.open(v12Key)).keys()).map(r => r.url) : [];
+                const v13Key = keys.find(k => k.includes('v13'));
+                const cachedUrls = v13Key ? (await (await caches.open(v13Key)).keys()).map(r => r.url) : [];
                 return {
                     active: Boolean(reg.active),
                     cacheKeys: keys,
-                    v12Key,
+                    v13Key,
                     cachedCount: cachedUrls.length,
                     scope: reg.scope,
                 };
             }""")
             assert sw_info["active"], "Service Worker nao esta ativo"
-            assert sw_info["v12Key"] == CACHE_ESPERADO, \
-                f"Cache v12 nao encontrado. Chaves: {sw_info['cacheKeys']}"
+            assert sw_info["v13Key"] == CACHE_ESPERADO, \
+                f"Cache v13 nao encontrado. Chaves: {sw_info['cacheKeys']}"
             assert sw_info["cachedCount"] == 17, \
-                f"Esperado 17 itens no precache v12, achado {sw_info['cachedCount']}"
+                f"Esperado 17 itens no precache v13, achado {sw_info['cachedCount']}"
             assert sw_info["scope"].endswith("/pwa-mecatronica/"), \
                 f"escopo do SW fora da cerca: {sw_info['scope']}"
 
@@ -231,6 +253,23 @@ def main():
                 avancar = page.locator(".botao-avancar")
                 if avancar.count() > 0:
                     avancar.click()
+                if idx == 0:
+                    # o guia acompanha a etapa: agora e a Relacionar, com 1 selo na fila
+                    page.get_by_role("button", name="História").click()
+                    page.wait_for_selector(".guia", timeout=5000)
+                    assert "Etapa 2 de 4" in page.locator(".guia-etapa").inner_text(), \
+                        f"guia atrasado na etapa: {page.locator('.guia-etapa').inner_text()}"
+                    assert "Relacionar" in page.locator(".guia-titulo").inner_text(), \
+                        f"habilidade do guia: {page.locator('.guia-titulo').inner_text()}"
+                    assert page.locator(".guia-texto").inner_text() == blocos["cena-mangueira"]["desafio"]["guia"], \
+                        "o guia nao trocou junto com a etapa"
+                    fila = page.locator(".aprendido-item").all_inner_texts()
+                    assert len(fila) == 1, f"fila do aprendido com {len(fila)} itens apos 1 acerto"
+                    assert "Selo da Observação" in fila[0] and "esteira religada" in fila[0], \
+                        f"fila do aprendido sem selo e maquina: {fila[0]}"
+                    assert page.locator(".aprendido-vazio").count() == 0, "guia ainda vazio com uma etapa atravessada"
+                    page.locator(".guia-ir").click()
+                    page.wait_for_selector(".gaveta", timeout=5000)
             page.wait_for_selector(".morais", timeout=6000)
             assert page.locator(".cartao-titulo").inner_text() == "Caso encerrado"
             assert page.locator(".gaveta").count() == 0, "caso fechado ainda oferece jogadas"
@@ -280,6 +319,25 @@ def main():
             aba_historia = page.get_by_role("button", name="História")
             aba_historia.click()
             page.wait_for_selector(".dupla", timeout=5000)
+
+            # guia no caso fechado: nenhum desafio aberto e as quatro licoes na fila
+            assert "Percurso cumprido" in page.locator(".guia-titulo").inner_text(), \
+                f"guia no caso fechado: {page.locator('.guia-titulo').inner_text()}"
+            assert "as 4 gavetas estão seladas" in page.locator(".guia-texto").inner_text(), \
+                f"texto do guia no fim: {page.locator('.guia-texto').inner_text()}"
+            assert page.locator(".guia-ensina").count() == 0, "caso fechado ainda promete a licao da etapa"
+            fila_fim = page.locator(".aprendido-item").all_inner_texts()
+            assert len(fila_fim) == 4, f"fila de licoes do caso fechado com {len(fila_fim)} itens"
+            NOME_BOT = {"esteira": "esteira religada", "empilhadeira": "empilhadeira religada",
+                        "transelevador": "transelevador religado", "amr12": "AMR 12 religado"}
+            for i, selo_esperado in enumerate(SELOS):
+                assert selo_esperado in fila_fim[i], f"fila na ordem errada ({i}): {fila_fim[i]}"
+                assert NOME_BOT[MAQUINAS[i]] in fila_fim[i], f"fila sem a maquina religada ({i}): {fila_fim[i]}"
+                assert blocos[list(blocos)[i]]["desafio"]["licao"] in fila_fim[i], \
+                    f"fila sem a licao aprendida ({i}): {fila_fim[i]}"
+            assert page.locator(".aprendido-vazio").count() == 0, "caso fechado com o aviso de caminho vazio"
+            assert "Rever o caso na bancada" in page.locator(".guia-ir").inner_text(), \
+                f"botao do guia no fim: {page.locator('.guia-ir').inner_text()}"
             fichas = page.locator(".ficha").all_inner_texts()
             assert len(fichas) == 2 and "Alex moderno" in fichas[0] and "Devia" in fichas[1]
 
@@ -294,7 +352,7 @@ def main():
             altura_reino = reino.evaluate("e => e.getBoundingClientRect().height")
             assert altura_reino >= 44, f"alvo do convite com {round(altura_reino)} px de altura"
             assert not external_requests, f"o convite gerou trafego externo so de existir: {external_requests}"
-            page.get_by_role("button", name="Bancada").click()
+            page.locator('[data-abar="bancada"]').click()
             page.get_by_role("button", name="Reiniciar o cenario").click()
             page.wait_for_selector(".gaveta", timeout=5000)
             assert page.locator(".trilha-ponto").inner_text() == "Gaveta 1 de 4"
@@ -366,6 +424,27 @@ def main():
                     assert cena["rot"] == 8 and cena["leitura"] == 8, \
                         f"midia de celular vazou para o desktop: {cena}"
 
+                # 5e-bis. o guia do desafio também cabe na tela e o botao e alcancavel
+                page.get_by_role("button", name="História").click()
+                page.wait_for_selector(".guia", timeout=5000)
+                gu = page.evaluate("""() => {
+                    const de = document.scrollingElement || document.documentElement;
+                    const painel = document.querySelector('.guia');
+                    const ir = document.querySelector('.guia-ir');
+                    const r = ir.getBoundingClientRect();
+                    return {sw: de.scrollWidth, cw: de.clientWidth, vw: window.innerWidth,
+                            right: Math.round(painel.getBoundingClientRect().right * 10) / 10,
+                            h: Math.round(r.height), cheio: Math.abs(r.width - (painel.clientWidth - 28)) < 1};
+                }""")
+                assert gu["sw"] <= gu["cw"], \
+                    f"overflow com o guia aberto a {largura}x{altura}: {gu['sw']} > {gu['cw']}"
+                assert gu["right"] <= gu["vw"] + 1, f"guia fora da borda a {largura}x{altura}: {gu}"
+                assert gu["h"] >= 44, f"botao do guia com {gu['h']} px a {largura}x{altura}"
+                if largura <= 460:
+                    assert gu["cheio"], f"botao do guia nao ocupa a largura no celular: {gu}"
+                page.locator('[data-abar="bancada"]').click()
+                page.wait_for_selector(".gaveta", timeout=5000)
+
             # 5f. o pop da faixa de selo nao pode empurrar a borda em celular deitado
             page.evaluate("() => localStorage.clear()")
             page.set_viewport_size({"width": 640, "height": 360})
@@ -391,13 +470,15 @@ def main():
             assert not console_errors, f"Erros no console: {console_errors}"
             assert not page_errors, f"Erros nao tratados na pagina: {page_errors}"
 
-            print("OK — Manifest instalavel (id/scope/standalone + icones 192/512/maskable), SW v12 ativo "
+            print("OK — Manifest instalavel (id/scope/standalone + icones 192/512/maskable), SW v13 ativo "
                   "(17 itens: 7 nucleos + 6 retratos + 4 icones) e escopo dentro da cerca, offline "
                   "funcional, fluxo Alex x Devia clicado de ponta a ponta (erro + 4 blocos + retrato do "
                   "encerramento + fallback textual + reinicio), mapa grafico do caso conferido no inicio, "
                   "no encerramento (estrelas e tropeco) e apos reinicio, painel de desafio com cena SVG "
                   "inline e peca acesa conferido nos 4 blocos, faixa de selo com mascote da maquina religada "
-                  "em cada etapa e desfile dos 4 na coroa final, 320x568/390x844/640x360/768x1024/1280x800 "
+                  "em cada etapa e desfile dos 4 na coroa final, guia de leitura na aba Historia com a etapa "
+                  "de agora e a fila do que ja se atravessou (nascimento, meio e caso fechado), "
+                  "320x568/390x844/640x360/768x1024/1280x800 "
                   "sem overflow horizontal com alvos >= 44 px e rotulos da cena altos e sem choque a 320 px, "
                   "localStorage so com o progresso do jogo e zero erros de console.")
             browser.close()

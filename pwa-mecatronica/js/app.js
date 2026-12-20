@@ -117,6 +117,42 @@
     };
   }
 
+  /* Guia de leitura da aba Historia: o desafio de agora em prosa simples e a
+     fila do que as etapas ja atravessadas ensinaram. */
+  function guiaDaEtapa(cenario, progresso) {
+    var ordem = Object.keys(cenario.blocos);
+    var aprendidos = progresso.resolvidos.map(function (id) {
+      var feito = cenario.blocos[id] || {};
+      var fd = feito.desafio || {};
+      return {
+        id: id,
+        atalho: feito.atalho || id,
+        habilidade: fd.habilidade || "",
+        selo: fd.selo || "",
+        maquina: fd.maquina || "",
+        licao: fd.licao || ""
+      };
+    });
+    if (progresso.completo) {
+      return { completo: true, numero: ordem.length, total: ordem.length, aprendidos: aprendidos };
+    }
+    var idx = ordem.indexOf(progresso.atual);
+    if (idx < 0) idx = 0;
+    var bloco = cenario.blocos[ordem[idx]] || {};
+    var d = bloco.desafio || {};
+    return {
+      completo: false,
+      numero: idx + 1,
+      total: ordem.length,
+      atalho: bloco.atalho || ordem[idx],
+      titulo: bloco.titulo || "",
+      habilidade: d.habilidade || "",
+      guia: d.guia || "",
+      licao: d.licao || "",
+      aprendidos: aprendidos
+    };
+  }
+
   /* --------------------------- integridade ------------------------------ */
 
   function validarCenario(cenario) {
@@ -146,6 +182,9 @@
         erros.push(id + " sem premiacao ludica (maquina, frase)");
       } else if (FROTA_MAGAZZINO.indexOf(d.maquina) === -1) {
         erros.push(id + " com maquina fora do magazzino: " + d.maquina);
+      }
+      if (!d || !d.guia || !d.licao) {
+        erros.push(id + " sem guia de leitura (guia, licao)");
       }
       var corretas = bloco.opciones.filter(function (o) { return o.correta; });
       if (corretas.length !== 1) erros.push(id + " precisa de exatamente uma opcao correta");
@@ -594,10 +633,53 @@
       return no;
     }
 
+    /* Guia da aba Historia: o desafio de agora explicado em prosa simples e a
+       fila do que as etapas passadas ja ensinaram. Fica sempre no topo. */
+    function guiaDoFim(total) {
+      return "Nenhum desafio aberto: as " + total + " gavetas estão seladas e a frota do magazzino está de pé. " +
+        "Quer refazer uma jogada? Reinicie o cenário na bancada.";
+    }
+
+    function guiaDaEtapaNo() {
+      var g = guiaDaEtapa(cenario, progresso);
+      var painel = el("section", "guia");
+      painel.setAttribute("aria-label", "Guia do desafio atual");
+      painel.appendChild(el("h3", "guia-titulo", g.completo
+        ? "Percurso cumprido: o que o caso deixou"
+        : "O desafio de agora: " + g.habilidade));
+      painel.appendChild(el("p", "guia-etapa", g.completo
+        ? "Etapa " + g.total + " de " + g.total + " — caso encerrado"
+        : "Etapa " + g.numero + " de " + g.total + " · " + g.atalho + " — " + g.titulo));
+      painel.appendChild(el("p", "guia-texto", g.completo ? guiaDoFim(g.total) : g.guia));
+      if (!g.completo) painel.appendChild(el("p", "guia-ensina", "O que esta etapa ensina: " + g.licao));
+      painel.appendChild(el("p", "aprendido-cab",
+        g.aprendidos.length ? "O que você já atravessou" : "O caminho até aqui"));
+      if (!g.aprendidos.length) {
+        painel.appendChild(el("p", "aprendido-vazio",
+          "Nenhuma gaveta selada ainda. A primeira fecha na bancada, registrando o que a máquina faz."));
+      } else {
+        var lista = el("ul", "aprendido-lista");
+        g.aprendidos.forEach(function (a) {
+          var item = el("li", "aprendido-item");
+          item.appendChild(el("strong", "aprendido-selo", a.selo + " (" + a.habilidade + ")"));
+          item.appendChild(el("span", null, " — " + a.licao));
+          if (a.maquina) item.appendChild(el("span", "aprendido-maquina", " · " + (BOT_NOME[a.maquina] || a.maquina)));
+          lista.appendChild(item);
+        });
+        painel.appendChild(lista);
+      }
+      var ir = el("button", "guia-ir", g.completo ? "Rever o caso na bancada" : "Ir para o desafio na bancada");
+      ir.type = "button";
+      ir.addEventListener("click", function () { trocarAba("bancada"); });
+      painel.appendChild(ir);
+      return painel;
+    }
+
     function renderHistoria() {
       raiz.innerHTML = "";
       raiz.appendChild(el("h2", "cartao-titulo", cenario.titulo));
       raiz.appendChild(el("p", "historia", cenario.historia));
+      raiz.appendChild(guiaDaEtapaNo());
       var dupla = el("div", "dupla");
       cenario.personagens.forEach(function (p) {
         var cartao = el("div", "ficha ficha-" + p.id);
@@ -617,14 +699,20 @@
       raiz.appendChild(dupla);
     }
 
+    function trocarAba(qual) {
+      var abas = document.querySelectorAll("[data-abar]");
+      Array.prototype.forEach.call(abas, function (a) {
+        a.classList.toggle("ativa", a.getAttribute("data-abar") === qual);
+      });
+      if (qual === "historia") renderHistoria();
+      else renderBancada();
+    }
+
     function ligarAbas() {
       var abas = document.querySelectorAll("[data-abar]");
       Array.prototype.forEach.call(abas, function (aba) {
         aba.addEventListener("click", function () {
-          Array.prototype.forEach.call(abas, function (a) { a.classList.toggle("ativa", a === aba); });
-          var qual = aba.getAttribute("data-abar");
-          if (qual === "historia") renderHistoria();
-          else renderBancada();
+          trocarAba(aba.getAttribute("data-abar"));
         });
       });
     }
@@ -658,6 +746,7 @@
     passosDoCaso: passosDoCaso,
     estadoPasso: estadoPasso,
     linhaDoProgresso: linhaDoProgresso,
+    guiaDaEtapa: guiaDaEtapa,
     FROTA_MAGAZZINO: FROTA_MAGAZZINO,
   };
   root.MecatronicaMissao = API;

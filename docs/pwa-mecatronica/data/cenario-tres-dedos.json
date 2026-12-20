@@ -36,7 +36,9 @@
         "selo": "Selo da Observação",
         "maquina": "esteira",
         "frase": "a esteira do magazzino voltou a roncar — primeira máquina religada.",
-        "lei": "O desafio mora na peça acesa: registrar o que a máquina faz antes de encostar nela. Quem anota primeiro escolhe pela evidência, não pelo impulso."
+        "lei": "O desafio mora na peça acesa: registrar o que a máquina faz antes de encostar nela. Quem anota primeiro escolhe pela evidência, não pelo impulso.",
+        "guia": "A garra desce fraca e ninguém sabe o motivo. Nesta etapa o trabalho é olhar antes de mexer: anotar o que a máquina está fazendo agora, do jeito que ela se mostra. Só depois de registrar o sintoma é que faz sentido abrir qualquer coisa.",
+        "licao": "Registrar o que a máquina faz antes de encostar nela."
       },
       "alex": "O AMR 12 parou no corredor e a garra desceu devagar, como se estivesse com preguiça. Tem algo fugindo nessa máquina.",
       "devia": "Antes de tocar em qualquer coisa, combinamos o que vale como sinal: o tempo de descida, o barulho e o rastro no chão. Sem registro, não existe diagnóstico — existe folclore.",
@@ -72,7 +74,9 @@
         "selo": "Selo da Comparação",
         "maquina": "empilhadeira",
         "frase": "a empilhadeira elétrica ergueu o garfo: mais uma religada no galpão.",
-        "lei": "Testar é comparar: medir, mexer em uma coisa só, medir de novo. Trocar peça sem medir os dois lados é palpite com chave de fenda."
+        "lei": "Testar é comparar: medir, mexer em uma coisa só, medir de novo. Trocar peça sem medir os dois lados é palpite com chave de fenda.",
+        "guia": "Agora existe uma suspeita: a mangueira. Nesta etapa o trabalho é comparar duas medidas, a de antes e a de depois de mexer em uma coisa só. Não basta a peça parecer velha ou suja: o que decide é o número dos dois lados.",
+        "licao": "Testar é comparar duas medidas, mexendo em uma coisa só."
       },
       "alex": "Chiado fino cheira a ar escapando. Em bancada velha, a suspeita número um é sempre uma conexão frouxa. Vamos testar sem quebrar nada.",
       "devia": "Teste de verdade é comparação: a mesma medição antes e depois do aperto. Se você não mediu os dois lados, não provou nada — só fez ginástica.",
@@ -108,7 +112,9 @@
         "selo": "Selo da Prova Direta",
         "maquina": "transelevador",
         "frase": "o transelevador desceu do ar e voltou a correr no trilho.",
-        "lei": "Um número só vale se algo de verdade o mede: confrontar a tela com um instrumento independente antes de acreditar nela."
+        "lei": "Um número só vale se algo de verdade o mede: confrontar a tela com um instrumento independente antes de acreditar nela.",
+        "guia": "A tela mostra 6,0 bar e parece pouco. Nesta etapa o trabalho é desconfiar do número: medir a pressão por um caminho que não dependa do mesmo fio da tela. Só então dá para dizer se o sensor mente ou se a máquina é que está fraca.",
+        "licao": "Conferir a tela com um instrumento independente antes de crer nela."
       },
       "alex": "Se o ar fere por dentro e a mangueira está firme, falta escutar o que a máquina conta. Mas a tela jura que a pressão está estável.",
       "devia": "Todo sensor conta uma história dentro de um contrato: o que ele pode ver, de onde, e com que frequência. Fora dessa fronteira ele não mente — nunca soube.",
@@ -144,7 +150,9 @@
         "selo": "Selo do Registro",
         "maquina": "amr12",
         "frase": "o AMR 12 deu o primeiro passo de volta: frota inteira de pé.",
-        "lei": "Fechar o caso é isolar cada fuga com medição e deixar registro na frota. Consertar sem prova é sorte emprestada de amanhã."
+        "lei": "Fechar o caso é isolar cada fuga com medição e deixar registro na frota. Consertar sem prova é sorte emprestada de amanhã.",
+        "guia": "Restam duas fugas para explicar. Nesta etapa o trabalho é concluir: mostrar cada fuga com a sua medição e escrever um resultado que outra pessoa consiga repetir. Máquina andando sem registro é caso aberto.",
+        "licao": "Concluir é isolar com prova e deixar registro repetível."
       },
       "alex": "Retrato fechado: o vedador interno da garra deixa o ar vazar, e o sensor travado deixa a verdade vazar. Duas fugas, um turno.",
       "devia": "A fronteira fecha aqui: cada defeito registrado com medição, hora e o que foi tocado. O ritual dos três dedos é cortesia de despedida, não ferramenta de ataque.",

@@ -71,9 +71,9 @@ checar("os arquivos prometidos pelo service worker existem no disco", () => {
     assert(existsSync(path.resolve(base, e)), "precache promete " + e + ", que nao existe");
   });
 });
-checar("o cache do service worker comeca em v12", () => {
+checar("o cache do service worker comeca em v13", () => {
   const sw = readFileSync(path.join(base, "sw.js"), "utf8");
-  assert(/var CACHE_VERSION = "v12";/.test(sw), "CACHE_VERSION explicito v12 nao encontrado");
+  assert(/var CACHE_VERSION = "v13";/.test(sw), "CACHE_VERSION explicito v13 nao encontrado");
 });
 
 console.log("Grupo 2 — personagens Alex e Devia");
@@ -504,6 +504,75 @@ checar("no celular a faixa abraa os mascotes sem estourar a borda", () => {
   assert(/\.premiacao \{ flex-wrap: wrap; \}/.test(css), "faixa nao empacota no celular");
   assert(/\.bot \{ width: 44px; height: 44px; \}/.test(css), "mascote nao encolhe no celular");
   assert(/\.bot-frota \.bot \{ width: 38px; height: 38px; \}/.test(css), "desfile nao encolhe no celular");
+});
+
+console.log("Grupo 11 — guia de leitura da aba Historia (etapa atual + o que ja se aprendeu)");
+const frases = (t) => t.split(/(?<=[.!?])\s+/).filter(Boolean);
+checar("cada etapa tem guia em prosa simples e licao de uma linha", () => {
+  Object.keys(cenario.blocos).forEach((id) => {
+    const d = cenario.blocos[id].desafio;
+    assert(d.guia && d.licao, id + " sem guia ou sem licao");
+    assert(d.guia.length >= 180 && d.guia.length <= 260, id + " guia fora do orcamento: " + d.guia.length + " chars");
+    const f = frases(d.guia);
+    assert(f.length <= 3, id + " guia com " + f.length + " frases");
+    f.forEach((s) => assert(s.split(/\s+/).length <= 24, id + " frase longa para leitura de leigo: " + s));
+    assert(d.licao.length >= 25 && d.licao.length <= 90, id + " licao fora do tamanho: " + d.licao.length);
+    assert(frases(d.licao).length === 1, id + " licao nao e de uma frase so");
+    cenario.blocos[id].opciones.forEach((o) =>
+      assert(!d.guia.includes(o.intencao.slice(0, 20)), id + " guia entrega a jogada: " + o.id));
+  });
+});
+checar("guiaDaEtapa nomeia a etapa de agora e a fila do que ja se atravessou", () => {
+  const p = API.criarProgresso(cenario);
+  const inicio = API.guiaDaEtapa(cenario, p);
+  assert(inicio.numero === 1 && inicio.total === 4 && !inicio.completo, "guia do inicio: " + JSON.stringify(inicio));
+  assert(inicio.habilidade === "Observar", "guia do inicio nao e a Observar");
+  assert(inicio.guia === cenario.blocos["cena-sintoma"].desafio.guia, "guia do inicio nao e o texto da etapa 1");
+  assert(inicio.aprendidos.length === 0, "inicio com aprendizado inventado");
+  const ordem = Object.keys(cenario.blocos);
+  ordem.slice(0, 2).forEach((id) => {
+    API.escolher(cenario, p, cenario.blocos[id].opciones.find((o) => o.correta).id);
+  });
+  const meio = API.guiaDaEtapa(cenario, p);
+  assert(meio.numero === 3 && meio.habilidade === "Verificar", "guia do meio: " + meio.numero + "/" + meio.habilidade);
+  assert(meio.aprendidos.length === 2, "fila do aprendido nao anda com o acerto: " + meio.aprendidos.length);
+  assert(meio.aprendidos[0].selo === cenario.blocos["cena-sintoma"].desafio.selo, "fila sem o selo da etapa 1");
+  assert(meio.aprendidos[1].maquina === MAQUINAS[1], "fila sem a maquina da etapa 2");
+  assert(meio.aprendidos[0].licao.length > 10, "fila sem a licao aprendida");
+  ordem.slice(2).forEach((id) => {
+    API.escolher(cenario, p, cenario.blocos[id].opciones.find((o) => o.correta).id);
+  });
+  const fim = API.guiaDaEtapa(cenario, p);
+  assert(fim.completo && fim.aprendidos.length === 4 && fim.numero === 4, "guia do fim: " + JSON.stringify(fim));
+});
+checar("o validador recusa etapa sem guia ou sem licao (dente)", () => {
+  const c1 = JSON.parse(bruto);
+  delete c1.blocos["cena-mangueira"].desafio.guia;
+  assert(API.validarCenario(c1).some((e) => e.includes("guia de leitura")), "etapa sem guia passou no validador");
+  const c2 = JSON.parse(bruto);
+  delete c2.blocos["cena-diagnostico"].desafio.licao;
+  assert(API.validarCenario(c2).some((e) => e.includes("guia de leitura")), "etapa sem licao passou no validador");
+});
+checar("a aba Historia monta o guia antes das fichas e devolve a bancada", () => {
+  const src = readFileSync(path.join(base, "js", "app.js"), "utf8");
+  const iHist = src.indexOf("function renderHistoria()");
+  const iGuia = src.indexOf("guiaDaEtapaNo()", iHist);
+  const iDupla = src.indexOf('el("div", "dupla")', iHist);
+  assert(iGuia > iHist && iDupla > iGuia, "guia nao entra entre a historia e as fichas");
+  ["guia-titulo", "guia-etapa", "guia-texto", "guia-ensina", "aprendido-cab", "aprendido-lista",
+   "aprendido-item", "aprendido-vazio", "guia-ir"].forEach((c) =>
+    assert(src.includes('"' + c + '"'), "classe do guia ausente do render: " + c));
+  assert(src.includes('aria-label", "Guia do desafio atual"'), "guia sem rotulo acessivel");
+  assert(src.includes('trocarAba("bancada")'), "botao do guia nao devolve a bancada");
+  assert((src.match(/function trocarAba/g) || []).length === 1, "trocarAba definido mais de uma vez");
+  assert(!src.includes('a.classList.toggle("ativa", a === aba)'), "troca de aba antiga ainda duplicada");
+});
+checar("o guia tem moldura propria, botao de 44 px e largura total no celular", () => {
+  const css = readFileSync(path.join(base, "styles.css"), "utf8");
+  assert(/\.guia \{[\s\S]*?border-left: 4px solid var\(--ouro\)/.test(css), "guia sem filete de ouro");
+  assert(/\.guia-ir \{\s*min-height: 44px;/.test(css), "botao do guia abaixo de 44 px");
+  assert(/\.guia-ir \{ width: 100%; \}/.test(css), "botao nao ocupa a largura no celular");
+  assert(/\.aprendido-item::before \{[\s\S]*?content: "\\2713"/.test(css), "fila do aprendido sem visto");
 });
 
 console.log("");

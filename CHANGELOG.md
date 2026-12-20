@@ -19,6 +19,38 @@ livro <-> loja.
 
 ### Adicionado
 
+* **20/12/2026** (lote local, sem push): **guia de leitura na aba História — a
+  etapa de agora explicada para leigo + a fila do que já se aprendeu** — a aba
+  passa a abrir, sempre, com um painel entre a história e as fichas:
+  «O desafio de agora: <habilidade>», a linha da etapa («Etapa 3 de 4 · Sensor —
+  O número que não se mexe»), o texto de orientação em prosa simples, o que a
+  etapa ensina e a lista do que o jogador já atravessou (selo + habilidade + a
+  lição + a máquina religada). No caso fechado o painel troca o desafio aberto
+  pelo «Percurso cumprido: o que o caso deixou» com as **quatro** lições na fila.
+  `data/cenario-tres-dedos.json` (12/4): `desafio.guia` + `desafio.licao` ×4,
+  escritos com régua medida — **3 frases, nenhuma acima de 24 palavras**, guia de
+  205–235 caracteres e lição de 9–11 palavras, e **nenhum guia copia a intenção
+  de uma opção** (a sonda varre as 12 jogadas). `js/app.js` (93/4): a função pura
+  `guiaDaEtapa(cenario, progresso)` (exportada na API, testada no Node), o painel
+  `guiaDaEtapaNo()` no `renderHistoria`, o botão que devolve à bancada e
+  `trocarAba()` extraído da troca de abas (antes duplicada no ouvinte); o
+  validador recusa etapa sem `guia`/`licao`. `styles.css` (57/0): `.guia` com
+  filete de ouro, `.guia-ir` com piso de 44 px e largura total até 460 px,
+  visto `✓` em cada item da fila. Cache **v12 → v13**, `PRECACHE` ainda com os
+  mesmos **17** itens (zero arquivo novo, zero rede). Selftest **46 → 51**
+  (contrato de leitura, `guiaDaEtapa` nos três estados, dois dentes por mutação e
+  as marcações do render/CSS); smoke com sonda do guia no **nascimento** (1 de 4,
+  caminho vazio), no **meio** (2 de 4, 1 selo na fila), no **caso fechado**
+  (4 lições na ordem, sem desafio aberto) e o painel medido nos **5 viewports**
+  com botão ≥ 44 px. **Dentes medidos contra o artefato do HEAD: 0 painéis
+  `.guia`, 0 `.aprendido-item`, 0 `.guia-ir`, `guiaDaEtapa` `undefined` e o
+  validador antigo devolvendo 0 erros para um cenário sem guia** — as guardas
+  novas mordem o pacote anterior. Achado do próprio lote: o botão novo tornou
+  ambíguo o clique por nome «Bancada» (2 elementos) — os cliques de aba foram
+  pinados em `[data-abar="bancada"]`. Fotos inspecionadas 1280 e 320 px nos três
+  estados. Portão `test_pwa.py` **24/24** com espelho **17/17** e numstat igual
+  ao da fonte; lote **10 caminhos, +490/−32**.
+
 * **20/12/2026** (lote local, sem push): **premiações lúdicas da frota do
   magazzino no «Três Dedos»** — cada gaveta certa agora religa uma máquina da
   história e a coroa final desfila a frota inteira. As quatro máquinas vêm do
