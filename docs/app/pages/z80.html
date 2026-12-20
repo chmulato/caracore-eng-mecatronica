@@ -1,0 +1,73 @@
+<div id="z80-live">
+<section class="knowledge-heading">
+  <div>
+    <p class="eyebrow">LABORATÓRIO</p>
+    <h1>Assembly do Z80 ao vivo</h1>
+    <p>Digite <code>LD A,60H</code> e veja a gaveta A mudar na tela. Um Z80 de bolso para viver o ciclo de buscar, decodificar e executar com as palavras do livro — gavetas, escriturário, luzinhas e pilha de pratos — numa escada de dez objetivos guiada pelo diário de Alex Senior, pela Devia do Reino OIDC e por Alex moderno.</p>
+  </div>
+</section>
+
+<section class="content-card" aria-label="Editor de assembly">
+  <h2>Programa</h2>
+  <textarea id="z80-editor" class="z80-editor" rows="10" spellcheck="false" aria-label="Código assembly do Z80"></textarea>
+  <div class="z80-controls">
+    <button class="small-button" id="z80-mount" type="button">Montar</button>
+    <button class="small-button" id="z80-step" type="button">Passo</button>
+    <button class="small-button" id="z80-run" type="button">Rodar até o HALT</button>
+    <button class="small-button" id="z80-reset" type="button">Reiniciar máquina</button>
+  </div>
+  <p class="z80-status-line" id="z80-msg" role="status">—</p>
+</section>
+
+<section class="content-card" aria-label="Registradores e flags">
+  <h2>Banco de registradores</h2>
+  <div class="z80-reg-grid">
+    <div class="z80-reg"><span>A</span><strong id="z80-a">00H</strong></div>
+    <div class="z80-reg"><span>F</span><strong id="z80-f">00H</strong></div>
+    <div class="z80-reg"><span>B</span><strong id="z80-b">00H</strong></div>
+    <div class="z80-reg"><span>C</span><strong id="z80-c">00H</strong></div>
+    <div class="z80-reg"><span>D</span><strong id="z80-d">00H</strong></div>
+    <div class="z80-reg"><span>E</span><strong id="z80-e">00H</strong></div>
+    <div class="z80-reg"><span>H</span><strong id="z80-h">00H</strong></div>
+    <div class="z80-reg"><span>L</span><strong id="z80-l">00H</strong></div>
+    <div class="z80-reg"><span>AF</span><strong id="z80-af">0000H</strong></div>
+    <div class="z80-reg"><span>BC</span><strong id="z80-bc">0000H</strong></div>
+    <div class="z80-reg"><span>DE</span><strong id="z80-de">0000H</strong></div>
+    <div class="z80-reg"><span>HL</span><strong id="z80-hl">0000H</strong></div>
+    <div class="z80-reg"><span>SP</span><strong id="z80-sp">FFFEH</strong></div>
+    <div class="z80-reg"><span>PC</span><strong id="z80-pc">8000H</strong></div>
+  </div>
+  <p class="z80-flags" aria-label="Flags do F">
+    <span class="z80-lamp" id="z80-flag-S" data-on="nao">S</span>
+    <span class="z80-lamp" id="z80-flag-Z" data-on="nao">Z</span>
+    <span class="z80-lamp" id="z80-flag-H" data-on="nao">H</span>
+    <span class="z80-lamp" id="z80-flag-PV" data-on="nao">PV</span>
+    <span class="z80-lamp" id="z80-flag-N" data-on="nao">N</span>
+    <span class="z80-lamp" id="z80-flag-C" data-on="nao">C</span>
+  </p>
+  <p class="z80-status-line"><span id="z80-steps">0</span> ciclos · estado: <strong id="z80-halted">correndo</strong></p>
+</section>
+
+<section class="content-card" aria-label="Listagem montada">
+  <h2>Listagem</h2>
+  <div id="z80-bytes" class="z80-listing"><span class="z80-src">Nada montado ainda.</span></div>
+  <h2>Últimos ciclos</h2>
+  <pre id="z80-trace" class="z80-trace">—</pre>
+</section>
+
+<section class="content-card" aria-label="Memória">
+  <h2>Memória
+    <label class="z80-field"><span>Base</span>
+      <input id="z80-mem-base" class="z80-mem-base" type="text" size="6" aria-label="Endereço inicial da visão de memória" value="8000H">
+    </label>
+  </h2>
+  <pre id="z80-mem" class="z80-mem">—</pre>
+</section>
+
+<section class="content-card" aria-label="Trilha do Z80">
+  <h2>Trilha do Z80 — dez objetivos</h2>
+  <p>Um objetivo por vez, validado pelo estado da máquina no HALT — não pelo texto que você digitou. As dicas só abrem quando você pede.</p>
+  <ul id="z80-stages" class="z80-stage-list"></ul>
+  <button class="small-button" id="z80-reiniciar-trilha" type="button">Zerar a trilha</button>
+</section>
+</div>

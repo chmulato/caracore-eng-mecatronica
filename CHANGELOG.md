@@ -19,6 +19,28 @@ livro <-> loja.
 
 ### Adicionado
 
+* **19/12/2026** (lote local, sem push): **Laboratório de Assembly Z80** — o
+  app ganha a tela `#/z80`: um Z80 de bolso (montador + CPU + 64 KB de
+  memória) escrito do zero, sem dependência de execução; `LD A,60H` monta
+  `3E 60` e registradores, flags (lâmpadas S Z H PV N C), listagem, últimos
+  ciclos e visão de memória mudam ao vivo. A gamificação é uma trilha de
+  **10 objetivos de no máximo 12 palavras** narrada pelos personagens do
+  acervo — o diário de **Alex Senior** (gavetas, escriturário, luzinhas e o
+  lápis na página), a **Devia do Reino OIDC** (a pilha de pratos da
+  integração) e **Alex moderno** (o laço que varre o galpão) — amarrada aos
+  capítulos 1, 2, 4, 5 e 6 com os termos leigos do próprio livro, validada
+  pelo **estado da máquina no HALT** e não pelo texto digitado:
+  só o próximo objetivo pendente é avaliado, as dicas (escada 1→2→3) abrem
+  só quando pedidas e a resposta recusada nomeia a única falta. Passo (F8),
+  Rodar até o HALT (F9), Reiniciar, base de memória configurável e trilha
+  zerável; o progresso persiste em `localStorage`. Subconjunto declarado —
+  `(IX)`, blocos, IN/OUT, DAA e interrupções ficam fora, e mnemônico fora do
+  subconjunto vira erro com número de linha. `Z80Lab.selfTest()` roda ~45
+  vetores de codificação e de flags computados à mão dentro do gate, com
+  controle negativo (o estágio 2 não aceita o programa do estágio 1). Cache
+  v24 -> v25; gate sobe para 21 exercendo o caminho real na página: digitar
+  `LD A,60H`, ver A=60H, ver o estágio 1 concluir, conferir a persistência
+  após recarga e ver o `FROO A` acusar «linha 1».
 * **19/12/2026** (lote local, sem push): **MVP de Telemetria de Kart (Modo
   Rebeldia)** — o app ganha a tela `#/kart` com o contrato serial CCK
   canônico: frame `$CCK,<seq_ms>,<tag>,<rpm>,<temp>,<batt>,<ax>,<ay>,<az>,<flags>*<HH>`
@@ -107,6 +129,12 @@ livro <-> loja.
   em português — «1 marco» quando o filtro deixa um único evento (antes,
   «1 marcos»); cache v21 -> v22 com o pino no gate, e o contrato da tela
   passa a exigir «10 marcos» na abertura e «1 marco» no filtro Robótica.
+
+### Nota de migração de cache (v24 -> v25)
+
+* O cache sobe de `v24` para `v25` pelo laboratório Z80 (`assets/js/z80.js`
+  e `pages/z80.html` entram no precache, 28 arquivos no total). Com
+  `SKIP_WAITING` ativo, a troca se aplica **sem fechar e reabrir**.
 
 ### Nota de migração de cache (v23 -> v24)
 

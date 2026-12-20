@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 STATE_KEY = "universo-rebeldia-state-v1"
 # Pino do gate: mudar app/** ou docs/app/** exige subir CACHE_NAME no service
 # worker e este pino no mesmo commit, ou os clientes ficam com cache velho.
-CACHE_VERSION = "v24"
+CACHE_VERSION = "v25"
 
 
 class QuietHandler(SimpleHTTPRequestHandler):
@@ -302,6 +302,50 @@ class JourneyTests(unittest.TestCase):
                 "() => document.documentElement.scrollWidth <= innerWidth"
             ), f"Overflow horizontal no kart em {width}px")
 
+    def test_z80_lab_contract(self):
+        self.open("#/z80")
+        expect(self.page.get_by_role("heading", name="Assembly do Z80 ao vivo")).to_be_visible()
+        expect(self.page.locator('.primary-nav a[href="#/z80"]')).to_have_count(1)
+        self.assertEqual([], self.page.evaluate("() => Z80Lab.selfTest().failures"))
+        chapters = json.loads((ROOT / "app" / "data" / "capitulos.json").read_text(encoding="utf-8"))
+        chapter_ids = {chapter["id"] for chapter in chapters}
+        stage_chapters = self.page.evaluate("() => Z80Lab.LAB_STAGES.map((s) => s.chapterId)")
+        self.assertEqual(10, len(stage_chapters))
+        self.assertTrue(set(stage_chapters) <= chapter_ids, "trilha aponta capítulo que não existe no livro")
+        expect(self.page.locator('.z80-stage[data-estagio="S01_ld_a"] .z80-stage-fala')).to_contain_text("gaveta A")
+        expect(self.page.locator("#z80-editor")).to_have_value("LD A,60H\nHALT")
+        self.page.locator("#z80-mount").click()
+        expect(self.page.locator("#z80-bytes")).to_contain_text("3E 60")
+        expect(self.page.locator('.z80-stage[data-estagio="S01_ld_a"]')).to_have_attribute("data-estado", "atual")
+        self.page.locator("#z80-run").click()
+        expect(self.page.locator("#z80-a")).to_have_text("60H")
+        expect(self.page.locator('.z80-stage[data-estagio="S01_ld_a"]')).to_have_attribute("data-estado", "concluida")
+        expect(self.page.locator("#z80-msg")).to_contain_text("Estágio 1 concluído")
+        progress = self.page.evaluate("() => JSON.parse(localStorage.getItem('universo-rebeldia-z80-v1'))")
+        self.assertIn("S01_ld_a", progress["done"])
+        self.page.locator("#z80-run").click()
+        expect(self.page.locator('.z80-stage[data-estagio="S02_soma_carry"]')).to_have_attribute("data-estado", "atual")
+        self.assertEqual(1, self.page.locator('.z80-stage[data-estado="concluida"]').count())
+        expect(self.page.locator(".z80-dica")).to_have_count(0, timeout=2000)
+        self.page.locator('#z80-stages button[data-dica="S02_soma_carry"]').click()
+        expect(self.page.locator(".z80-dica")).to_have_count(3)
+        self.page.locator("#z80-editor").fill("FROO A\nHALT")
+        self.page.locator("#z80-mount").click()
+        expect(self.page.locator("#z80-msg")).to_contain_text("linha 1")
+        self.page.reload()
+        expect(self.page.locator('.z80-stage[data-estagio="S01_ld_a"]')).to_have_attribute("data-estado", "concluida")
+        self.page.locator("#z80-editor").fill("LD A,90H\nADD A,90H\nHALT")
+        self.page.locator("#z80-mount").click()
+        self.page.locator("#z80-run").click()
+        expect(self.page.locator("#z80-a")).to_have_text("20H")
+        expect(self.page.locator("#z80-flag-C")).to_have_attribute("data-on", "sim")
+        expect(self.page.locator('.z80-stage[data-estagio="S02_soma_carry"]')).to_have_attribute("data-estado", "concluida")
+        for width in (320, 390):
+            self.page.set_viewport_size({"width": width, "height": 844})
+            self.assertTrue(self.page.evaluate(
+                "() => document.documentElement.scrollWidth <= innerWidth"
+            ), f"Overflow horizontal no z80 em {width}px")
+
     def test_storage_failures_are_explicit(self):
         self.open("#/refletir?c=01_cascavel_z80")
         self.page.evaluate("""() => {
@@ -431,8 +475,8 @@ class LinkIntegrityTests(unittest.TestCase):
         mirror = ROOT / "docs" / "app"
         for rel in (
             "index.html", "service-worker.js", "pages/dashboard.html",
-            "pages/laboratorio.html", "pages/kart.html",
-            "assets/css/app.css", "assets/js/kart.js",
+            "pages/laboratorio.html", "pages/kart.html", "pages/z80.html",
+            "assets/css/app.css", "assets/js/kart.js", "assets/js/z80.js",
         ):
             self.assertEqual((ROOT / "app" / rel).read_bytes(), (mirror / rel).read_bytes(), rel)
 

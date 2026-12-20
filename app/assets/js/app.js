@@ -267,7 +267,7 @@
     const [routePart, queryPart = ""] = raw.split("?");
     const params = new URLSearchParams(queryPart);
     return {
-      page: ["livro", "refletir", "conectar", "conceitos", "enciclopedia", "desafios", "kart", "laboratorio", "timeline", "configuracoes"].includes(routePart)
+      page: ["livro", "refletir", "conectar", "conceitos", "enciclopedia", "desafios", "kart", "z80", "laboratorio", "timeline", "configuracoes"].includes(routePart)
         ? routePart
         : "dashboard",
       chapter: params.get("c") || "",
@@ -1410,6 +1410,7 @@
       enciclopedia: "Enciclopédia",
       desafios: "Desafios e missões",
       kart: "Telemetria de kart",
+      z80: "Laboratório Z80",
       laboratorio: "Laboratório Maker",
       timeline: "Linha do tempo",
       configuracoes: "Configurações"
@@ -1435,6 +1436,7 @@
     if (route.page === "enciclopedia") attachEncyclopediaPage(route);
     if (route.page === "desafios") attachChallengesPage(route);
     if (route.page === "kart") await window.Kart.attachPage();
+    if (route.page === "z80") await window.Z80Lab.attachAssemblyPage();
     if (route.page === "laboratorio") await attachLaboratoryPage(route);
     if (route.page === "timeline") attachTimelinePage();
     if (route.page === "configuracoes") attachSettingsPage();
