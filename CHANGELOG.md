@@ -141,6 +141,18 @@ livro <-> loja.
   «1 marcos»); cache v21 -> v22 com o pino no gate, e o contrato da tela
   passa a exigir «10 marcos» na abertura e «1 marco» no filtro Robótica.
 
+### Removido
+
+* **20/12/2026** (lote local, sem push): a aba **Kart** sai da missão Três
+  Dedos por decisão do dono — no contexto do livro a leitura de arquivos de
+  telemetria não faz sentido para o leitor. Vão o botão da aba, o importador
+  de JSON/CSV (`lerSnapshot`/`analisarCsv` e a UI `pintaSaida`/`renderKart`),
+  os estilos `.snapshot-*`/`.arquivo-snapshot` e o Grupo 4 do selftest
+  (29 → 25 verificações); o smoke perde a perna do importador e pincha o
+  cache da missão em **v6** (17 itens inalterados). A telemetria continua
+  onde sempre morou: no app principal (`#/kart`). Espelho
+  `docs/pwa-mecatronica/` re-copiado byte a byte sob a guarda do gate.
+
 ### Nota de migração de cache (v25 -> v26)
 
 * O cache sobe de `v25` para `v26` pela entrada da missão de apoio na barra

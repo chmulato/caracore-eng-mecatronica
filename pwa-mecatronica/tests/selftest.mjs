@@ -70,9 +70,9 @@ checar("os arquivos prometidos pelo service worker existem no disco", () => {
     assert(existsSync(path.resolve(base, e)), "precache promete " + e + ", que nao existe");
   });
 });
-checar("o cache do service worker comeca em v5", () => {
+checar("o cache do service worker comeca em v6", () => {
   const sw = readFileSync(path.join(base, "sw.js"), "utf8");
-  assert(/var CACHE_VERSION = "v5";/.test(sw), "CACHE_VERSION explicito v5 nao encontrado");
+  assert(/var CACHE_VERSION = "v6";/.test(sw), "CACHE_VERSION explicito v6 nao encontrado");
 });
 
 console.log("Grupo 2 — personagens Alex e Devia");
@@ -167,70 +167,7 @@ checar("nada de segredo: a chave guardada e so o progresso do jogo", () => {
   assert(!bruto.toLowerCase().includes("jwt"), "o roteiro menciona jwt");
 });
 
-console.log("Grupo 4 — importador local de snapshot do kart (somente leitura)");
-const csvValido = [
-  "id,seq_ms,recorded_at_utc,rpm,temp_decidegc,batt_mv,ax_mg,ay_mg,az_mg,flags,raw_frame",
-  '1,1000,2026-12-19T00:00:00Z,4500,945,12480,120,-340,1010,0,"$CCK,1000,TREINO01,4500,945,12480,120,-340,1010,00*43"',
-  '2,1050,2026-12-19T00:00:01Z,4300,950,11500,100,-300,1005,0,"$CCK,1050,TREINO01,4300,950,11500,100,-300,1005,00*7E"',
-  "3,lixo,nao-numerico,de,linha,de,teste,x,x,x,x",
-  '4,1100,2026-12-19T00:00:02Z,4310,950,12300,90,-290,1002,4,"$CCK,1100,TREINO01,4310,950,12300,90,-290,1002,04*9B"'
-].join("\n");
-const jsonValido = JSON.stringify({
-  sessao: { session_tag: "TREINO01", crc_errors: 5, status: "encerrada" },
-  amostras: [
-    { seq_ms: 1000, rpm: 4500, batt_mv: 12480, flags: 0 },
-    { seq_ms: 1050, rpm: 4300, batt_mv: 11500, flags: 0 },
-    { seq_ms: 1100, rpm: 4310, batt_mv: 12300, flags: 4 }
-  ],
-  marcadores: [], avaliacoes: []
-});
-checar("le um snapshot JSON valido e resume faixa, crc e anomalias", () => {
-  const r = API.lerSnapshot(jsonValido, "snapshot.json");
-  assert(r.ok === true, "JSON valido foi rejeitado: " + (r.erro || ""));
-  const s = r.resumo;
-  assert(s.amostras === 3 && s.crc_errors === 5 && s.session_tag === "TREINO01",
-    "contagem/crc/tag errados: " + JSON.stringify(s));
-  assert(s.batt_min === 11500 && s.batt_max === 12480, "faixa de bateria errada");
-  assert(s.rpm_min === 4300 && s.rpm_max === 4500, "faixa de rpm errada");
-  assert(s.quedas_tensao === 1 && s.flags_acesas === 1, "anomalias nao contadas: " +
-    s.quedas_tensao + "/" + s.flags_acesas);
-  assert(s.anomalia_seq_ms === 1050, "primeira anomalia em " + s.anomalia_seq_ms);
-});
-checar("le um CSV com raw_frame entre aspas e descarta linha lixo sem estourar", () => {
-  const r = API.lerSnapshot(csvValido, "amostras.csv");
-  assert(r.ok === true, "CSV valido foi rejeitado: " + (r.erro || ""));
-  assert(r.tipo === "csv", "classificou como " + r.tipo);
-  assert(r.resumo.amostras === 3 && r.resumo.descartadas === 1,
-    "3 validas + 1 descartada esperado, veio " + r.resumo.amostras + "/" + r.resumo.descartadas);
-  assert(r.resumo.crc_errors === null, "CSV nao traz crc; deveria ser null");
-  assert(r.resumo.quedas_tensao === 1 && r.resumo.flags_acesas === 1, "anomalias do CSV nao contadas");
-});
-checar("arquivo malformado vira ok=false, nunca excecao", () => {
-  const casos = [
-    ["{isso nao e json", "snapshot.json"],
-    ["", "qualquer.csv"],
-    ["id,seq_ms\n", "sem-colunas.csv"],
-    [JSON.stringify({ sessao: {}, amostras: [] }), "vazio.json"]
-  ];
-  casos.forEach(([texto, nome]) => {
-    const r = API.lerSnapshot(texto, nome);
-    assert(r.ok === false, "aceitou indevidamente: " + nome);
-    assert(typeof r.erro === "string" && r.erro.length > 0, "sem mensagem de erro para " + nome);
-  });
-});
-checar("o importador e so leitura: nao toca o armazenamento do jogo", () => {
-  const gaveta = {};
-  const sto = { getItem: (k) => (k in gaveta ? gaveta[k] : null), setItem: (k, v) => { gaveta[k] = String(v); } };
-  const p = API.criarProgresso(cenario);
-  API.salvarProgresso(p, sto);
-  const antes = gaveta[API.PROGRESSO_KEY];
-  API.lerSnapshot(jsonValido, "snapshot.json");
-  API.lerSnapshot("}{ lixo", "ruim.json");
-  assert(Object.keys(gaveta).length === 1 && gaveta[API.PROGRESSO_KEY] === antes,
-    "o importador mexeu no armazenamento");
-});
-
-console.log("Grupo 5 — retratos de dialogo (bustos WebP)");
+console.log("Grupo 4 — retratos de dialogo (bustos WebP)");
 const retratos = ["alex-foco", "alex-alerta", "alex-fechado", "devia-contrato", "devia-objecao", "devia-ok"];
 checar("os seis retratos existem, sao WebP reais e cabem no orcamento de peso", () => {
   let totalB = 0;
@@ -260,7 +197,7 @@ checar("o motor mapeia expressao por bloco e mantem fallback textual", () => {
   assert(/selo\.hidden = false/.test(src), "selo de letra nao e devolvido no fallback");
 });
 
-console.log("Grupo 6 — instalacao no Chrome e camada gotica editorial");
+console.log("Grupo 5 — instalacao no Chrome e camada gotica editorial");
 const manifest = JSON.parse(readFileSync(path.join(base, "manifest.webmanifest"), "utf8"));
 checar("o manifest e instalavel: id, start_url, scope, standalone e icones no disco", () => {
   assert(manifest.id === "./", "manifest sem id explicito: " + manifest.id);
@@ -282,14 +219,14 @@ checar("a camada gotica e serifada do sistema e nao puxa nada de fora", () => {
 });
 checar("os alvos interativos mantem o piso de 44px no CSS", () => {
   const css = readFileSync(path.join(base, "styles.css"), "utf8");
-  [".aba", ".gaveta", ".botao-linha", ".botao-avancar", ".arquivo-snapshot"].forEach((classe) => {
+  [".aba", ".gaveta", ".botao-linha", ".botao-avancar"].forEach((classe) => {
     const m = css.match(new RegExp("\\" + classe + "\\s*\\{[^}]*\\}"));
     assert(m, "classe " + classe + " sumiu do CSS");
     assert(/min-height:\s*44px/.test(m[0]), classe + " sem piso de 44px");
   });
 });
 
-console.log("Grupo 7 — icones multiplataforma, tags Apple e isolamento do service worker");
+console.log("Grupo 6 — icones multiplataforma, tags Apple e isolamento do service worker");
 checar("os quatro PNGs de icone existem com as medidas exatas do despacho", () => {
   const alvos = { "icon-192.png": [192, 192], "icon-512.png": [512, 512],
     "icon-maskable-512.png": [512, 512], "apple-touch-icon.png": [180, 180] };

@@ -8,7 +8,7 @@ com `python -c "from importlib.metadata import version; print(version('playwrigh
 Cobre o roteiro do dono como portoes medidos:
   1. servidor HTTP estatico temporario (stdlib, sem npx) e abertura da cerca;
   2. manifest instalavel (id, start_url, scope, standalone, icones 192/512/
-     maskable) e Service Worker v5 com os 17 itens do precache (7 nucleos +
+     maskable) e Service Worker v6 com os 17 itens do precache (7 nucleos +
      6 retratos + 4 icones);
   3. offline real com recarga;
   4. fluxo Alex x Devia COM CLIKES: 1 erro propositado (contradicao sem
@@ -17,16 +17,12 @@ Cobre o roteiro do dono como portoes medidos:
      fallback textual se um retrato falhar;
   4b. responsividade real: 390x844, 768x1024 e 1280x800 sem overflow
      horizontal, com alvos de toque >= 44 px medidos no celular;
-  5. importador local de snapshot (aba Kart): CSV valido resume anomalia e
-     arquivo malformado e rejeitado sem quebrar a UI;
-  6. localStorage conferido DEPOIS da interacao: so a chave do jogo, sem
-     segredo e intacta quanto ao importador.
+  5. localStorage conferido DEPOIS da interacao: so a chave do jogo, sem
+     segredo.
 
 Rodar da raiz do repositorio:  python pwa-mecatronica/tests/smoke_pwa.py
 """
 import json
-import os
-import tempfile
 import threading
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -38,14 +34,7 @@ PWA_DIR = ROOT_DIR / "pwa-mecatronica"
 PORT = 4173
 BASE_URL = f"http://localhost:{PORT}/pwa-mecatronica/"
 STORAGE_KEY = "mecatronica-tres-dedos:progresso-v1"
-CACHE_ESPERADO = "mecatronica-tres-dedos-v5"
-
-CSV_SNAPSHOT = "\n".join([
-    "id,seq_ms,recorded_at_utc,rpm,temp_decidegc,batt_mv,ax_mg,ay_mg,az_mg,flags,raw_frame",
-    '1,1000,2026-12-19T00:00:00Z,4500,945,12480,120,-340,1010,0,"$CCK,1000,TREINO01,4500,945,12480,120,-340,1010,00*43"',
-    '2,1050,2026-12-19T00:00:01Z,4300,950,11500,100,-300,1005,0,"$CCK,1050,TREINO01,4300,950,11500,100,-300,1005,00*7E"',
-    '3,1100,2026-12-19T00:00:02Z,4310,950,12300,90,-290,1002,4,"$CCK,1100,TREINO01,4310,950,12300,90,-290,1002,04*9B"',
-]) + "\n"
+CACHE_ESPERADO = "mecatronica-tres-dedos-v6"
 
 
 class QuietHandler(SimpleHTTPRequestHandler):
@@ -116,24 +105,24 @@ def main():
             assert any("maskable" in i.get("purpose", "") for i in manifest.get("icons", [])), \
                 "manifest sem purpose maskable"
 
-            # 3. Service Worker e Cache Storage v5 (17 itens: 7 nucleos + 6 retratos + 4 icones)
+            # 3. Service Worker e Cache Storage v6 (17 itens: 7 nucleos + 6 retratos + 4 icones)
             page.wait_for_function("() => navigator.serviceWorker && navigator.serviceWorker.ready")
             sw_info = page.evaluate("""async () => {
                 const reg = await navigator.serviceWorker.ready;
                 const keys = await caches.keys();
-                const v5Key = keys.find(k => k.includes('v5'));
-                const cachedUrls = v5Key ? (await (await caches.open(v5Key)).keys()).map(r => r.url) : [];
+                const v6Key = keys.find(k => k.includes('v6'));
+                const cachedUrls = v6Key ? (await (await caches.open(v6Key)).keys()).map(r => r.url) : [];
                 return {
                     active: Boolean(reg.active),
                     cacheKeys: keys,
-                    v5Key,
+                    v6Key,
                     cachedCount: cachedUrls.length,
                     scope: reg.scope,
                 };
             }""")
             assert sw_info["active"], "Service Worker nao esta ativo"
-            assert sw_info["v5Key"] == CACHE_ESPERADO, \
-                f"Cache v5 nao encontrado. Chaves: {sw_info['cacheKeys']}"
+            assert sw_info["v6Key"] == CACHE_ESPERADO, \
+                f"Cache v6 nao encontrado. Chaves: {sw_info['cacheKeys']}"
             assert sw_info["cachedCount"] == 17, \
                 f"Esperado 17 itens no precache v5, achado {sw_info['cachedCount']}"
             assert sw_info["scope"].endswith("/pwa-mecatronica/"), \
@@ -231,50 +220,17 @@ def main():
                         .map(b => (b.className || b.tagName) + ':' + Math.round(b.getBoundingClientRect().height))""")
                     assert not pequenos, f"alvos de toque abaixo de 44 px a 390x844: {pequenos}"
 
-            # 6. importador de snapshot (aba Kart), somente leitura
-            page.get_by_role("button", name="Kart").click()
-            page.wait_for_selector("#kart-arquivo", timeout=5000)
-            with tempfile.NamedTemporaryFile("w", suffix=".csv", delete=False,
-                                            encoding="utf-8", newline="") as f:
-                f.write(CSV_SNAPSHOT)
-                csv_path = f.name
-            try:
-                page.set_input_files("#kart-arquivo", csv_path)
-                page.wait_for_selector(".snapshot-resumo", timeout=5000)
-                resumo = page.locator(".snapshot-resumo").inner_text()
-                assert "Amostras: 3" in resumo, f"contagem de amostras errada: {resumo}"
-                assert "11500" in resumo and "12480" in resumo, f"faixa de bateria errada: {resumo}"
-                assert "queda" in resumo.lower(), f"anomalia de tensao nao destacada: {resumo}"
-                assert "nao foi enviado" in resumo, "aviso de leitura local ausente"
-
-                # malformado: rejeicao com mensagem, UI viva
-                with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False,
-                                                 encoding="utf-8") as f2:
-                    f2.write("{isso nao e json")
-                    ruim_path = f2.name
-                try:
-                    page.set_input_files("#kart-arquivo", ruim_path)
-                    page.wait_for_selector(".feedback-erro.snapshot-resumo", timeout=5000)
-                    assert "malformado" in page.locator(".snapshot-resumo").inner_text().lower()
-                    assert page.locator("#kart-arquivo").count() == 1, "UI quebrou apos arquivo ruim"
-                finally:
-                    os.unlink(ruim_path)
-            finally:
-                os.unlink(csv_path)
-
-            # o importador nao poluiu a chave do jogo nem a rede
-            assert page.evaluate("() => Object.keys(localStorage)") == [STORAGE_KEY]
-            assert not external_requests, f"importador fez rede: {external_requests}"
-
+            # 6. rede e console limpos depois de tudo
+            assert not external_requests, f"requisicoes externas durante a sessao: {external_requests}"
             assert not console_errors, f"Erros no console: {console_errors}"
             assert not page_errors, f"Erros nao tratados na pagina: {page_errors}"
 
-            print("OK — Manifest instalavel (id/scope/standalone + icones 192/512/maskable), SW v5 ativo "
+            print("OK — Manifest instalavel (id/scope/standalone + icones 192/512/maskable), SW v6 ativo "
                   "(17 itens: 7 nucleos + 6 retratos + 4 icones) e escopo dentro da cerca, offline "
                   "funcional, fluxo Alex x Devia clicado de ponta a ponta (erro + 4 blocos + retrato do "
                   "encerramento + fallback textual + reinicio), 390x844/768x1024/1280x800 sem overflow "
-                  "horizontal com alvos >= 44 px, importador de snapshot resume anomalia e rejeita "
-                  "malformado sem quebrar, localStorage so com o progresso do jogo e zero erros de console.")
+                  "horizontal com alvos >= 44 px, localStorage so com o progresso do jogo e zero erros "
+                  "de console.")
             browser.close()
     finally:
         server.shutdown()
