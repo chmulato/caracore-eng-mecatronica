@@ -48,6 +48,10 @@ livro <-> loja.
   da loja (`2ea968b`, `24b696e`, `95f624b`, `af6ab00`) não foram empurrados. Se só
   a casa do livro subir, o rodapé aponta para página que não existe; a ordem
   segura é **loja → casa do livro**.
+  **Correção de registro (commit seguinte, `docs(changelog)`):** a mensagem de
+  `d20e6ee` grafa `CHANGELOG.md (+31/−0)`; o numstat real do commit é **+29/−0**
+  (29 + 5/1 + 3/1 = 37 linhas postas, 2 tiradas). O arquivo nunca teve o número
+  errado — quem errou foi a mensagem, e o histórico fica como está.
 * **20/12/2026** (lote local, sem push): **guia de leitura na aba História — a
   etapa de agora explicada para leigo + a fila do que já se aprendeu** — a aba
   passa a abrir, sempre, com um painel entre a história e as fichas:
