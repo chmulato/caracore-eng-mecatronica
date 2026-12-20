@@ -19,6 +19,24 @@ livro <-> loja.
 
 ### Adicionado
 
+* **20/12/2026** (lote local, sem push): **varredura responsiva da tela do
+  desafio «Três Dedos» (celular, tablet e desktop)** — auditoria em
+  10 larguras × 4 estados (320 a 1600, retrato e paisagem) fechou com
+  **0** estouros de borda, **0** cortes de texto e **0** alvos de toque
+  abaixo de 44 px. Dois defeitos medidos foram tapados: **(a)** os rótulos
+  do circuito SVG caíam para ~7 px de tela a 320 px — ganharam classes
+  próprias (`rot`, `leitura`) e uma mídia de 460 px os sobe para 10,5/9
+  unidades (9,0 px reais), com as peças apagadas a 0,55 e os rótulos da
+  escada em 0,62rem para «Diagnóstico» e «Encerrado» deixarem de se tocar;
+  **(b)** a faixa de selo escalava a própria caixa no pop (medido: 648 px
+  num viewport de 640; 752 num de 740) — agora a faixa entra por translação
+  vertical e o pop com escala ficou só no glifo. Cache v10 -> v11; selftest
+  39 -> 42 (classes da cena, dentes da mídia de 460 px e da translação da
+  faixa); smoke varre 320x568/390x844/640x360/768x1024/1280x800 com censo
+  de rótulos sem choque e sonda do pop a 640x360 (dente provado contra o
+  CSS do HEAD), e o portão `test_pwa.py` segue 24/24 com o espelho
+  repassado 17/17.
+
 * **20/12/2026** (lote local, sem push): **visão linear da jornada +
   premiação por etapa na missão «Três Dedos»** — acima da escada, uma barra
   contínua que anda **só com acerto** (25% por gaveta, transição suave) e

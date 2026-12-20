@@ -412,7 +412,7 @@
             ["circle", { cx: 134, cy: 22, r: 6 }, null, "enchimento"],
             ["path", { d: "M140 22 H158" }, null, null],
             ["rect", { x: 158, y: 10, width: 38, height: 24, rx: 3 }, null, "enchimento"],
-            ["text", { x: 177, y: 25, "text-anchor": "middle", "font-size": 8 }, "6,0 bar", null]
+            ["text", { x: 177, y: 25, "text-anchor": "middle", "font-size": 8 }, "6,0 bar", "leitura"]
           ],
           rotulo: "sensor"
         },
@@ -438,7 +438,7 @@
           g.appendChild(no);
         });
         g.appendChild(svgNo("text", {
-          x: p.halo[0] + p.halo[2] / 2, y: 96, "text-anchor": "middle", "font-size": 8
+          x: p.halo[0] + p.halo[2] / 2, y: 96, "text-anchor": "middle", "font-size": 8, "class": "rot"
         }, p.rotulo));
         svg.appendChild(g);
       });

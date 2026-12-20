@@ -8,7 +8,7 @@ com `python -c "from importlib.metadata import version; print(version('playwrigh
 Cobre o roteiro do dono como portoes medidos:
   1. servidor HTTP estatico temporario (stdlib, sem npx) e abertura da cerca;
   2. manifest instalavel (id, start_url, scope, standalone, icones 192/512/
-     maskable) e Service Worker v10 com os 17 itens do precache (7 nucleos +
+     maskable) e Service Worker v11 com os 17 itens do precache (7 nucleos +
      6 retratos + 4 icones);
   3. offline real com recarga;
   4. fluxo Alex x Devia COM CLIKES: 1 erro propositado (contradicao sem
@@ -17,8 +17,10 @@ Cobre o roteiro do dono como portoes medidos:
      com 4 apagados, estrelas/tropeco no encerramento, tudo zerado no
      reinicio); os retratos decodificam e o selo de letra volta como
      fallback textual se um retrato falhar;
-  4b. responsividade real: 390x844, 768x1024 e 1280x800 sem overflow
-     horizontal, com alvos de toque >= 44 px medidos no celular;
+  4b. responsividade real: 320x568, 390x844, 640x360 (paisagem de celular),
+     768x1024 e 1280x800 sem overflow horizontal, com alvos de toque >= 44 px
+     medidos no celular, os rotulos da cena SVG altos e sem choque a 320 px e
+     o pop da faixa de selo dentro da borda a 640x360;
   5. localStorage conferido DEPOIS da interacao: so a chave do jogo, sem
      segredo.
 
@@ -36,7 +38,7 @@ PWA_DIR = ROOT_DIR / "pwa-mecatronica"
 PORT = 4173
 BASE_URL = f"http://localhost:{PORT}/pwa-mecatronica/"
 STORAGE_KEY = "mecatronica-tres-dedos:progresso-v1"
-CACHE_ESPERADO = "mecatronica-tres-dedos-v10"
+CACHE_ESPERADO = "mecatronica-tres-dedos-v11"
 HABILIDADES = ["Observar", "Relacionar", "Verificar", "Concluir"]
 PECAS_CENA = ["garra", "mangueira", "sensor", "registro"]
 SELOS = ["Selo da Observação", "Selo da Comparação", "Selo da Prova Direta", "Selo do Registro"]
@@ -118,26 +120,26 @@ def main():
             assert any("maskable" in i.get("purpose", "") for i in manifest.get("icons", [])), \
                 "manifest sem purpose maskable"
 
-            # 3. Service Worker e Cache Storage v10 (17 itens: 7 nucleos + 6 retratos + 4 icones)
+            # 3. Service Worker e Cache Storage v11 (17 itens: 7 nucleos + 6 retratos + 4 icones)
             page.wait_for_function("() => navigator.serviceWorker && navigator.serviceWorker.ready")
             sw_info = page.evaluate("""async () => {
                 const reg = await navigator.serviceWorker.ready;
                 const keys = await caches.keys();
-                const v10Key = keys.find(k => k.includes('v10'));
-                const cachedUrls = v10Key ? (await (await caches.open(v10Key)).keys()).map(r => r.url) : [];
+                const v11Key = keys.find(k => k.includes('v11'));
+                const cachedUrls = v11Key ? (await (await caches.open(v11Key)).keys()).map(r => r.url) : [];
                 return {
                     active: Boolean(reg.active),
                     cacheKeys: keys,
-                    v10Key,
+                    v11Key,
                     cachedCount: cachedUrls.length,
                     scope: reg.scope,
                 };
             }""")
             assert sw_info["active"], "Service Worker nao esta ativo"
-            assert sw_info["v10Key"] == CACHE_ESPERADO, \
-                f"Cache v10 nao encontrado. Chaves: {sw_info['cacheKeys']}"
+            assert sw_info["v11Key"] == CACHE_ESPERADO, \
+                f"Cache v11 nao encontrado. Chaves: {sw_info['cacheKeys']}"
             assert sw_info["cachedCount"] == 17, \
-                f"Esperado 17 itens no precache v10, achado {sw_info['cachedCount']}"
+                f"Esperado 17 itens no precache v11, achado {sw_info['cachedCount']}"
             assert sw_info["scope"].endswith("/pwa-mecatronica/"), \
                 f"escopo do SW fora da cerca: {sw_info['scope']}"
 
@@ -304,8 +306,8 @@ def main():
             assert page.locator(".lp-tropeco").count() == 0, "reinicio deixou losango de tropeco"
             assert page.locator(".premiacao").count() == 0, "reinicio deixou faixa de selo"
 
-            # 5e. responsividade real: tres viewports sem overflow horizontal
-            for largura, altura in ((390, 844), (768, 1024), (1280, 800)):
+            # 5e. responsividade real: cinco viewports sem overflow horizontal
+            for largura, altura in ((320, 568), (390, 844), (640, 360), (768, 1024), (1280, 800)):
                 page.set_viewport_size({"width": largura, "height": altura})
                 page.wait_for_timeout(200)
                 med = page.evaluate("""() => {
@@ -318,25 +320,79 @@ def main():
                 assert med["sw"] <= med["cw"], \
                     f"overflow horizontal em {largura}x{altura}: scrollWidth {med['sw']} > clientWidth {med['cw']}"
                 assert not med["ofensores"], f"elementos fora da tela em {largura}x{altura}: {med['ofensores'][:5]}"
-                if largura == 390:
+                if largura in (320, 390, 640):
                     pequenos = page.evaluate("""() => Array.from(document.querySelectorAll('.aba, .gaveta, .botao-linha'))
                         .filter(b => b.getBoundingClientRect().height < 44)
                         .map(b => (b.className || b.tagName) + ':' + Math.round(b.getBoundingClientRect().height))""")
-                    assert not pequenos, f"alvos de toque abaixo de 44 px a 390x844: {pequenos}"
+                    assert not pequenos, f"alvos de toque abaixo de 44 px a {largura}x{altura}: {pequenos}"
+                cena = page.evaluate("""() => {
+                    const rots = Array.from(document.querySelectorAll('.pc .rot'));
+                    if (!rots.length) return null;
+                    const rects = rots.map(r => r.getBoundingClientRect());
+                    const choques = [];
+                    for (let i = 0; i < rects.length - 1; i++) {
+                        if (rects[i].right > rects[i + 1].left + 0.5) choques.push(i + 'x' + (i + 1));
+                    }
+                    const leitura = document.querySelector('.pc .leitura');
+                    const esc = Array.from(document.querySelectorAll('.mapa-rotulo')).map(e => {
+                        const r = document.createRange();
+                        r.selectNodeContents(e);
+                        return r.getBoundingClientRect();
+                    });
+                    const choquesEscada = [];
+                    for (let i = 0; i < esc.length - 1; i++) {
+                        if (esc[i].right > esc[i + 1].left + 0.5) choquesEscada.push(i + 'x' + (i + 1));
+                    }
+                    return {
+                        n: rots.length,
+                        rot: parseFloat(getComputedStyle(rots[0]).fontSize),
+                        leitura: leitura ? parseFloat(getComputedStyle(leitura).fontSize) : 0,
+                        choques, choquesEscada,
+                    };
+                }""")
+                assert cena, f"cena SVG sumiu a {largura}x{altura}"
+                assert not cena["choques"], f"rotulos da cena chocando a {largura}x{altura}: {cena['choques']}"
+                assert not cena["choquesEscada"], f"rotulos da escada se tocando a {largura}x{altura}: {cena['choquesEscada']}"
+                if largura == 320:
+                    assert cena["rot"] >= 10 and cena["leitura"] >= 8.5, \
+                        f"rotulos da cena nao cresceram a 320 px: {cena}"
+                if largura == 1280:
+                    assert cena["rot"] == 8 and cena["leitura"] == 8, \
+                        f"midia de celular vazou para o desktop: {cena}"
+
+            # 5f. o pop da faixa de selo nao pode empurrar a borda em celular deitado
+            page.evaluate("() => localStorage.clear()")
+            page.set_viewport_size({"width": 640, "height": 360})
+            page.reload(wait_until="networkidle")
+            page.wait_for_selector(".gaveta", timeout=8000)
+            page.locator(".gaveta").filter(has_text="Ouvir a garra").first.click()
+            page.wait_for_selector(".premiacao", timeout=5000)
+            pop = page.evaluate("""async () => {
+                const s = document.querySelector('.premiacao');
+                const vw = window.innerWidth;
+                let maxRight = 0;
+                for (let i = 0; i < 8; i++) {
+                    maxRight = Math.max(maxRight, s.getBoundingClientRect().right);
+                    await new Promise(r => setTimeout(r, 60));
+                }
+                return {maxRight: Math.round(maxRight * 10) / 10, vw};
+            }""")
+            assert pop["maxRight"] <= pop["vw"], \
+                f"faixa de selo estoura a borda durante o pop a 640x360: {pop}"
 
             # 6. rede e console limpos depois de tudo
             assert not external_requests, f"requisicoes externas durante a sessao: {external_requests}"
             assert not console_errors, f"Erros no console: {console_errors}"
             assert not page_errors, f"Erros nao tratados na pagina: {page_errors}"
 
-            print("OK — Manifest instalavel (id/scope/standalone + icones 192/512/maskable), SW v10 ativo "
+            print("OK — Manifest instalavel (id/scope/standalone + icones 192/512/maskable), SW v11 ativo "
                   "(17 itens: 7 nucleos + 6 retratos + 4 icones) e escopo dentro da cerca, offline "
                   "funcional, fluxo Alex x Devia clicado de ponta a ponta (erro + 4 blocos + retrato do "
                   "encerramento + fallback textual + reinicio), mapa grafico do caso conferido no inicio, "
                   "no encerramento (estrelas e tropeco) e apos reinicio, painel de desafio com cena SVG "
-                  "inline e peca acesa conferido nos 4 blocos, 390x844/768x1024/1280x800 sem "
-                  "overflow horizontal com alvos >= 44 px, localStorage so com o progresso do jogo e zero "
-                  "erros de console.")
+                  "inline e peca acesa conferido nos 4 blocos, 320x568/390x844/640x360/768x1024/1280x800 "
+                  "sem overflow horizontal com alvos >= 44 px e rotulos da cena altos e sem choque a 320 px, "
+                  "localStorage so com o progresso do jogo e zero erros de console.")
             browser.close()
     finally:
         server.shutdown()

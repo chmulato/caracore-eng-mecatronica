@@ -71,9 +71,9 @@ checar("os arquivos prometidos pelo service worker existem no disco", () => {
     assert(existsSync(path.resolve(base, e)), "precache promete " + e + ", que nao existe");
   });
 });
-checar("o cache do service worker comeca em v10", () => {
+checar("o cache do service worker comeca em v11", () => {
   const sw = readFileSync(path.join(base, "sw.js"), "utf8");
-  assert(/var CACHE_VERSION = "v10";/.test(sw), "CACHE_VERSION explicito v10 nao encontrado");
+  assert(/var CACHE_VERSION = "v11";/.test(sw), "CACHE_VERSION explicito v11 nao encontrado");
 });
 
 console.log("Grupo 2 — personagens Alex e Devia");
@@ -427,8 +427,33 @@ checar("a premiacao popa, a barra transiciona e o reduced-motion desliga as duas
   assert(/\.lp-fill \{[\s\S]*?transition: width 0\.45s ease/.test(css), "barra sem transicao de largura");
   assert(/@keyframes selo-pop/.test(css) && /@keyframes no-pop/.test(css), "faltam os pops da premiacao");
   assert(/\.mapa-passo\.premiado \.mapa-no \{ animation: no-pop/.test(css), "degrau recém-condecorado sem pop");
-  assert(/@media \(prefers-reduced-motion: reduce\) \{\s*\.premiacao, \.mapa-passo\.premiado \.mapa-no \{ animation: none/.test(css),
+  assert(/@media \(prefers-reduced-motion: reduce\) \{\s*\.premiacao, \.premiacao \.selo-icone, \.mapa-passo\.premiado \.mapa-no \{ animation: none/.test(css),
     "reduced-motion nao desliga selo e pop do degrau");
+});
+
+console.log("Grupo 9 — a tela do desafio fecha na largura do celular");
+checar("os rotulos da cena tem classe propria para crescer no celular", () => {
+  const src = readFileSync(path.join(base, "js", "app.js"), "utf8");
+  assert(src.includes('"class": "rot"'), "rotulos da cena sem a classe rot");
+  assert(src.includes('"6,0 bar", "leitura"'), "mostrador do sensor sem a classe leitura");
+});
+checar("a midia de 460 px alta o rotulo para 10,5 unidades e o mostrador para 9", () => {
+  const css = readFileSync(path.join(base, "styles.css"), "utf8");
+  assert(/@media \(max-width: 460px\) \{[\s\S]*?\.pc \.rot \{ font-size: 10\.5px; letter-spacing: 0\.02em; \}/.test(css),
+    "midia query de 460 px sem alta do rotulo");
+  assert(/\.pc \.leitura \{ font-size: 9px; \}/.test(css), "mostrador do sensor sem alta na midia query");
+  assert(/\.pc:not\(\.pc-ativa\) \{ opacity: 0\.55; \}/.test(css), "pecas apagadas nao ganham corpo no celular");
+  assert(/\.mapa-escada \.mapa-rotulo \{ font-size: 0\.62rem; letter-spacing: 0; padding: 0 2px; \}/.test(css),
+    "rotulos da escada sem aperto na midia de 460 px");
+});
+checar("a faixa de selo entra por translacao e so o glifo escala (sem estouro no pop)", () => {
+  const css = readFileSync(path.join(base, "styles.css"), "utf8");
+  assert(/\.premiacao \{[\s\S]*?animation: selo-entra 0\.45s ease;\s*\}/.test(css),
+    "faixa ainda escala a propria caixa ou nao usa selo-entra");
+  assert(/@keyframes selo-entra \{\s*0% \{ opacity: 0; transform: translateY\(8px\); \}/.test(css),
+    "selo-entra sem translacao vertical");
+  assert(/\.premiacao \.selo-icone \{ font-size: 1\.3rem; line-height: 1; animation: selo-pop 0\.5s ease; \}/.test(css),
+    "glifo do selo sem pop proprio");
 });
 
 console.log("");

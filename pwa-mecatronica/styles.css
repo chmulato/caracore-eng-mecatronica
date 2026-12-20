@@ -241,6 +241,17 @@ main {
   .pc-ativa .halo { animation: none; opacity: 0.9; }
 }
 .desafio-lei { margin: 6px 0 0; font-family: var(--serifada); font-size: 0.92rem; color: var(--tinta); }
+@media (max-width: 460px) {
+  /* A cena e a unica figura do desafio e escala com a largura: a 320 px os
+     rotulos de 8 unidades cairiam para ~7 px de tela. Ganham corpo aqui,
+     com espaco de sobra entre "garra" e "mangueira" (centros a 46 unidades). */
+  .pc .rot { font-size: 10.5px; letter-spacing: 0.02em; }
+  .pc .leitura { font-size: 9px; }
+  .pc:not(.pc-ativa) { opacity: 0.55; }
+  /* A escada sao cinco colunas de ~57 px a 320: "Diagnostico" e "Encerrado"
+     se tocavam em 0.68rem. Encolhe a letra, nao quebra a palavra ao meio. */
+  .mapa-escada .mapa-rotulo { font-size: 0.62rem; letter-spacing: 0; padding: 0 2px; }
+}
 
 /* Visao linear da jornada + premiacao por etapa. A barra anda so com acerto;
    cada tropeco deixa um losango ferrugem na casa do bloco. O selo recem
@@ -288,13 +299,21 @@ main {
   background: rgba(201, 161, 59, 0.12);
   font-family: var(--serifada);
   color: var(--ouro);
-  animation: selo-pop 0.5s ease;
+  animation: selo-entra 0.45s ease;
 }
-.premiacao .selo-icone { font-size: 1.3rem; line-height: 1; }
+.premiacao .selo-icone { font-size: 1.3rem; line-height: 1; animation: selo-pop 0.5s ease; }
 .premiacao.fim {
   border-color: var(--alex);
   background: rgba(180, 85, 45, 0.16);
   color: #ffd9c4;
+}
+/* A faixa entra por cima/dentro sem escalar a propria caixa: o pico do pop
+   horizontal empurrava a borda direita para fora da tela em celular deitado
+   (medido: faixa de 724 px chegando a 752 num viewport de 740). O pop com
+   escala fica so no glifo do selo, que tem folga dentro da faixa. */
+@keyframes selo-entra {
+  0% { opacity: 0; transform: translateY(8px); }
+  100% { opacity: 1; transform: none; }
 }
 @keyframes selo-pop {
   0% { transform: scale(0.6); opacity: 0; }
@@ -308,7 +327,7 @@ main {
   100% { transform: scale(1); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .premiacao, .mapa-passo.premiado .mapa-no { animation: none; }
+  .premiacao, .premiacao .selo-icone, .mapa-passo.premiado .mapa-no { animation: none; }
   .lp-fill { transition: none; }
 }
 
