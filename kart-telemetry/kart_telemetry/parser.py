@@ -17,10 +17,10 @@ VETOR_XOR_CONTRATO = ("CCK,1000,TREINO01,4500,945,12480,120,-340,1010,00", "43")
 VETOR_XOR_PONG = ("CCK,PONG", "71")
 
 CAMPOS = ("seq_ms", "session_tag", "rpm", "temp_c", "batt_mv", "ax_mg", "ay_mg", "az_mg", "flags")
-_RE_INT = re.compile(r"^-?\d+$")
-_RE_UINT = re.compile(r"^\d+$")
+_RE_INT9 = re.compile(r"^-?\d{1,9}$")
+_RE_UINT10 = re.compile(r"^\d{1,10}$")
 _RE_TAG = re.compile(r"^[A-Za-z0-9_-]{1,16}$")
-_RE_HEX = re.compile(r"^[0-9A-Fa-f]{1,4}$")
+_RE_HEX = re.compile(r"^[0-9A-F]{1,4}$")
 _RE_CRC = re.compile(r"^[0-9A-F]{2}$")
 
 
@@ -55,31 +55,39 @@ def montar_frame(seq_ms, session_tag, rpm, temp_c, batt_mv, ax_mg, ay_mg, az_mg,
 def parse_frame(linha):
     """Valida e decompoe uma linha $CCK.
 
-    Devolve dict com os campos do contrato + 'raw'. Flags vira inteiro.
-    Lancas FrameError com .motivo em 'checksum' (sem '*'), 'crc' (XOR
-    divergente), 'prefixo', 'campos' (aritmetica errada) ou 'numeros'.
-    A ordem dos checages replica parseFrame() do kart.js para que Python e
-    navegador descartem o mesmo frame pelo mesmo motivo.
+    Devolve dict com 'tipo' (TELEMETRIA, PONG ou ACK) + os campos do contrato
+    + 'raw'. Flags vira inteiro. Lanca FrameError com .motivo em 'prefixo',
+    'checksum', 'crc', 'campos' ou 'numeros'. A ordem dos checages, as
+    larguras dos campos e o case do checksum replicam parseFrame() do
+    kart.js quadro a quadro, para que Python e navegador descartem o mesmo
+    frame pelo mesmo motivo (e aceitem o mesmo PONG e o mesmo ACK).
     """
     texto = linha.rstrip("\r\n")
+    if texto.startswith(">"):
+        return {"tipo": "ACK", "texto": texto[1:].strip(), "raw": texto}
+    if not texto.startswith("$"):
+        raise FrameError("prefixo", texto)
     estrela = texto.rfind("*")
     if estrela <= 1:
         raise FrameError("checksum", texto)
+    corpo = texto[1:estrela]
     crc = texto[estrela + 1:]
-    if not _RE_CRC.match(crc) or para_hex(xor_checksum(texto[1:estrela])) != crc.upper():
+    if not _RE_CRC.match(crc) or para_hex(xor_checksum(corpo)) != crc:
         raise FrameError("crc", texto)
-    if not texto.startswith("$"):
-        raise FrameError("prefixo", texto)
-    partes = texto[1:estrela].split(",")
+    partes = corpo.split(",")
     if partes[0] != "CCK":
         raise FrameError("prefixo", texto)
+    if len(partes) == 2 and partes[1] == "PONG":
+        return {"tipo": "PONG", "raw": texto}
     if len(partes) != 1 + len(CAMPOS):
         raise FrameError("campos", texto)
     valores = dict(zip(CAMPOS, partes[1:]))
-    if not _RE_UINT.match(valores["seq_ms"]) or not _RE_TAG.match(valores["session_tag"]):
+    if not _RE_UINT10.match(valores["seq_ms"]):
         raise FrameError("numeros", texto)
+    if not _RE_TAG.match(valores["session_tag"]):
+        raise FrameError("campos", texto)
     for campo in ("rpm", "temp_c", "batt_mv", "ax_mg", "ay_mg", "az_mg"):
-        if not _RE_INT.match(valores[campo]):
+        if not _RE_INT9.match(valores[campo]):
             raise FrameError("numeros", texto)
     if not _RE_HEX.match(valores["flags"]):
         raise FrameError("numeros", texto)
@@ -87,5 +95,6 @@ def parse_frame(linha):
               if campo not in ("session_tag", "flags")}
     quadro["flags"] = int(valores["flags"], 16)
     quadro["session_tag"] = valores["session_tag"]
+    quadro["tipo"] = "TELEMETRIA"
     quadro["raw"] = texto
     return quadro

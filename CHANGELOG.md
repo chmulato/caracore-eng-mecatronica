@@ -19,6 +19,17 @@ livro <-> loja.
 
 ### Adicionado
 
+* **20/12/2026** (lote local, sem push): **paridade do parser $CCK com o motor
+  da PWA** — `kart_telemetry/parser.py` passa a seguir quadro a quadro a ordem
+  de checagem de `parseFrame()` em `app/assets/js/kart.js`: `>` vira ACK e
+  `$CCK,PONG*71` vira PONG (antes o Python recusava os dois), o `prefixo` é
+  conferido antes do `checksum`, a largura do `seq_ms` trava em 10 dígitos e a
+  dos seis inteiros em 9 (antes o Python aceitava números largos que o navegador
+  rejeitava), a tag inválida sai como `campos` e o checksum só passa em hex
+  maiúsculo. Dois testes novos pinam a tabela de motivos (9 quadros) e os dois
+  tipos aceitos; a régua externa deu **14/14 vereditos idênticos** entre Python
+  e Node no mesmo lote de quadros (antes: 6 divergências em 12). Suíte do
+  módulo: 17/17.
 * **20/12/2026** (lote local, sem push): **reciprocidade com a loja da escola —
   a vitrine nomeia o Caracol Lab e devolve o link da ficha** — `compile_html.py`
   (+5/−1) e `docs/index.html` regenerado (+3/−1): a frase do ápice passa a

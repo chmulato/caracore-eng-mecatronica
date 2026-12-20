@@ -69,6 +69,33 @@ class TestParser(unittest.TestCase):
             parser.parse_frame(com_x)
         self.assertEqual(ctx3.exception.motivo, "prefixo")
 
+    def test_pong_e_ack_sao_aceitos_como_no_motor_js(self):
+        pong = parser.parse_frame("$CCK,PONG*71\n")
+        self.assertEqual(pong["tipo"], "PONG")
+        self.assertEqual(pong["raw"], "$CCK,PONG*71")
+        ack = parser.parse_frame("> MARK,VOLTA1 OK\n")
+        self.assertEqual(ack["tipo"], "ACK")
+        self.assertEqual(ack["texto"], "MARK,VOLTA1 OK")
+
+    def test_motivos_de_rejeicao_batem_com_o_motor_js(self):
+        def linha_de(corpo):
+            return "$" + corpo + "*" + parser.para_hex(parser.xor_checksum(corpo)) + "\n"
+        casos = [
+            ("CCK,1000,TREINO01,4500,945,12480,120,-340,1010,00*43", "prefixo"),
+            ("$CCK,1000,TREINO01,4500,945,12480,120,-340,1010,00", "checksum"),
+            ("$CCK,1000,TRE!NO,4500,945,12480,120,-340,1010,00*2A", "campos"),
+            ("$CCK,1000,TRE!NO,4500,945,12480,120,-340,1010,00*2a", "crc"),
+            (linha_de("CCK,123456789012,TREINO01,4500,945,12480,120,-340,1010,00"), "numeros"),
+            (linha_de("CCK,1000,TREINO01,1234567890,945,12480,120,-340,1010,00"), "numeros"),
+            (linha_de("CCK,1000,TREINO01,4500,945,12480,120,-340,1010,00000"), "numeros"),
+            (linha_de("CCK,1000,TREINO01,4500,945,12480,120,-340,1010,0a"), "numeros"),
+            ("1783920183452,4123.5,13.9,0.0", "prefixo"),
+        ]
+        for linha, motivo in casos:
+            with self.assertRaises(parser.FrameError, msg=linha) as ctx:
+                parser.parse_frame(linha)
+            self.assertEqual(ctx.exception.motivo, motivo, linha)
+
 
 class TestStore(unittest.TestCase):
     def setUp(self):
