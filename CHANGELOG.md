@@ -192,7 +192,7 @@ livro <-> loja.
   o smoke confere o mapa em três momentos clicados: início (1 atual + 4
   apagados), encerramento (3 estrelas + 1 tropeço + visto final, zero atual)
   e reinício (tudo zerado). Fotos do mapa a 1280 e 390 px sem overflow.
-* **20/12/2026** (lote local, sem push): **Devia ganha a explicação do reino de
+* **20/12/2026** (local quando escrito · publicado no push `ef25fa9..54da53c`): **Devia ganha a explicação do reino de
   origem para leigos** — a ficha da personagem na aba «História» da missão
   «Três Dedos» recebe o campo `reino`: uma explicação em linguagem leiga (o
   reino onde as entidades federadas — cada loja, sistema e robô — combinam
@@ -210,7 +210,7 @@ livro <-> loja.
   sobe para 27 auto-verificações (URL pinada, noopener, piso de 44 px e zero
   tráfego do convite) e o smoke ganha a perna clicada da aba História.
 
-* **19/12/2026** (lote local, sem push): o CTA da vitrine e da barra lateral
+* **19/12/2026** (local quando escrito · publicado no push `fec1093..ef25fa9`): o CTA da vitrine e da barra lateral
   passa a nomear a aplicação de apoio recém-publicada na cerca — a missão
   **Três Dedos: o Vazamento**. `docs/index.html` ganha o botão «Abrir a missão
   Três Dedos» (`pwa-mecatronica/`) ao lado do Universo Rebeldia e o selo
@@ -221,7 +221,7 @@ livro <-> loja.
   com `tests/` fora do espelho. Cache v25 -> v26; o gate ganha a guarda
   anti-deriva do espelho (cotejo byte a byte, censo de arquivos soltos e
   pino dos CTAs), subindo de 21 para 24 verificações.
-* **19/12/2026** (lote local, sem push): **Laboratório de Assembly Z80** — o
+* **19/12/2026** (local quando escrito · publicado no push `fec1093..ef25fa9`): **Laboratório de Assembly Z80** — o
   app ganha a tela `#/z80`: um Z80 de bolso (montador + CPU + 64 KB de
   memória) escrito do zero, sem dependência de execução; `LD A,60H` monta
   `3E 60` e registradores, flags (lâmpadas S Z H PV N C), listagem, últimos
@@ -243,7 +243,7 @@ livro <-> loja.
   v24 -> v25; gate sobe para 21 exercendo o caminho real na página: digitar
   `LD A,60H`, ver A=60H, ver o estágio 1 concluir, conferir a persistência
   após recarga e ver o `FROO A` acusar «linha 1».
-* **19/12/2026** (lote local, sem push): **MVP de Telemetria de Kart (Modo
+* **19/12/2026** (local quando escrito · publicado no push `fec1093..ef25fa9`): **MVP de Telemetria de Kart (Modo
   Rebeldia)** — o app ganha a tela `#/kart` com o contrato serial CCK
   canônico: frame `$CCK,<seq_ms>,<tag>,<rpm>,<temp>,<batt>,<ax>,<ay>,<az>,<flags>*<HH>`
   com XOR de `$` a `*` (vetores do contrato `*43` e do PONG `*71` pinados no
@@ -265,7 +265,7 @@ livro <-> loja.
   não publicado). Cache v23 -> v24; gate sobe para 20 com o soak de 12.000
   frames (~10 min a 20 Hz) provando zero perda, anel de 120 intacto e
   gravação conferida após recarga.
-* **20/12/2026** (lote local, sem push): o app ganha CTA de instalação próprio
+* **20/12/2026** (local quando escrito · publicado no push `fec1093..ef25fa9`): o app ganha CTA de instalação próprio
   na barra lateral (`#install-cta`, botão com o visual do CTA da loja):
   invisível até o navegador oferecer a instalação; some se o app já roda
   instalado; ao aceitar informa «aparece na sua tela inicial»; ao recusar
@@ -334,7 +334,7 @@ livro <-> loja.
 
 ### Removido
 
-* **20/12/2026** (lote local, sem push): a aba **Kart** sai da missão Três
+* **20/12/2026** (local quando escrito · publicado no push `ef25fa9..54da53c`): a aba **Kart** sai da missão Três
   Dedos por decisão do dono — no contexto do livro a leitura de arquivos de
   telemetria não faz sentido para o leitor. Vão o botão da aba, o importador
   de JSON/CSV (`lerSnapshot`/`analisarCsv` e a UI `pintaSaida`/`renderKart`),
