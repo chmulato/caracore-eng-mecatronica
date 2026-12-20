@@ -34,6 +34,8 @@
         "habilidade": "Observar",
         "peca": "garra",
         "selo": "Selo da Observação",
+        "maquina": "esteira",
+        "frase": "a esteira do magazzino voltou a roncar — primeira máquina religada.",
         "lei": "O desafio mora na peça acesa: registrar o que a máquina faz antes de encostar nela. Quem anota primeiro escolhe pela evidência, não pelo impulso."
       },
       "alex": "O AMR 12 parou no corredor e a garra desceu devagar, como se estivesse com preguiça. Tem algo fugindo nessa máquina.",
@@ -68,6 +70,8 @@
         "habilidade": "Relacionar",
         "peca": "mangueira",
         "selo": "Selo da Comparação",
+        "maquina": "empilhadeira",
+        "frase": "a empilhadeira elétrica ergueu o garfo: mais uma religada no galpão.",
         "lei": "Testar é comparar: medir, mexer em uma coisa só, medir de novo. Trocar peça sem medir os dois lados é palpite com chave de fenda."
       },
       "alex": "Chiado fino cheira a ar escapando. Em bancada velha, a suspeita número um é sempre uma conexão frouxa. Vamos testar sem quebrar nada.",
@@ -102,6 +106,8 @@
         "habilidade": "Verificar",
         "peca": "sensor",
         "selo": "Selo da Prova Direta",
+        "maquina": "transelevador",
+        "frase": "o transelevador desceu do ar e voltou a correr no trilho.",
         "lei": "Um número só vale se algo de verdade o mede: confrontar a tela com um instrumento independente antes de acreditar nela."
       },
       "alex": "Se o ar fere por dentro e a mangueira está firme, falta escutar o que a máquina conta. Mas a tela jura que a pressão está estável.",
@@ -136,6 +142,8 @@
         "habilidade": "Concluir",
         "peca": "registro",
         "selo": "Selo do Registro",
+        "maquina": "amr12",
+        "frase": "o AMR 12 deu o primeiro passo de volta: frota inteira de pé.",
         "lei": "Fechar o caso é isolar cada fuga com medição e deixar registro na frota. Consertar sem prova é sorte emprestada de amanhã."
       },
       "alex": "Retrato fechado: o vedador interno da garra deixa o ar vazar, e o sensor travado deixa a verdade vazar. Duas fugas, um turno.",

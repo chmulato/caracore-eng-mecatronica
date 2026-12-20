@@ -8,7 +8,7 @@ com `python -c "from importlib.metadata import version; print(version('playwrigh
 Cobre o roteiro do dono como portoes medidos:
   1. servidor HTTP estatico temporario (stdlib, sem npx) e abertura da cerca;
   2. manifest instalavel (id, start_url, scope, standalone, icones 192/512/
-     maskable) e Service Worker v11 com os 17 itens do precache (7 nucleos +
+     maskable) e Service Worker v12 com os 17 itens do precache (7 nucleos +
      6 retratos + 4 icones);
   3. offline real com recarga;
   4. fluxo Alex x Devia COM CLIKES: 1 erro propositado (contradicao sem
@@ -38,10 +38,11 @@ PWA_DIR = ROOT_DIR / "pwa-mecatronica"
 PORT = 4173
 BASE_URL = f"http://localhost:{PORT}/pwa-mecatronica/"
 STORAGE_KEY = "mecatronica-tres-dedos:progresso-v1"
-CACHE_ESPERADO = "mecatronica-tres-dedos-v11"
+CACHE_ESPERADO = "mecatronica-tres-dedos-v12"
 HABILIDADES = ["Observar", "Relacionar", "Verificar", "Concluir"]
 PECAS_CENA = ["garra", "mangueira", "sensor", "registro"]
 SELOS = ["Selo da Observação", "Selo da Comparação", "Selo da Prova Direta", "Selo do Registro"]
+MAQUINAS = ["esteira", "empilhadeira", "transelevador", "amr12"]
 
 
 class QuietHandler(SimpleHTTPRequestHandler):
@@ -120,26 +121,26 @@ def main():
             assert any("maskable" in i.get("purpose", "") for i in manifest.get("icons", [])), \
                 "manifest sem purpose maskable"
 
-            # 3. Service Worker e Cache Storage v11 (17 itens: 7 nucleos + 6 retratos + 4 icones)
+            # 3. Service Worker e Cache Storage v12 (17 itens: 7 nucleos + 6 retratos + 4 icones)
             page.wait_for_function("() => navigator.serviceWorker && navigator.serviceWorker.ready")
             sw_info = page.evaluate("""async () => {
                 const reg = await navigator.serviceWorker.ready;
                 const keys = await caches.keys();
-                const v11Key = keys.find(k => k.includes('v11'));
-                const cachedUrls = v11Key ? (await (await caches.open(v11Key)).keys()).map(r => r.url) : [];
+                const v12Key = keys.find(k => k.includes('v12'));
+                const cachedUrls = v12Key ? (await (await caches.open(v12Key)).keys()).map(r => r.url) : [];
                 return {
                     active: Boolean(reg.active),
                     cacheKeys: keys,
-                    v11Key,
+                    v12Key,
                     cachedCount: cachedUrls.length,
                     scope: reg.scope,
                 };
             }""")
             assert sw_info["active"], "Service Worker nao esta ativo"
-            assert sw_info["v11Key"] == CACHE_ESPERADO, \
-                f"Cache v11 nao encontrado. Chaves: {sw_info['cacheKeys']}"
+            assert sw_info["v12Key"] == CACHE_ESPERADO, \
+                f"Cache v12 nao encontrado. Chaves: {sw_info['cacheKeys']}"
             assert sw_info["cachedCount"] == 17, \
-                f"Esperado 17 itens no precache v11, achado {sw_info['cachedCount']}"
+                f"Esperado 17 itens no precache v12, achado {sw_info['cachedCount']}"
             assert sw_info["scope"].endswith("/pwa-mecatronica/"), \
                 f"escopo do SW fora da cerca: {sw_info['scope']}"
 
@@ -202,11 +203,13 @@ def main():
                 alvo.click(timeout=5000)
                 page.wait_for_selector(".feedback-ok", timeout=5000)
 
-                # premiacao da etapa: faixa de selo nomeado + pop no degrau condecorado
+                # premiacao da etapa: faixa de selo nomeado + mascote da maquina + pop no degrau
                 assert page.locator(".premiacao").count() == 1, f"bloco {idx + 1} sem faixa de condecoracao"
                 txt_premio = page.locator(".premiacao").inner_text()
                 esperado = SELOS[idx] if idx < 3 else "Selo do Caso Fechado"
                 assert esperado in txt_premio, f"premiacao do bloco {idx + 1}: {txt_premio}"
+                assert page.locator(f'.premiacao .bot[data-bot="{MAQUINAS[idx]}"]').count() == 1, \
+                    f"bloco {idx + 1} sem o mascote {MAQUINAS[idx]} na faixa"
                 assert page.locator(".mapa-passo.premiado").count() >= 1, \
                     f"degrau do bloco {idx + 1} sem pop de condecorado"
                 if idx == 0:
@@ -221,6 +224,9 @@ def main():
                         "gaveta limpa nao ganhou a estrela"
                 else:
                     assert page.locator(".premiacao.fim").count() == 1, "coroa do caso fechado sem faixa fim"
+                    assert page.locator(".premiacao.fim .bot-frota .bot").count() == 4, \
+                        "caso fechado sem as 4 maquinas desfilando"
+                    assert "magazzino acordado" in txt_premio, f"faixa fim sem o magazzino acordado: {txt_premio}"
 
                 avancar = page.locator(".botao-avancar")
                 if avancar.count() > 0:
@@ -385,12 +391,13 @@ def main():
             assert not console_errors, f"Erros no console: {console_errors}"
             assert not page_errors, f"Erros nao tratados na pagina: {page_errors}"
 
-            print("OK — Manifest instalavel (id/scope/standalone + icones 192/512/maskable), SW v11 ativo "
+            print("OK — Manifest instalavel (id/scope/standalone + icones 192/512/maskable), SW v12 ativo "
                   "(17 itens: 7 nucleos + 6 retratos + 4 icones) e escopo dentro da cerca, offline "
                   "funcional, fluxo Alex x Devia clicado de ponta a ponta (erro + 4 blocos + retrato do "
                   "encerramento + fallback textual + reinicio), mapa grafico do caso conferido no inicio, "
                   "no encerramento (estrelas e tropeco) e apos reinicio, painel de desafio com cena SVG "
-                  "inline e peca acesa conferido nos 4 blocos, 320x568/390x844/640x360/768x1024/1280x800 "
+                  "inline e peca acesa conferido nos 4 blocos, faixa de selo com mascote da maquina religada "
+                  "em cada etapa e desfile dos 4 na coroa final, 320x568/390x844/640x360/768x1024/1280x800 "
                   "sem overflow horizontal com alvos >= 44 px e rotulos da cena altos e sem choque a 320 px, "
                   "localStorage so com o progresso do jogo e zero erros de console.")
             browser.close()

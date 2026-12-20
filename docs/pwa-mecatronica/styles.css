@@ -251,6 +251,10 @@ main {
   /* A escada sao cinco colunas de ~57 px a 320: "Diagnostico" e "Encerrado"
      se tocavam em 0.68rem. Encolhe a letra, nao quebra a palavra ao meio. */
   .mapa-escada .mapa-rotulo { font-size: 0.62rem; letter-spacing: 0; padding: 0 2px; }
+  /* Na faixa estreita do celular o texto quebra abaixo dos mascotes. */
+  .premiacao { flex-wrap: wrap; }
+  .bot { width: 44px; height: 44px; }
+  .bot-frota .bot { width: 38px; height: 38px; }
 }
 
 /* Visao linear da jornada + premiacao por etapa. A barra anda so com acerto;
@@ -302,6 +306,31 @@ main {
   animation: selo-entra 0.45s ease;
 }
 .premiacao .selo-icone { font-size: 1.3rem; line-height: 1; animation: selo-pop 0.5s ease; }
+/* Mascotes da frota: a maquina religada pelo acerto. O pop escala so o
+   bichinho (54 px com folga de 12 px na faixa), nunca a caixa da faixa. */
+.bot {
+  width: 54px;
+  height: 54px;
+  flex: 0 0 auto;
+  stroke: var(--tinta);
+  fill: none;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  animation: bot-pop 0.5s ease;
+}
+.bot .ench { fill: rgba(237, 230, 214, 0.08); }
+.bot .olho { fill: var(--ouro); stroke: none; }
+.bot-frota { display: flex; gap: 4px; flex: 0 0 auto; }
+.bot-frota .bot { width: 46px; height: 46px; }
+.bot-frota .bot:nth-child(2) { animation-delay: 0.09s; }
+.bot-frota .bot:nth-child(3) { animation-delay: 0.18s; }
+.bot-frota .bot:nth-child(4) { animation-delay: 0.27s; }
+@keyframes bot-pop {
+  0% { transform: scale(0.4); opacity: 0; }
+  60% { transform: scale(1.12); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
 .premiacao.fim {
   border-color: var(--alex);
   background: rgba(180, 85, 45, 0.16);
@@ -327,7 +356,7 @@ main {
   100% { transform: scale(1); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .premiacao, .premiacao .selo-icone, .mapa-passo.premiado .mapa-no { animation: none; }
+  .premiacao, .premiacao .selo-icone, .bot, .mapa-passo.premiado .mapa-no { animation: none; }
   .lp-fill { transition: none; }
 }
 

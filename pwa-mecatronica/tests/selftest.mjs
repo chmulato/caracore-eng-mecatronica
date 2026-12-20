@@ -71,9 +71,9 @@ checar("os arquivos prometidos pelo service worker existem no disco", () => {
     assert(existsSync(path.resolve(base, e)), "precache promete " + e + ", que nao existe");
   });
 });
-checar("o cache do service worker comeca em v11", () => {
+checar("o cache do service worker comeca em v12", () => {
   const sw = readFileSync(path.join(base, "sw.js"), "utf8");
-  assert(/var CACHE_VERSION = "v11";/.test(sw), "CACHE_VERSION explicito v11 nao encontrado");
+  assert(/var CACHE_VERSION = "v12";/.test(sw), "CACHE_VERSION explicito v12 nao encontrado");
 });
 
 console.log("Grupo 2 — personagens Alex e Devia");
@@ -326,16 +326,20 @@ console.log("Grupo 7 — desafio visual dentro da gaveta (cena SVG inline)");
 const PECAS = ["garra", "mangueira", "sensor", "registro"];
 const HABILIDADES = ["Observar", "Relacionar", "Verificar", "Concluir"];
 const SELOS = ["Selo da Observação", "Selo da Comparação", "Selo da Prova Direta", "Selo do Registro"];
-checar("cada bloco nomeia habilidade, peca, lei e selo do desafio, na ordem do metodo", () => {
+const MAQUINAS = ["esteira", "empilhadeira", "transelevador", "amr12"];
+checar("cada bloco nomeia habilidade, peca, lei, selo e maquina religada, na ordem do metodo", () => {
   Object.keys(cenario.blocos).forEach((id, i) => {
     const d = cenario.blocos[id].desafio;
     assert(d, id + " sem bloco desafio");
     assert(d.habilidade === HABILIDADES[i], id + " com habilidade " + d.habilidade + ", esperada " + HABILIDADES[i]);
     assert(d.peca === PECAS[i], id + " com peca " + d.peca + ", esperada " + PECAS[i]);
     assert(d.selo === SELOS[i], id + " com selo " + d.selo + ", esperada " + SELOS[i]);
+    assert(d.maquina === MAQUINAS[i], id + " com maquina " + d.maquina + ", esperada " + MAQUINAS[i]);
+    assert(d.frase && d.frase.length >= 30 && d.frase.length <= 90, id + " frase ludica fora da faixa: " + (d.frase || "").length);
     assert(d.lei.length >= 60 && d.lei.length <= 220, id + " lei fora da faixa: " + d.lei.length + " chars");
   });
   assert(cenario.fim.selo === "Selo do Caso Fechado", "fim com coroa inesperada: " + cenario.fim.selo);
+  assert(JSON.stringify(API.FROTA_MAGAZZINO) === JSON.stringify(MAQUINAS), "frota exportada fora da ordem");
 });
 checar("a lei orienta sem nomear a jogada correta (nenhum id de opcao no texto)", () => {
   Object.keys(cenario.blocos).forEach((id) => {
@@ -363,6 +367,15 @@ checar("o motor recusa bloco sem desafio visivel (dente da guarda)", () => {
   delete clone4.fim.selo;
   assert(API.validarCenario(clone4).some((e) => e.includes("o fim sem o campo selo")),
     "fim sem coroa deveria ser recusado");
+  const clone5 = JSON.parse(JSON.stringify(cenario));
+  delete clone5.blocos["cena-sintoma"].desafio.maquina;
+  delete clone5.blocos["cena-sintoma"].desafio.frase;
+  assert(API.validarCenario(clone5).some((e) => e.includes("cena-sintoma") && e.includes("premiacao ludica")),
+    "bloco sem mascote/frase deveria ser recusado: " + JSON.stringify(API.validarCenario(clone5)));
+  const clone6 = JSON.parse(JSON.stringify(cenario));
+  clone6.blocos["cena-diagnostico"].desafio.maquina = "guindaste";
+  assert(API.validarCenario(clone6).some((e) => e.includes("fora do magazzino")),
+    "maquina inventada deveria ser recusada");
 });
 checar("o painel do desafio e montado antes da pergunta e a cena e SVG inline", () => {
   const src = readFileSync(path.join(base, "js", "app.js"), "utf8");
@@ -427,7 +440,7 @@ checar("a premiacao popa, a barra transiciona e o reduced-motion desliga as duas
   assert(/\.lp-fill \{[\s\S]*?transition: width 0\.45s ease/.test(css), "barra sem transicao de largura");
   assert(/@keyframes selo-pop/.test(css) && /@keyframes no-pop/.test(css), "faltam os pops da premiacao");
   assert(/\.mapa-passo\.premiado \.mapa-no \{ animation: no-pop/.test(css), "degrau recém-condecorado sem pop");
-  assert(/@media \(prefers-reduced-motion: reduce\) \{\s*\.premiacao, \.premiacao \.selo-icone, \.mapa-passo\.premiado \.mapa-no \{ animation: none/.test(css),
+  assert(/@media \(prefers-reduced-motion: reduce\) \{\s*\.premiacao, \.premiacao \.selo-icone, \.bot, \.mapa-passo\.premiado \.mapa-no \{ animation: none/.test(css),
     "reduced-motion nao desliga selo e pop do degrau");
 });
 
@@ -454,6 +467,43 @@ checar("a faixa de selo entra por translacao e so o glifo escala (sem estouro no
     "selo-entra sem translacao vertical");
   assert(/\.premiacao \.selo-icone \{ font-size: 1\.3rem; line-height: 1; animation: selo-pop 0\.5s ease; \}/.test(css),
     "glifo do selo sem pop proprio");
+});
+
+console.log("Grupo 10 — premiacao ludica com a frota do magazzino");
+checar("os quatro mascotes sao desenhados em codigo, com olho aceso e sem arquivo", () => {
+  const src = readFileSync(path.join(base, "js", "app.js"), "utf8");
+  assert(src.includes("function buildBot"), "buildBot sumiu do app");
+  MAQUINAS.forEach((m) => assert(src.includes(m + ":"), "mascote sem partes: " + m));
+  assert(src.includes('"data-bot": id'), "mascote sem data-bot");
+  assert(src.includes('"class": "bot"'), "mascote sem classe bot");
+  assert(!src.includes("<image"), "mascote convidando imagem externa");
+  const iStrip = src.indexOf('var strip = el("div", "premiacao"');
+  const iBot = src.indexOf("buildBot(selo.maquina)", iStrip);
+  const iFrota = src.indexOf('el("div", "bot-frota")', iStrip);
+  assert(iBot > -1 && iFrota > iStrip && iFrota < iBot, "faixa comum nao monta mascote; ou fim nao desfila antes");
+});
+checar("a faixa final troca o mural de selos pelo magazzino acordado", () => {
+  const src = readFileSync(path.join(base, "js", "app.js"), "utf8");
+  assert(src.includes("magazzino acordado"), "faixa final sem o magazzino acordado");
+  assert(!src.includes("mural completo"), "faixa final ainda fala em mural de selos");
+});
+checar("os mascotes popam em escala escalonada e o reduced-motion os desliga", () => {
+  const css = readFileSync(path.join(base, "styles.css"), "utf8");
+  assert(/\.bot \{[\s\S]*?animation: bot-pop 0\.5s ease/.test(css), "mascote sem bot-pop");
+  assert(/@keyframes bot-pop/.test(css), "faltam os keyframes do pop do mascote");
+  [".bot-frota .bot:nth-child(2) { animation-delay: 0.09s; }",
+   ".bot-frota .bot:nth-child(3) { animation-delay: 0.18s; }",
+   ".bot-frota .bot:nth-child(4) { animation-delay: 0.27s; }"].forEach((p) =>
+    assert(css.includes(p), "desfile sem escalonamento: " + p));
+  assert(/\.bot \.olho \{ fill: var\(--ouro\)/.test(css), "olho do mascote nao e dourado");
+  assert(/@media \(prefers-reduced-motion: reduce\) \{\s*\.premiacao, \.premiacao \.selo-icone, \.bot, \.mapa-passo\.premiado \.mapa-no \{ animation: none/.test(css),
+    "reduced-motion nao desliga o pop dos mascotes");
+});
+checar("no celular a faixa abraa os mascotes sem estourar a borda", () => {
+  const css = readFileSync(path.join(base, "styles.css"), "utf8");
+  assert(/\.premiacao \{ flex-wrap: wrap; \}/.test(css), "faixa nao empacota no celular");
+  assert(/\.bot \{ width: 44px; height: 44px; \}/.test(css), "mascote nao encolhe no celular");
+  assert(/\.bot-frota \.bot \{ width: 38px; height: 38px; \}/.test(css), "desfile nao encolhe no celular");
 });
 
 console.log("");

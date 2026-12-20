@@ -19,6 +19,37 @@ livro <-> loja.
 
 ### Adicionado
 
+* **20/12/2026** (lote local, sem push): **premiações lúdicas da frota do
+  magazzino no «Três Dedos»** — cada gaveta certa agora religa uma máquina da
+  história e a coroa final desfila a frota inteira. As quatro máquinas vêm do
+  capítulo 4 («A Saudação de Três Dedos no Magazzino»), na ordem do método:
+  **esteira** (Observar) -> **empilhadeira elétrica** (Relacionar) ->
+  **transelevador** (Verificar) -> **AMR 12** (Concluir), ecoando o «as esteiras
+  começaram a roncar de novo» e o «gigante de aço acordou» do próprio capítulo.
+  O JSON ganha `maquina` + `frase` em cada `desafio` (8/0); `app.js` (77/4)
+  ganha `FROTA_MAGAZZINO`, `BOT_NOME` e `buildBot()` — os quatro mascotes são
+  **SVG gerado em código**, como a cena, então **zero arquivo novo e zero
+  pedido de rede**: o `PRECACHE` segue com os mesmos 17 itens. A faixa de etapa
+  mostra o mascote + ★/✓ + a frase da máquina («a esteira do magazzino voltou a
+  roncar — primeira máquina religada.») e o caso fechado troca o selo único por
+  **desfile dos 4 com pop escalonado** (0,09/0,18/0,27 s) e a coroa «magazzino
+  acordado: 4 de 4 máquinas religadas»; o resumo canta a mesma conta. O
+  validador recusa bloco sem `maquina`/`frase` e máquina fora do magazzino.
+  `styles.css` (30/1): `.bot` 54 px (44 px e 38 px na faixa de 460 px, onde a
+  faixa abraça os mascotes com `flex-wrap`), `olho` em ouro e o
+  `prefers-reduced-motion` desliga o pop dos bichinhos. Cache **v11 -> v12**;
+  selftest **42 -> 46** (contrato das máquinas na ordem, dois dentes por
+  mutação — bloco sem `maquina`/`frase` e `maquina: "guindaste"` — e o grupo do
+  desfile); smoke com sonda do mascote por bloco (`.bot[data-bot=...]`) e do
+  desfile de 4 na coroa, com os 5 viewports ainda limpos. **Dente medido contra
+  o artefato do HEAD: a faixa anterior sai com 0 mascotes**, então a sonda não
+  é decorativa. Fotos conferidas a 1280 e 320 px (faixa de etapa e desfile).
+  Correção de consistência no mesmo lote: as duas strings visíveis dizem
+  «máquinas religadas» com acento, como o resto da prosa; as mensagens do
+  validador seguem ASCII por convenção da casa. Portão `test_pwa.py` **24/24**
+  com o espelho repassado **17/17** (numstat espelho × fonte igual linha a
+  linha); lote inteiro **10 caminhos, +305/−28**.
+
 * **20/12/2026** (lote local, sem push): **varredura responsiva da tela do
   desafio «Três Dedos» (celular, tablet e desktop)** — auditoria em
   10 larguras × 4 estados (320 a 1600, retrato e paisagem) fechou com

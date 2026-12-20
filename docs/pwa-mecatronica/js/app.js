@@ -10,6 +10,16 @@
   /* Pecas do circuito desenhado na bancada — a cena e 100% inline (SVG
      gerado em codigo), entao nao ha arquivo novo nem carga externa. */
   var DESAFIO_PECAS = ["garra", "mangueira", "sensor", "registro"];
+  /* A frota que a Alex religa no magazzino, na ordem dos quatro desafios:
+     esteira, empilhadeira, transelevador e o proprio AMR 12 do caso. Cada
+     mascote e SVG gerado em codigo — zero arquivo, zero carga externa. */
+  var FROTA_MAGAZZINO = ["esteira", "empilhadeira", "transelevador", "amr12"];
+  var BOT_NOME = {
+    esteira: "esteira religada",
+    empilhadeira: "empilhadeira religada",
+    transelevador: "transelevador religado",
+    amr12: "AMR 12 religado"
+  };
 
   /* ------------------------------- estado ------------------------------- */
 
@@ -131,6 +141,11 @@
         erros.push(id + " sem desafio visivel (habilidade, peca, lei, selo)");
       } else if (DESAFIO_PECAS.indexOf(d.peca) === -1) {
         erros.push(id + " com peca fora da cena: " + d.peca);
+      }
+      if (!d || !d.maquina || !d.frase) {
+        erros.push(id + " sem premiacao ludica (maquina, frase)");
+      } else if (FROTA_MAGAZZINO.indexOf(d.maquina) === -1) {
+        erros.push(id + " com maquina fora do magazzino: " + d.maquina);
       }
       var corretas = bloco.opciones.filter(function (o) { return o.correta; });
       if (corretas.length !== 1) erros.push(id + " precisa de exatamente uma opcao correta");
@@ -329,20 +344,26 @@
       });
       caixa.appendChild(escada);
 
-      /* Condecoracao da jogada que acabou de fechar: selo nomeado, estrela ou
-         visto conforme o tropeço, coroa no caso fechado. */
+      /* Condecoracao da jogada que acabou de fechar: o mascote da maquina
+         religada, o selo com a frase ludica, estrela ou visto conforme o
+         tropeço; no caso fechado, a frota desfila sob a coroa. */
       if (premiadoId || premiacaoFim) {
         var strip = el("div", "premiacao" + (premiacaoFim ? " fim" : ""));
         strip.setAttribute("role", "status");
         if (premiacaoFim) {
+          var desfile = el("div", "bot-frota");
+          FROTA_MAGAZZINO.forEach(function (b) { desfile.appendChild(buildBot(b)); });
+          strip.appendChild(desfile);
           strip.appendChild(el("span", "selo-icone", "⚑"));
           strip.appendChild(el("span", null, (cenario.fim.selo || "Caso encerrado") +
-            " — mural completo: " + totalBlocos + " de " + totalBlocos + " selos."));
+            " — magazzino acordado: " + totalBlocos + " de " + totalBlocos + " máquinas religadas."));
         } else {
           var selo = (cenario.blocos[premiadoId] || {}).desafio || {};
           var est = estadoPasso(cenario, progresso, premiadoId);
+          if (selo.maquina) strip.appendChild(buildBot(selo.maquina));
           strip.appendChild(el("span", "selo-icone", est === "destreza" ? "★" : "✓"));
           strip.appendChild(el("span", null, (selo.selo || "Gaveta concluída") + " — " +
+            (selo.frase || "maquina religada no magazzino.") + " " +
             (est === "destreza" ? "gaveta condecorada de primeira, sem um risco."
                                 : "gaveta concluída — o tropeço ficou marcado na barra.")));
         }
@@ -351,7 +372,7 @@
 
       var faltam = totalBlocos - feitos;
       var resumo = progresso.completo
-        ? "Caso encerrado: " + totalBlocos + " de " + totalBlocos + " no mural."
+        ? "Caso encerrado: " + totalBlocos + " de " + totalBlocos + " máquinas religadas."
         : (faltam === 1
           ? "Falta 1 passo para encerrar o caso."
           : "Faltam " + faltam + " passos para encerrar o caso.");
@@ -441,6 +462,57 @@
           x: p.halo[0] + p.halo[2] / 2, y: 96, "text-anchor": "middle", "font-size": 8, "class": "rot"
         }, p.rotulo));
         svg.appendChild(g);
+      });
+      return svg;
+    }
+
+    /* Mascote da premiacao: a maquina do magazzino que o acerto acabou de
+       religar, desenhada em codigo com um olho aceso. Quatro bichos, um por
+       gaveta; no caso fechado eles desfilam juntos. */
+    function buildBot(id) {
+      var svg = svgNo("svg", {
+        viewBox: "0 0 64 64",
+        "class": "bot",
+        "data-bot": id,
+        role: "img",
+        "aria-label": BOT_NOME[id] || id
+      });
+      var bichos = {
+        esteira: [
+          ["path", { d: "M12 44 H52" }, null],
+          ["circle", { cx: 17, cy: 49, r: 5 }, null],
+          ["circle", { cx: 47, cy: 49, r: 5 }, null],
+          ["rect", { x: 24, y: 20, width: 18, height: 16, rx: 3 }, "ench"],
+          ["circle", { cx: 33, cy: 28, r: 3 }, "olho"],
+          ["path", { d: "M22 44 V40 M42 44 V40" }, null]
+        ],
+        empilhadeira: [
+          ["rect", { x: 8, y: 32, width: 26, height: 14, rx: 3 }, "ench"],
+          ["circle", { cx: 19, cy: 39, r: 3 }, "olho"],
+          ["path", { d: "M40 14 V46 M40 42 H54 M40 30 V42" }, null],
+          ["rect", { x: 44, y: 34, width: 12, height: 8, rx: 2 }, "ench"],
+          ["circle", { cx: 14, cy: 50, r: 4 }, null],
+          ["circle", { cx: 30, cy: 50, r: 4 }, null]
+        ],
+        transelevador: [
+          ["path", { d: "M14 8 V56 M50 8 V56 M14 8 H50 M14 56 H50" }, null],
+          ["rect", { x: 22, y: 24, width: 20, height: 12, rx: 2 }, "ench"],
+          ["circle", { cx: 32, cy: 30, r: 3 }, "olho"],
+          ["rect", { x: 25, y: 42, width: 14, height: 10, rx: 2 }, "ench"]
+        ],
+        amr12: [
+          ["rect", { x: 14, y: 24, width: 36, height: 24, rx: 8 }, "ench"],
+          ["circle", { cx: 32, cy: 36, r: 6 }, "olho"],
+          ["path", { d: "M32 24 V16" }, null],
+          ["circle", { cx: 32, cy: 13, r: 2.5 }, "olho"],
+          ["circle", { cx: 22, cy: 52, r: 5 }, null],
+          ["circle", { cx: 42, cy: 52, r: 5 }, null]
+        ]
+      };
+      (bichos[id] || []).forEach(function (def) {
+        var no = svgNo(def[0], def[1]);
+        if (def[2]) no.setAttribute("class", def[2]);
+        svg.appendChild(no);
       });
       return svg;
     }
@@ -586,6 +658,7 @@
     passosDoCaso: passosDoCaso,
     estadoPasso: estadoPasso,
     linhaDoProgresso: linhaDoProgresso,
+    FROTA_MAGAZZINO: FROTA_MAGAZZINO,
   };
   root.MecatronicaMissao = API;
   if (typeof document !== "undefined") {
