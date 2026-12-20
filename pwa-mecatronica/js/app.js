@@ -42,6 +42,43 @@
     return { ok: true, feedback: opcao.resultado, proximo: opcao.proximo, completo: progresso.completo };
   }
 
+  /* ------------------------- mapa grafico do caso ------------------------ */
+  /* A escada e a rota das respostas corretas. Cada degrau conta ao leitor, sem
+     texto escondido: estrela = passou de primeira (destreza), visto = passou
+     mas tropecou antes, âmbar = onde ele esta, apagado = o que falta. */
+
+  function passosDoCaso(cenario) {
+    var lista = [];
+    var id = cenario.inicio;
+    var guarda = 0;
+    while (id !== FIM && guarda < 24) {
+      var bloco = cenario.blocos[id];
+      if (!bloco) break;
+      lista.push({ id: id, atalho: bloco.atalho || ("passo " + (lista.length + 1)) });
+      var certa = null;
+      for (var i = 0; i < bloco.opciones.length; i += 1) {
+        if (bloco.opciones[i].correta) { certa = bloco.opciones[i]; break; }
+      }
+      id = certa ? certa.proximo : FIM;
+      guarda += 1;
+    }
+    lista.push({ id: FIM, atalho: (cenario.fim && cenario.fim.atalho) || "Encerrado" });
+    return lista;
+  }
+
+  function estadoPasso(cenario, progresso, passoId) {
+    if (passoId === FIM) return progresso.completo ? "feito" : "travado";
+    if (progresso.resolvidos.indexOf(passoId) !== -1) {
+      var tropecou = false;
+      progresso.escolhas.forEach(function (e) {
+        if (e.bloco === passoId && !e.acertou) tropecou = true;
+      });
+      return tropecou ? "tropeco" : "destreza";
+    }
+    if (!progresso.completo && progresso.atual === passoId) return "atual";
+    return "travado";
+  }
+
   /* --------------------------- integridade ------------------------------ */
 
   function validarCenario(cenario) {
@@ -191,6 +228,44 @@
       return cartao;
     }
 
+    function renderMapa() {
+      var passos = passosDoCaso(cenario);
+      var totalBlocos = passos.length - 1;
+      var caixa = el("div", "mapa");
+      var escada = el("div", "mapa-escada");
+      escada.setAttribute("role", "group");
+      escada.setAttribute("aria-label", "Escada do caso");
+      var feitos = 0;
+      passos.forEach(function (s, i) {
+        var st = estadoPasso(cenario, progresso, s.id);
+        var feito = (st === "destreza" || st === "tropeco" || st === "feito");
+        if (feito && s.id !== FIM) feitos += 1;
+        var col = el("div", "mapa-passo " + st + (feito ? " feito" : ""));
+        var glifo = feito ? (st === "destreza" ? "★" : "✓") : (s.id === FIM ? "⚑" : String(i + 1));
+        col.appendChild(el("span", "mapa-no", glifo));
+        col.appendChild(el("span", "mapa-rotulo", s.atalho));
+        var palavra = st === "destreza" ? "acertou de primeira"
+          : st === "tropeco" ? "concluído depois de tropeçar"
+          : st === "feito" ? "caso encerrado"
+          : st === "atual" ? "você está aqui"
+          : "ainda falta";
+        col.setAttribute("aria-label", s.atalho + ": " + palavra);
+        col.title = s.atalho + " — " + palavra;
+        if (st === "atual") col.setAttribute("aria-current", "step");
+        escada.appendChild(col);
+      });
+      caixa.appendChild(escada);
+      var faltam = totalBlocos - feitos;
+      var resumo = progresso.completo
+        ? "Caso encerrado: " + totalBlocos + " de " + totalBlocos + " no mural."
+        : (faltam === 1
+          ? "Falta 1 passo para encerrar o caso."
+          : "Faltam " + faltam + " passos para encerrar o caso.");
+      caixa.appendChild(el("p", "mapa-resumo", resumo));
+      caixa.appendChild(el("p", "mapa-legenda", "★ acertou de primeira · ✓ concluído · âmbar é onde você está · apagado ainda falta"));
+      return caixa;
+    }
+
     function renderBancada() {
       raiz.innerHTML = "";
       var barra = el("div", "trilha");
@@ -206,6 +281,7 @@
       });
       barra.appendChild(reiniciar);
       raiz.appendChild(barra);
+      raiz.appendChild(renderMapa());
 
       if (progresso.completo) {
         raiz.appendChild(el("h2", "cartao-titulo", "Caso encerrado"));
@@ -314,6 +390,8 @@
     validarCenario: validarCenario,
     carregarProgresso: carregarProgresso,
     salvarProgresso: salvarProgresso,
+    passosDoCaso: passosDoCaso,
+    estadoPasso: estadoPasso,
   };
   root.MecatronicaMissao = API;
   if (typeof document !== "undefined") {

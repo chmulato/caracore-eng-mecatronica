@@ -10,6 +10,7 @@
   --alex: #b4552d;
   --devia: #347595;
   --devia-claro: #8fc7e8;
+  --ouro: #c9a13b;
   --ok: #3f9c5d;
   --erro: #e07a5f;
   --ferrugem: #8a3b1e;
@@ -104,6 +105,82 @@ main {
 }
 
 .trilha-ponto { color: var(--tinta-suave); font-size: 0.9rem; }
+
+/* Mapa grafico do caso: escada de degraus com estado visivel (estrela =
+   destreza plena, visto = concluido, âmbar = agora, apagado = falta). */
+.mapa { margin: 2px 0 14px; }
+.mapa-escada { display: flex; align-items: flex-start; }
+.mapa-passo {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+.mapa-passo::before {
+  content: "";
+  position: absolute;
+  top: 13px;
+  right: 50%;
+  width: 100%;
+  height: 2px;
+  background: var(--linha);
+}
+.mapa-passo:first-child::before { display: none; }
+.mapa-passo.feito::before, .mapa-passo.atual::before { background: var(--ok); }
+.mapa-no {
+  position: relative;
+  z-index: 1;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-family: var(--serifada);
+  font-weight: 700;
+  font-size: 0.85rem;
+  border: 2px solid var(--linha);
+  background: var(--cartao);
+  color: var(--tinta-suave);
+}
+.mapa-rotulo {
+  font-size: 0.68rem;
+  line-height: 1.25;
+  text-align: center;
+  color: var(--tinta-suave);
+  overflow-wrap: anywhere;
+}
+.mapa-passo.travado .mapa-no { opacity: 0.55; }
+.mapa-passo.atual .mapa-no {
+  border-color: var(--alex);
+  background: rgba(180, 85, 45, 0.2);
+  color: #ffd9c4;
+  animation: mapa-pulso 2.4s ease-out infinite;
+}
+.mapa-passo.atual .mapa-rotulo { color: var(--tinta); font-weight: 600; }
+@keyframes mapa-pulso {
+  0% { box-shadow: 0 0 0 2px rgba(180, 85, 45, 0.35); }
+  70% { box-shadow: 0 0 0 8px rgba(180, 85, 45, 0); }
+  100% { box-shadow: 0 0 0 2px rgba(180, 85, 45, 0.35); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mapa-passo.atual .mapa-no { animation: none; box-shadow: 0 0 0 3px rgba(180, 85, 45, 0.4); }
+}
+.mapa-passo.tropeco .mapa-no, .mapa-passo.feito .mapa-no {
+  border-color: var(--ok);
+  background: rgba(63, 156, 93, 0.22);
+  color: #bfe8cd;
+}
+.mapa-passo.destreza .mapa-no {
+  border-color: var(--ouro);
+  background: var(--ouro);
+  color: #1a1206;
+}
+.mapa-passo.destreza .mapa-rotulo { color: var(--ouro); }
+.mapa-resumo { margin: 10px 0 0; font-size: 0.88rem; color: var(--tinta); text-align: center; }
+.mapa-legenda { margin: 4px 0 0; font-size: 0.72rem; color: var(--tinta-suave); text-align: center; }
 
 .cartao-titulo {
   margin: 0 0 12px;

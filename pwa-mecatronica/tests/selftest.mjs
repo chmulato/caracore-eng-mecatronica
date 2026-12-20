@@ -38,7 +38,8 @@ const app = await import(pathToFileURL(path.join(base, "js", "app.js")).href);
 const API = globalThis.MecatronicaMissao;
 assert(API, "js/app.js nao exportou MecatronicaMissao");
 assert(app && typeof app === "object", "import de js/app.js nao devolveu modulo");
-["criarProgresso", "escolher", "validarCenario", "carregarProgresso", "salvarProgresso"]
+["criarProgresso", "escolher", "validarCenario", "carregarProgresso", "salvarProgresso",
+ "passosDoCaso", "estadoPasso"]
   .forEach((fn) => assert(typeof API[fn] === "function", "API sem a funcao " + fn));
 
 console.log("Grupo 1 — integridade do roteiro JSON");
@@ -70,9 +71,9 @@ checar("os arquivos prometidos pelo service worker existem no disco", () => {
     assert(existsSync(path.resolve(base, e)), "precache promete " + e + ", que nao existe");
   });
 });
-checar("o cache do service worker comeca em v7", () => {
+checar("o cache do service worker comeca em v8", () => {
   const sw = readFileSync(path.join(base, "sw.js"), "utf8");
-  assert(/var CACHE_VERSION = "v7";/.test(sw), "CACHE_VERSION explicito v7 nao encontrado");
+  assert(/var CACHE_VERSION = "v8";/.test(sw), "CACHE_VERSION explicito v8 nao encontrado");
 });
 
 console.log("Grupo 2 — personagens Alex e Devia");
@@ -157,6 +158,44 @@ checar("caso fechado recusa novas jogadas ate reiniciar", () => {
   }
   const r = API.escolher(cenario, p, "escutar");
   assert(r.ok === false, "o caso fechado aceitou jogar de novo sem reiniciar");
+});
+checar("a escada do caso percorre a rota correta e nomeia cada degrau", () => {
+  const passos = API.passosDoCaso(cenario);
+  assert(passos.length === 5, "escada com " + passos.length + " degraus, esperados 5");
+  assert(passos[passos.length - 1].id === "fim", "a escada nao termina no encerramento");
+  assert(passos.map((s) => s.atalho).join(",") === "Sintoma,Mangueira,Sensor,Diagnóstico,Encerrado",
+    "atalhos inesperados: " + passos.map((s) => s.atalho).join(","));
+});
+checar("a escada distingue destreza, tropeco, voce-esta-aqui e falta", () => {
+  const p = API.criarProgresso(cenario);
+  assert(API.estadoPasso(cenario, p, "cena-sintoma") === "atual", "o bloco inicial nao e marcado como atual");
+  assert(API.estadoPasso(cenario, p, "cena-mangueira") === "travado", "o segundo bloco nao esta travado");
+  assert(API.estadoPasso(cenario, p, "fim") === "travado", "o encerramento abriu antes da hora");
+  const errada = cenario.blocos["cena-sintoma"].opciones.find((o) => !o.correta);
+  const certa = cenario.blocos["cena-sintoma"].opciones.find((o) => o.correta);
+  API.escolher(cenario, p, errada.id);
+  API.escolher(cenario, p, certa.id);
+  assert(API.estadoPasso(cenario, p, "cena-sintoma") === "tropeco", "tropecar no 1o bloco nao deixou marca");
+  assert(API.estadoPasso(cenario, p, "cena-mangueira") === "atual", "o degrau atual nao acompanhou o avanco");
+  const certa2 = cenario.blocos["cena-mangueira"].opciones.find((o) => o.correta);
+  API.escolher(cenario, p, certa2.id);
+  assert(API.estadoPasso(cenario, p, "cena-mangueira") === "destreza", "passagem limpa nao ganhou estrela");
+});
+checar("o rodape do mapa e desenhado pelo motor com legenda e concordancia", () => {
+  const src = readFileSync(path.join(base, "js", "app.js"), "utf8");
+  assert(src.includes("renderMapa()"), "renderBancada nao anexa o mapa do caso");
+  assert(src.includes("Falta 1 passo") && src.includes("passos para encerrar"),
+    "o resumo do mapa nao trata o singular (licao do '1 marco')");
+  assert(src.includes('aria-label", s.atalho'), "degrau do mapa sem rotulo acessivel");
+  assert(/col\.setAttribute\("aria-current", "step"\)/.test(src), "degrau atual sem aria-current");
+  const css = readFileSync(path.join(base, "styles.css"), "utf8");
+  assert(/\.mapa-passo\.atual \.mapa-no \{[\s\S]*?animation: mapa-pulso/.test(css), "degrau atual sem pulso");
+  assert(/@media \(prefers-reduced-motion: reduce\)[\s\S]{0,200}animation: none/.test(css),
+    "reduced-motion nao desliga o pulso do mapa");
+  const iDest = css.indexOf(".mapa-passo.destreza .mapa-no");
+  const iFeito = css.indexOf(".mapa-passo.tropeco .mapa-no");
+  assert(iDest > iFeito && iFeito > -1,
+    "regra do 'feito' vem depois da estrela e pisa o dourado (ordem no CSS)");
 });
 checar("persistencia local salva, recupera e descarta progresso estrangeiro", () => {
   const gaveta = {};

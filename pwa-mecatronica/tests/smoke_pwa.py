@@ -8,12 +8,14 @@ com `python -c "from importlib.metadata import version; print(version('playwrigh
 Cobre o roteiro do dono como portoes medidos:
   1. servidor HTTP estatico temporario (stdlib, sem npx) e abertura da cerca;
   2. manifest instalavel (id, start_url, scope, standalone, icones 192/512/
-     maskable) e Service Worker v7 com os 17 itens do precache (7 nucleos +
+     maskable) e Service Worker v8 com os 17 itens do precache (7 nucleos +
      6 retratos + 4 icones);
   3. offline real com recarga;
   4. fluxo Alex x Devia COM CLIKES: 1 erro propositado (contradicao sem
      avancar), os 4 blocos corretos ate 'Caso encerrado', alternancia de abas
-     e reinicio; os retratos decodificam e o selo de letra volta como
+     e reinicio; o mapa grafico do caso e conferido em tres momentos (atual
+     com 4 apagados, estrelas/tropeco no encerramento, tudo zerado no
+     reinicio); os retratos decodificam e o selo de letra volta como
      fallback textual se um retrato falhar;
   4b. responsividade real: 390x844, 768x1024 e 1280x800 sem overflow
      horizontal, com alvos de toque >= 44 px medidos no celular;
@@ -34,7 +36,7 @@ PWA_DIR = ROOT_DIR / "pwa-mecatronica"
 PORT = 4173
 BASE_URL = f"http://localhost:{PORT}/pwa-mecatronica/"
 STORAGE_KEY = "mecatronica-tres-dedos:progresso-v1"
-CACHE_ESPERADO = "mecatronica-tres-dedos-v7"
+CACHE_ESPERADO = "mecatronica-tres-dedos-v8"
 
 
 class QuietHandler(SimpleHTTPRequestHandler):
@@ -105,26 +107,26 @@ def main():
             assert any("maskable" in i.get("purpose", "") for i in manifest.get("icons", [])), \
                 "manifest sem purpose maskable"
 
-            # 3. Service Worker e Cache Storage v7 (17 itens: 7 nucleos + 6 retratos + 4 icones)
+            # 3. Service Worker e Cache Storage v8 (17 itens: 7 nucleos + 6 retratos + 4 icones)
             page.wait_for_function("() => navigator.serviceWorker && navigator.serviceWorker.ready")
             sw_info = page.evaluate("""async () => {
                 const reg = await navigator.serviceWorker.ready;
                 const keys = await caches.keys();
-                const v7Key = keys.find(k => k.includes('v7'));
-                const cachedUrls = v7Key ? (await (await caches.open(v7Key)).keys()).map(r => r.url) : [];
+                const v8Key = keys.find(k => k.includes('v8'));
+                const cachedUrls = v8Key ? (await (await caches.open(v8Key)).keys()).map(r => r.url) : [];
                 return {
                     active: Boolean(reg.active),
                     cacheKeys: keys,
-                    v7Key,
+                    v8Key,
                     cachedCount: cachedUrls.length,
                     scope: reg.scope,
                 };
             }""")
             assert sw_info["active"], "Service Worker nao esta ativo"
-            assert sw_info["v7Key"] == CACHE_ESPERADO, \
-                f"Cache v7 nao encontrado. Chaves: {sw_info['cacheKeys']}"
+            assert sw_info["v8Key"] == CACHE_ESPERADO, \
+                f"Cache v8 nao encontrado. Chaves: {sw_info['cacheKeys']}"
             assert sw_info["cachedCount"] == 17, \
-                f"Esperado 17 itens no precache v7, achado {sw_info['cachedCount']}"
+                f"Esperado 17 itens no precache v8, achado {sw_info['cachedCount']}"
             assert sw_info["scope"].endswith("/pwa-mecatronica/"), \
                 f"escopo do SW fora da cerca: {sw_info['scope']}"
 
@@ -148,6 +150,16 @@ def main():
             assert page.locator(".trilha-ponto").inner_text() == "Gaveta 1 de 4", \
                 "a escolha errada moveu o contador"
 
+            # escada do caso no mapa: 5 degraus, um atual, quatro apagados, erro nao acende nada
+            degraus = page.locator(".mapa-passo")
+            assert degraus.count() == 5, f"escada do caso com {degraus.count()} degraus, esperados 5"
+            assert page.locator(".mapa-passo.atual").count() == 1, "mais de um degrau marcado como atual"
+            assert "Sintoma" in degraus.nth(0).inner_text(), "o primeiro degrau nao se nomeia Sintoma"
+            assert page.locator(".mapa-passo.travado").count() == 4, \
+                "antes do primeiro acerto, 4 degraus deveriam estar apagados"
+            assert "Faltam 4 passos" in page.locator(".mapa-resumo").inner_text(), \
+                "o resumo do mapa nao conta os degraus que faltam"
+
             # 5b. os 4 blocos corretos ate 'Caso encerrado'
             for bloco_id, bloco in blocos.items():
                 correta = next(o for o in bloco["opciones"] if o.get("correta"))
@@ -161,6 +173,15 @@ def main():
             assert page.locator(".cartao-titulo").inner_text() == "Caso encerrado"
             assert page.locator(".gaveta").count() == 0, "caso fechado ainda oferece jogadas"
             assert page.locator(".morais li").count() == 3, "numero de morais inesperado"
+
+            # mapa no encerramento: bloco 1 marca o tropeco, blocos 2-4 ganham estrela, nada fica atual
+            assert page.locator(".mapa-passo.feito").count() == 5, "mapa nao marcou os 4 blocos + encerramento"
+            assert page.locator(".mapa-passo.destreza").count() == 3, "passagens limpas nao ganharam estrela"
+            assert page.locator(".mapa-passo.tropeco").count() == 1, "o tropeco do bloco 1 sumiu do mapa"
+            assert page.locator(".mapa-passo.atual").count() == 0, "caso encerrado ainda tem degrau atual"
+            assert "Caso encerrado: 4 de 4" in page.locator(".mapa-resumo").inner_text(), \
+                "o resumo do mapa nao celebrou o caso fechado"
+            assert page.locator(".mapa-legenda").inner_text().strip(), "legenda do mapa vazia"
 
             # retratos do encerramento: alex fechado + devia ok, decodificados
             srcs_fim = page.evaluate("() => Array.from(document.querySelectorAll('img.retrato')).map(i => i.getAttribute('src'))")
@@ -211,6 +232,10 @@ def main():
             assert page.locator(".trilha-ponto").inner_text() == "Gaveta 1 de 4"
             progresso2 = json.loads(page.evaluate("(k) => localStorage.getItem(k)", STORAGE_KEY))
             assert progresso2["atual"] == "cena-sintoma" and progresso2["completo"] is False
+            assert page.locator(".mapa-passo.atual").count() == 1, "reinicio sem degrau atual no mapa"
+            assert page.locator(".mapa-passo.feito").count() == 0, "reinicio deixou estrelas no mapa"
+            assert "Faltam 4 passos" in page.locator(".mapa-resumo").inner_text(), \
+                "o mapa nao zerou a contagem apos reiniciar"
 
             # 5e. responsividade real: tres viewports sem overflow horizontal
             for largura, altura in ((390, 844), (768, 1024), (1280, 800)):
@@ -237,12 +262,13 @@ def main():
             assert not console_errors, f"Erros no console: {console_errors}"
             assert not page_errors, f"Erros nao tratados na pagina: {page_errors}"
 
-            print("OK — Manifest instalavel (id/scope/standalone + icones 192/512/maskable), SW v7 ativo "
+            print("OK — Manifest instalavel (id/scope/standalone + icones 192/512/maskable), SW v8 ativo "
                   "(17 itens: 7 nucleos + 6 retratos + 4 icones) e escopo dentro da cerca, offline "
                   "funcional, fluxo Alex x Devia clicado de ponta a ponta (erro + 4 blocos + retrato do "
-                  "encerramento + fallback textual + reinicio), 390x844/768x1024/1280x800 sem overflow "
-                  "horizontal com alvos >= 44 px, localStorage so com o progresso do jogo e zero erros "
-                  "de console.")
+                  "encerramento + fallback textual + reinicio), mapa grafico do caso conferido no inicio, "
+                  "no encerramento (estrelas e tropeco) e apos reinicio, 390x844/768x1024/1280x800 sem "
+                  "overflow horizontal com alvos >= 44 px, localStorage so com o progresso do jogo e zero "
+                  "erros de console.")
             browser.close()
     finally:
         server.shutdown()

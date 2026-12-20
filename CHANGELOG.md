@@ -19,6 +19,28 @@ livro <-> loja.
 
 ### Adicionado
 
+* **20/12/2026** (lote local, sem push): **mapa gráfico do caso na missão
+  «Três Dedos»** — a bancada ganha uma escada visual de 5 degraus (Sintoma →
+  Mangueira → Sensor → Diagnóstico → Encerrado) desenhada a partir do
+  progresso real, com quatro estados: estrela dourada = passou de primeira
+  (destreza), visto verde = passou mas tropeçou antes, âmbar pulsando = onde
+  você está, apagado = o que falta. Abaixo da escada, uma linha de contagem
+  com concordância de número («Falta 1 passo» / «Faltam 3 passos») e uma
+  legenda fixa. Os degraus vêm da **rota das respostas corretas** (percorrida
+  pelo motor, não de um desenho à mão), cada bloco do roteiro ganhou o campo
+  `atalho` com o nome curto, e o tropeço é lido do histórico de escolhas que
+  o motor já gravava (`{bloco, opcao, acertou}`). Acessibilidade: cada degrau
+  tem rótulo sonoro («Mangueira: acertou de primeira»), o degrau atual marca
+  `aria-current="step"` e o pulso obedece a `prefers-reduced-motion`.
+  Ferramentas novas exportadas na API: `passosDoCaso` e `estadoPasso`
+  (funções puras, testáveis sem navegador). Cache da missão v7 -> v8; o
+  selftest sobe para 30 e ganha três verificações (escada de 5 degraus
+  nomeados, distinção destreza/tropeço/atual/falta com controle de estado, e
+  a ordem das regras de cor no CSS — a foto do lote pegou a estrela nascendo
+  verde porque a regra genérica de «feito» vinha depois e pisava a dourada);
+  o smoke confere o mapa em três momentos clicados: início (1 atual + 4
+  apagados), encerramento (3 estrelas + 1 tropeço + visto final, zero atual)
+  e reinício (tudo zerado). Fotos do mapa a 1280 e 390 px sem overflow.
 * **20/12/2026** (lote local, sem push): **Devia ganha a explicação do reino de
   origem para leigos** — a ficha da personagem na aba «História» da missão
   «Três Dedos» recebe o campo `reino`: uma explicação em linguagem leiga (o
