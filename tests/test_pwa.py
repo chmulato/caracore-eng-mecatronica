@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 STATE_KEY = "universo-rebeldia-state-v1"
 # Pino do gate: mudar app/** ou docs/app/** exige subir CACHE_NAME no service
 # worker e este pino no mesmo commit, ou os clientes ficam com cache velho.
-CACHE_VERSION = "v22"
+CACHE_VERSION = "v23"
 
 
 class QuietHandler(SimpleHTTPRequestHandler):
@@ -233,6 +233,35 @@ class JourneyTests(unittest.TestCase):
         expect(self.page.locator("#technology-timeline .timeline-event")).to_have_count(1)
         expect(self.page.locator("#timeline-count")).to_have_text("1 marco")
 
+    def test_install_cta_is_honest(self):
+        self.open("#/dashboard")
+        expect(self.page.locator("#install-cta")).to_be_hidden()
+        self.page.evaluate("""() => {
+          const event = new Event('beforeinstallprompt', { cancelable: true });
+          event.prompt = () => {};
+          event.userChoice = Promise.resolve({ outcome: 'dismissed' });
+          window.dispatchEvent(event);
+        }""")
+        expect(self.page.locator("#install-cta")).to_be_visible()
+        box = self.page.locator("#install-cta").bounding_box()
+        self.assertGreaterEqual(box["height"], 44)
+        self.page.locator("#menu-toggle").click()
+        self.page.locator("#install-cta").click()
+        expect(self.page.locator("#install-cta")).to_be_hidden()
+        expect(self.page.locator("#install-cta-status")).to_contain_text("Sem problema")
+        self.page.evaluate("""() => {
+          const event = new Event('beforeinstallprompt', { cancelable: true });
+          event.prompt = () => {};
+          event.userChoice = Promise.resolve({ outcome: 'accepted' });
+          window.dispatchEvent(event);
+        }""")
+        expect(self.page.locator("#install-cta")).to_be_visible()
+        self.page.locator("#install-cta").click()
+        expect(self.page.locator("#install-cta-status")).to_contain_text("tela inicial")
+        self.page.evaluate("window.dispatchEvent(new Event('appinstalled'))")
+        expect(self.page.locator("#install-cta-status")).to_contain_text("instalado neste aparelho")
+        expect(self.page.locator("#install-cta")).to_be_hidden()
+
     def test_storage_failures_are_explicit(self):
         self.open("#/refletir?c=01_cascavel_z80")
         self.page.evaluate("""() => {
@@ -285,7 +314,7 @@ class JourneyTests(unittest.TestCase):
         )
         expect(footer_cta).to_have_attribute("rel", "noopener")
         expect(footer_cta).to_contain_text("loja oficial")
-        expect(self.page.locator(".sidebar-cta")).to_have_attribute(
+        expect(self.page.locator("a.sidebar-cta")).to_have_attribute(
             "href", "https://download.caracore.com.br/download.html#rebeldia"
         )
         expect(self.page.locator(

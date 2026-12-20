@@ -19,6 +19,17 @@ livro <-> loja.
 
 ### Adicionado
 
+* **20/12/2026** (lote local, sem push): o app ganha CTA de instalação próprio
+  na barra lateral (`#install-cta`, botão com o visual do CTA da loja):
+  invisível até o navegador oferecer a instalação; some se o app já roda
+  instalado; ao aceitar informa «aparece na sua tela inicial»; ao recusar
+  diz «Sem problema» e aponta Configurações — sem martelar. O `appinstalled`
+  fecha o ciclo. O botão de Configurações passa a compartilhar o mesmo
+  `offerInstall()` (um convite só consumido). CSS: `button.sidebar-cta` com
+  foco visível global, alvo ≥44 px e correção de `[hidden]` que a classe
+  anulava. Cache v22 -> v23; gate sobe para 19 com o contrato honesto do CTA
+  (invisível → convite falso → visível → recusar → reconvite → aceitar →
+  instalado), exercitado com a gaveta aberta no celular de 390 px.
 * **19/12/2026** (publicado em `8e0b778`): `docs/robots.txt` — o site respondia
   404 para robôs de busca; política mínima `User-agent: * / Allow: /`, sem
   sitemap porque o site tem duas URLs-réguia (`/` e `/app/`).
@@ -74,6 +85,12 @@ livro <-> loja.
   em português — «1 marco» quando o filtro deixa um único evento (antes,
   «1 marcos»); cache v21 -> v22 com o pino no gate, e o contrato da tela
   passa a exigir «10 marcos» na abertura e «1 marco» no filtro Robótica.
+
+### Nota de migração de cache (v22 -> v23)
+
+* O cache sobe de `v22` para `v23` pelo CTA de instalação e pelo `offerInstall`
+  compartilhado. Com `SKIP_WAITING` ativo, a troca se aplica **sem fechar e
+  reabrir**.
 
 ### Nota de migração de cache (v21 -> v22)
 

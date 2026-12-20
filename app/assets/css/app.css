@@ -104,6 +104,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   font-size: 0.76rem; line-height: 1.3;
 }
 .sidebar-cta:hover { border-color: var(--caracore-cyan); color: #fff; }
+button.sidebar-cta { width: calc(100% - 1.2rem); font: inherit; text-align: left; cursor: pointer; }
+button.sidebar-cta[hidden] { display: none; }
+.install-cta-status { margin: 0.45rem 0.9rem 0; font-size: 0.64rem; line-height: 1.35; color: #8fb6cb; }
 .sidebar-cta strong { display: block; }
 .sidebar-cta small { color: #8fb6cb; font-size: 0.64rem; }
 .sidebar-cta-icon { display: grid; width: 30px; height: 30px; flex: 0 0 30px; place-items: center; border-radius: 7px; background: var(--caracore-blue); color: #fff; font-size: 0.9rem; }
@@ -577,6 +580,7 @@ html.reduce-motion *, html.reduce-motion *::before, html.reduce-motion *::after 
 :root[data-theme="light"] .footer-links a { color: #30465c; }
 :root[data-theme="light"] .sidebar-cta { border-color: #aac4d6; background: #f5f9fc; color: #102033; }
 :root[data-theme="light"] .sidebar-cta small { color: #52667a; }
+:root[data-theme="light"] .install-cta-status { color: #52667a; }
 :root[data-theme="light"] .footer-download span { color: #52667a; }
 :root[data-theme="light"] .download-panel p { color: #52667a; }
 :root[data-theme="light"] .button-outline { border-color: #aac4d6; color: #102033; }

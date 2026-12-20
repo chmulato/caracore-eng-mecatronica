@@ -5,6 +5,8 @@
   const pageContent = document.querySelector("#page-content");
   const toast = document.querySelector("#toast");
   const searchInput = document.querySelector("#global-search-input");
+  const installCta = document.querySelector("#install-cta");
+  const installCtaStatus = document.querySelector("#install-cta-status");
   let chapters = [];
   let glossary = [];
   let conceptMap = { categories: [], connections: [] };
@@ -81,7 +83,39 @@
   window.addEventListener("beforeinstallprompt", (event) => {
     event.preventDefault();
     installPrompt = event;
+    syncInstallCta();
     if (activeRoute === "configuracoes") renderRoute();
+  });
+  window.addEventListener("appinstalled", () => {
+    installPrompt = null;
+    installCta.hidden = true;
+    installCtaStatus.textContent = "Pronto: o Universo Rebeldia está instalado neste aparelho.";
+  });
+
+  function syncInstallCta() {
+    if (window.matchMedia("(display-mode: standalone)").matches) {
+      installCta.hidden = true;
+      return;
+    }
+    installCta.hidden = !installPrompt;
+  }
+
+  async function offerInstall() {
+    if (!installPrompt) return null;
+    installPrompt.prompt();
+    const { outcome } = await installPrompt.userChoice;
+    installPrompt = null;
+    syncInstallCta();
+    return outcome;
+  }
+
+  installCta.addEventListener("click", async () => {
+    const outcome = await offerInstall();
+    if (!outcome) return;
+    installCta.hidden = true;
+    installCtaStatus.textContent = outcome === "accepted"
+      ? "Instalação iniciada. O app aparece na sua tela inicial."
+      : "Sem problema. Dá para instalar depois em Configurações.";
   });
   window.matchMedia("(prefers-color-scheme: light)").addEventListener("change", () => {
     if (state.preferences.theme === "system") applyPreferences();
@@ -1177,11 +1211,13 @@
       document.querySelector("#install-description").textContent = "O Universo Rebeldia já está instalado.";
     }
     installButton.addEventListener("click", async () => {
-      if (!installPrompt) return;
-      installPrompt.prompt();
-      await installPrompt.userChoice;
-      installPrompt = null;
+      const outcome = await offerInstall();
+      if (!outcome) return;
       installButton.disabled = true;
+      if (outcome !== "accepted") {
+        document.querySelector("#install-description").textContent =
+          "Sem problema. Recarregue a página para receber o convite de novo.";
+      }
     });
 
     document.querySelector("#export-data").addEventListener("click", exportUserData);
