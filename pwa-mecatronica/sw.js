@@ -1,0 +1,70 @@
+/* Service worker do Tres Dedos: cache-first para uma aplicacao 100% estatica.
+   Estrategia: versionar tudo o que e proprio; nunca envenenar o cache com
+   respostas de outra origem ou de métodos que não sejam GET. */
+"use strict";
+
+var CACHE_VERSION = "v1";
+var CACHE_NAME = "mecatronica-tres-dedos-" + CACHE_VERSION;
+
+var PRECACHE = [
+  "./",
+  "./index.html",
+  "./styles.css",
+  "./manifest.webmanifest",
+  "./js/app.js",
+  "./data/cenario-tres-dedos.json",
+  "./icons/icone.svg"
+];
+
+self.addEventListener("install", function (evento) {
+  evento.waitUntil(
+    caches.open(CACHE_NAME).then(function (cache) {
+      return cache.addAll(PRECACHE);
+    }).then(function () {
+      return self.skipWaiting();
+    })
+  );
+});
+
+self.addEventListener("activate", function (evento) {
+  evento.waitUntil(
+    caches.keys().then(function (chaves) {
+      return Promise.all(chaves.map(function (chave) {
+        if (chave !== CACHE_NAME) return caches.delete(chave);
+        return null;
+      }));
+    }).then(function () {
+      return self.clients.claim();
+    })
+  );
+});
+
+self.addEventListener("fetch", function (evento) {
+  var pedido = evento.request;
+  if (pedido.method !== "GET") return;
+
+  var url = new URL(pedido.url);
+  if (url.origin !== self.location.origin) return;
+
+  if (pedido.mode === "navigate") {
+    evento.respondWith(
+      fetch(pedido).catch(function () {
+        return caches.match("./index.html");
+      })
+    );
+    return;
+  }
+
+  evento.respondWith(
+    caches.match(pedido).then(function (sobrando) {
+      if (sobrando) return sobrando;
+      return fetch(pedido).then(function (resposta) {
+        if (resposta && resposta.status === 200 && resposta.type === "basic") {
+          var copia = resposta.clone();
+          caches.open(CACHE_NAME).then(function (cache) { cache.put(pedido, copia); });
+        }
+        return resposta;
+      });
+    })
+  );
+});
