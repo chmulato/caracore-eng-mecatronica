@@ -210,6 +210,52 @@ main {
   border-radius: 10px;
 }
 
+/* Importador de snapshot do kart (somente leitura) */
+.arquivo-snapshot {
+  min-height: 44px;
+  padding: 10px 12px;
+  font: inherit;
+  color: var(--tinta);
+  background: var(--cartao);
+  border: 1px dashed var(--linha);
+  border-radius: 10px;
+  max-width: 100%;
+}
+
+.arquivo-snapshot:focus-visible { outline: 2px solid var(--devia); outline-offset: 2px; }
+
+.snapshot-resumo {
+  margin-top: 14px;
+  padding: 14px;
+  background: var(--cartao);
+  border: 1px solid var(--linha);
+  border-left: 4px solid var(--devia);
+  border-radius: 12px;
+}
+
+.snapshot-linha { margin: 4px 0; }
+.snapshot-linha strong { color: var(--tinta-suave); font-weight: 600; }
+
+.snapshot-alerta {
+  margin: 10px 0 0;
+  padding: 10px 12px;
+  border-left: 4px solid var(--erro);
+  background: rgba(224, 122, 95, 0.12);
+  border-radius: 8px;
+  color: #ffd9c4;
+}
+
+.snapshot-ok {
+  margin: 10px 0 0;
+  color: #7fd6a1;
+}
+
+.snapshot-nota {
+  margin: 10px 0 0;
+  font-size: 0.8rem;
+  color: var(--tinta-suave);
+}
+
 @media (max-width: 760px) {
   .trilha { flex-direction: column; align-items: stretch; }
   .trilha .botao-linha { width: 100%; }

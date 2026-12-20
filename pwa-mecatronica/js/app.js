@@ -127,6 +127,97 @@
     catch (e) { return false; }
   }
 
+  /* ----------------------- importador de snapshot ------------------------ */
+  /* Somente leitura: nada aqui envia o arquivo para a rede nem grava em
+     localStorage. Entende o JSON (exportar_snapshot) e o CSV de amostras que
+     kart-telemetry/kart_telemetry/store.py gera, e devolve um resumo. */
+
+  function linhaCsv(texto) {
+    var campos = [], atual = "", dentro = false;
+    for (var i = 0; i < texto.length; i += 1) {
+      var c = texto.charAt(i);
+      if (dentro) {
+        if (c === '"') {
+          if (texto.charAt(i + 1) === '"') { atual += '"'; i += 1; }
+          else dentro = false;
+        } else atual += c;
+      } else if (c === '"') dentro = true;
+      else if (c === ",") { campos.push(atual); atual = ""; }
+      else atual += c;
+    }
+    campos.push(atual);
+    return campos;
+  }
+
+  function analisarCsv(texto) {
+    var linhas = texto.split(/\r?\n/).filter(function (l) { return l.trim() !== ""; });
+    if (!linhas.length) throw new Error("csv sem linhas");
+    var cabecalho = linhaCsv(linhas[0]).map(function (h) { return h.trim().toLowerCase(); });
+    var idx = {};
+    cabecalho.forEach(function (h, i) { idx[h] = i; });
+    ["seq_ms", "rpm", "batt_mv", "flags"].forEach(function (campo) {
+      if (!(campo in idx)) throw new Error("csv sem a coluna " + campo);
+    });
+    var amostras = [], invalidas = 0;
+    for (var i = 1; i < linhas.length; i += 1) {
+      var cels = linhaCsv(linhas[i]);
+      var num = function (campo) { return Number(cels[idx[campo]]); };
+      var batt = num("batt_mv"), rpm = num("rpm"), seq = num("seq_ms"), flags = num("flags");
+      if (isNaN(batt) || isNaN(rpm) || isNaN(seq) || isNaN(flags)) { invalidas += 1; continue; }
+      var temp = ("temp_decidegc" in idx) ? num("temp_decidegc") : NaN;
+      var bruto = ("raw_frame" in idx) ? cels[idx.raw_frame] : "";
+      if (isNaN(temp)) temp = 0;
+      amostras.push({ seq_ms: seq, rpm: rpm, batt_mv: batt, flags: flags,
+        temp_decidegc: temp, raw: bruto });
+    }
+    return { sessao: null, amostras: amostras, linhas_invalidas: invalidas };
+  }
+
+  function lerSnapshot(texto, nome) {
+    if (typeof texto !== "string" || texto.trim() === "") {
+      return { ok: false, erro: "O arquivo esta vazio." };
+    }
+    var bruto = texto.trim();
+    var pareceJson = /\.json$/i.test(nome || "") || bruto.charAt(0) === "{" || bruto.charAt(0) === "[";
+    var dados;
+    try {
+      dados = pareceJson ? JSON.parse(bruto) : analisarCsv(bruto);
+    } catch (e) {
+      return { ok: false, erro: "Arquivo malformado: " + e.message };
+    }
+    var amostras = Array.isArray(dados) ? dados : dados.amostras;
+    if (!Array.isArray(amostras) || amostras.length === 0) {
+      return { ok: false, erro: "Nenhuma amostra encontrada no arquivo." };
+    }
+    var batts = [], rpms = [], quedas = 0, flagsAcesas = 0, primeiroSeq = null, bons = 0;
+    amostras.forEach(function (a) {
+      var batt = Number(a.batt_mv), rpm = Number(a.rpm), flags = Number(a.flags);
+      if (isNaN(batt) || isNaN(rpm)) return;
+      bons += 1;
+      batts.push(batt); rpms.push(rpm);
+      var queda = batt < 11800 && rpm > 0;
+      var luz = !isNaN(flags) && flags !== 0;
+      if (queda) quedas += 1;
+      if (luz) flagsAcesas += 1;
+      if ((queda || luz) && primeiroSeq === null) primeiroSeq = Number(a.seq_ms);
+    });
+    if (!bons) return { ok: false, erro: "As amostras nao tem os campos numericos do contrato." };
+    var sessao = (!Array.isArray(dados) && dados.sessao) ? dados.sessao : null;
+    return {
+      ok: true,
+      tipo: pareceJson ? "json" : "csv",
+      resumo: {
+        amostras: bons,
+        descartadas: (dados.linhas_invalidas || 0) + (amostras.length - bons),
+        crc_errors: sessao && typeof sessao.crc_errors === "number" ? sessao.crc_errors : null,
+        session_tag: sessao && sessao.session_tag ? sessao.session_tag : null,
+        batt_min: Math.min.apply(null, batts), batt_max: Math.max.apply(null, batts),
+        rpm_min: Math.min.apply(null, rpms), rpm_max: Math.max.apply(null, rpms),
+        quedas_tensao: quedas, flags_acesas: flagsAcesas, anomalia_seq_ms: primeiroSeq
+      }
+    };
+  }
+
   /* ----------------------------- interface ------------------------------ */
 
   function boot() {
@@ -134,6 +225,7 @@
     var cenario = null;
     var progresso = null;
     var ultimoFeedback = null;
+    var ultimoSnapshot = null;
 
     function el(nome, classe, texto) {
       var no = document.createElement(nome);
@@ -235,12 +327,84 @@
       raiz.appendChild(dupla);
     }
 
+    function pintaSaida(alvo, resultado) {
+      alvo.innerHTML = "";
+      if (!resultado || !resultado.ok) {
+        var erro = el("p", "feedback feedback-erro snapshot-resumo",
+          (resultado && resultado.erro) || "Nao consegui abrir o arquivo.");
+        erro.setAttribute("role", "status");
+        alvo.appendChild(erro);
+        return;
+      }
+      var r = resultado.resumo;
+      var cartao = el("div", "snapshot-resumo");
+      function linha(rotulo, valor) {
+        var p = el("p", "snapshot-linha");
+        p.appendChild(el("strong", null, rotulo));
+        p.appendChild(document.createTextNode(" " + valor));
+        cartao.appendChild(p);
+      }
+      linha("Origem:", resultado.tipo.toUpperCase() +
+        (r.session_tag ? " · sessao " + r.session_tag : ""));
+      linha("Amostras:", r.amostras + (r.descartadas ? " (+" + r.descartadas + " linhas descartadas)" : ""));
+      linha("Erros de XOR (crc_errors):", r.crc_errors === null ? "nao informado nesse formato" : String(r.crc_errors));
+      linha("Bateria:", r.batt_min + " a " + r.batt_max + " mV");
+      linha("RPM:", r.rpm_min + " a " + r.rpm_max);
+      var anomalias = r.quedas_tensao + r.flags_acesas;
+      if (anomalias > 0) {
+        var alerta = el("p", "snapshot-alerta");
+        alerta.textContent = "Anomalia: " + r.quedas_tensao +
+          " queda(s) de tensao (bateria abaixo de 11800 mV com motor girando), " +
+          r.flags_acesas + " amostra(s) com flags acesas" +
+          (r.anomalia_seq_ms !== null ? ". Primeira ocorrencia em seq_ms=" + r.anomalia_seq_ms : ".");
+        cartao.appendChild(alerta);
+      } else {
+        var calmo = el("p", "snapshot-ok");
+        calmo.textContent = "Sem anomalia aparente: nenhuma queda de tensao e nenhuma flag acesa.";
+        cartao.appendChild(calmo);
+      }
+      var nota = el("p", "snapshot-nota", "Leitura feita so neste aparelho: o arquivo nao foi enviado para lugar nenhum.");
+      cartao.appendChild(nota);
+      alvo.appendChild(cartao);
+    }
+
+    function renderKart() {
+      raiz.innerHTML = "";
+      raiz.appendChild(el("h2", "cartao-titulo", "Telemetria do kart"));
+      raiz.appendChild(el("p", "pergunta",
+        "Escolha um arquivo JSON ou CSV exportado pelo modulo kart-telemetry. A leitura acontece aqui dentro: nada sobe para a rede."));
+      var input = el("input", "arquivo-snapshot");
+      input.type = "file";
+      input.id = "kart-arquivo";
+      input.accept = ".json,.csv,application/json,text/csv";
+      var saida = el("div", "snapshot-saida");
+      input.addEventListener("change", function () {
+        var arq = input.files && input.files[0];
+        if (!arq) return;
+        var leitor = new FileReader();
+        leitor.onerror = function () {
+          ultimoSnapshot = { ok: false, erro: "Nao consegui ler o arquivo." };
+          pintaSaida(saida, ultimoSnapshot);
+        };
+        leitor.onload = function () {
+          ultimoSnapshot = lerSnapshot(String(leitor.result || ""), arq.name);
+          pintaSaida(saida, ultimoSnapshot);
+        };
+        leitor.readAsText(arq, "utf-8");
+      });
+      raiz.appendChild(input);
+      raiz.appendChild(saida);
+      if (ultimoSnapshot) pintaSaida(saida, ultimoSnapshot);
+    }
+
     function ligarAbas() {
       var abas = document.querySelectorAll("[data-abar]");
       Array.prototype.forEach.call(abas, function (aba) {
         aba.addEventListener("click", function () {
           Array.prototype.forEach.call(abas, function (a) { a.classList.toggle("ativa", a === aba); });
-          if (aba.getAttribute("data-abar") === "historia") renderHistoria();
+          var qual = aba.getAttribute("data-abar");
+          if (qual === "historia") renderHistoria();
+          else if (qual === "kart") renderKart();
           else renderBancada();
         });
       });
@@ -271,7 +435,9 @@
     escolher: escolher,
     validarCenario: validarCenario,
     carregarProgresso: carregarProgresso,
-    salvarProgresso: salvarProgresso
+    salvarProgresso: salvarProgresso,
+    lerSnapshot: lerSnapshot,
+    analisarCsv: analisarCsv
   };
   root.MecatronicaMissao = API;
   if (typeof document !== "undefined") {

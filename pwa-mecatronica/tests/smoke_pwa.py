@@ -1,6 +1,28 @@
+# -*- coding: utf-8 -*-
+"""Smoke test da PWA 'Tres Dedos: o Vazamento' (pwa-mecatronica/).
+
+Testado com playwright==1.48.0 — a versao realmente instalada na maquina da
+bancada (verificada com importlib.metadata em 20/12/2026); na duvida, confira
+com `python -c "from importlib.metadata import version; print(version('playwright'))"`.
+
+Cobre o roteiro do dono como portoes medidos:
+  1. servidor HTTP estatico temporario (stdlib, sem npx) e abertura da cerca;
+  2. manifest e Service Worker v2 com os 7 itens do precache;
+  3. offline real com recarga;
+  4. fluxo Alex x Devia COM CLIKES: 1 erro propositado (contradicao sem
+     avancar), os 4 blocos corretos ate 'Caso encerrado', alternancia de abas
+     e reinicio;
+  5. importador local de snapshot (aba Kart): CSV valido resume anomalia e
+     arquivo malformado e rejeitado sem quebrar a UI;
+  6. localStorage conferido DEPOIS da interacao: so a chave do jogo, sem
+     segredo e intacta quanto ao importador.
+
+Rodar da raiz do repositorio:  python pwa-mecatronica/tests/smoke_pwa.py
+"""
 import json
+import os
+import tempfile
 import threading
-import time
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -11,6 +33,14 @@ PWA_DIR = ROOT_DIR / "pwa-mecatronica"
 PORT = 4173
 BASE_URL = f"http://localhost:{PORT}/pwa-mecatronica/"
 STORAGE_KEY = "mecatronica-tres-dedos:progresso-v1"
+CACHE_ESPERADO = "mecatronica-tres-dedos-v2"
+
+CSV_SNAPSHOT = "\n".join([
+    "id,seq_ms,recorded_at_utc,rpm,temp_decidegc,batt_mv,ax_mg,ay_mg,az_mg,flags,raw_frame",
+    '1,1000,2026-12-19T00:00:00Z,4500,945,12480,120,-340,1010,0,"$CCK,1000,TREINO01,4500,945,12480,120,-340,1010,00*43"',
+    '2,1050,2026-12-19T00:00:01Z,4300,950,11500,100,-300,1005,0,"$CCK,1050,TREINO01,4300,950,11500,100,-300,1005,00*7E"',
+    '3,1100,2026-12-19T00:00:02Z,4310,950,12300,90,-290,1002,4,"$CCK,1100,TREINO01,4310,950,12300,90,-290,1002,04*9B"',
+]) + "\n"
 
 
 class QuietHandler(SimpleHTTPRequestHandler):
@@ -27,7 +57,6 @@ def start_server():
 
 
 def main():
-    # Carrega o roteiro real para testar acerto e erro sem hardcode frágil
     cenario = json.loads((PWA_DIR / "data" / "cenario-tres-dedos.json").read_text(encoding="utf-8"))
     blocos = cenario["blocos"] if "blocos" in cenario else cenario.get("stages", [])
     assert len(blocos) == 4, f"Esperado 4 blocos no roteiro, encontrado {len(blocos)}"
@@ -55,6 +84,7 @@ def main():
             # 1. Abertura e higiene de rede/console
             page.goto(BASE_URL, wait_until="networkidle")
             assert not external_requests, f"Requisicoes externas detectadas: {external_requests}"
+            page.wait_for_selector(".gaveta", timeout=8000)
 
             # 2. Manifest
             manifest_href = page.locator('link[rel="manifest"]').get_attribute("href")
@@ -66,56 +96,122 @@ def main():
                 assert manifest.get(campo), f"Campo '{campo}' ausente no manifest"
             assert manifest["display"] == "standalone", f"display inesperado: {manifest['display']}"
 
-            # 3. Service Worker e Cache Storage v1 (7 itens)
+            # 3. Service Worker e Cache Storage v2 (7 itens)
             page.wait_for_function("() => navigator.serviceWorker && navigator.serviceWorker.ready")
             sw_info = page.evaluate("""async () => {
                 const reg = await navigator.serviceWorker.ready;
                 const keys = await caches.keys();
-                const v1Key = keys.find(k => k.includes('v1'));
-                const cachedUrls = v1Key ? (await (await caches.open(v1Key)).keys()).map(r => r.url) : [];
+                const v2Key = keys.find(k => k.includes('v2'));
+                const cachedUrls = v2Key ? (await (await caches.open(v2Key)).keys()).map(r => r.url) : [];
                 return {
                     active: Boolean(reg.active),
                     cacheKeys: keys,
-                    v1Key,
+                    v2Key,
                     cachedCount: cachedUrls.length,
-                    cachedUrls
                 };
             }""")
             assert sw_info["active"], "Service Worker nao esta ativo"
-            assert sw_info["v1Key"], f"Cache v1 nao encontrado. Chaves: {sw_info['cacheKeys']}"
-            assert sw_info["cachedCount"] == 7, f"Esperado 7 itens no precache v1, achado {sw_info['cachedCount']}"
+            assert sw_info["v2Key"] == CACHE_ESPERADO, \
+                f"Cache v2 nao encontrado. Chaves: {sw_info['cacheKeys']}"
+            assert sw_info["cachedCount"] == 7, \
+                f"Esperado 7 itens no precache v2, achado {sw_info['cachedCount']}"
 
             # 4. Offline real
             context.set_offline(True)
             page.reload(wait_until="domcontentloaded")
             assert page.locator("body").inner_text().strip(), "Pagina vazia em modo offline"
             context.set_offline(False)
+            page.wait_for_selector(".gaveta", timeout=8000)
 
-            # 5. Fluxo Alex x Devia + localStorage limpo
+            # 5. Fluxo Alex x Devia com cliques de verdade
+            engine = page.evaluate("() => Boolean(globalThis.MecatronicaMissao)")
+            assert engine, "MecatronicaMissao nao exposto"
+
+            # 5a. erro proposital: contradicao, sem avancar
+            page.locator(".gaveta").nth(1).click()
+            page.wait_for_selector(".feedback-erro", timeout=5000)
+            texto_erro = page.locator(".feedback-erro").inner_text()
+            assert "apagou a cena antes de registrar o crime" in texto_erro, \
+                f"contradicao inesperada: {texto_erro}"
+            assert page.locator(".trilha-ponto").inner_text() == "Gaveta 1 de 4", \
+                "a escolha errada moveu o contador"
+
+            # 5b. os 4 blocos corretos ate 'Caso encerrado'
+            for bloco_id, bloco in blocos.items():
+                correta = next(o for o in bloco["opciones"] if o.get("correta"))
+                alvo = page.locator(".gaveta").filter(has_text=correta["intencao"][:24]).first
+                alvo.click(timeout=5000)
+                page.wait_for_selector(".feedback-ok", timeout=5000)
+                avancar = page.locator(".botao-avancar")
+                if avancar.count() > 0:
+                    avancar.click()
+            page.wait_for_selector(".morais", timeout=6000)
+            assert page.locator(".cartao-titulo").inner_text() == "Caso encerrado"
+            assert page.locator(".gaveta").count() == 0, "caso fechado ainda oferece jogadas"
+            assert page.locator(".morais li").count() == 3, "numero de morais inesperado"
+
+            # 5c. localStorage CONFERIDO DEPOIS da interacao: so a chave do jogo
             ls_keys = page.evaluate("() => Object.keys(localStorage)")
-            assert all(k == STORAGE_KEY for k in ls_keys), f"Chaves inesperadas no localStorage: {ls_keys}"
+            assert ls_keys == [STORAGE_KEY], f"Chaves inesperadas no localStorage: {ls_keys}"
+            progresso = json.loads(page.evaluate("(k) => localStorage.getItem(k)", STORAGE_KEY))
+            assert progresso["completo"] is True and len(progresso["resolvidos"]) == 4, \
+                f"progresso salvo incorreto: {progresso}"
 
-            # Verifica existencia do motor exposto e exercita erro -> acerto nos 4 blocos
-            resultado = page.evaluate("""() => {
-                const api = globalThis.MecatronicaMissao;
-                if (!api) return { ok: false, reason: 'MecatronicaMissao nao exposto' };
-                const keys = Object.keys(localStorage);
-                return { ok: true, keys };
-            }""")
-            assert resultado["ok"], resultado.get("reason", "Falha ao ler motor")
+            # 5d. abas e reinicio
+            aba_historia = page.get_by_role("button", name="História")
+            aba_historia.click()
+            page.wait_for_selector(".dupla", timeout=5000)
+            fichas = page.locator(".ficha").all_inner_texts()
+            assert len(fichas) == 2 and "Alex moderno" in fichas[0] and "Devia" in fichas[1]
+            page.get_by_role("button", name="Bancada").click()
+            page.get_by_role("button", name="Reiniciar o cenario").click()
+            page.wait_for_selector(".gaveta", timeout=5000)
+            assert page.locator(".trilha-ponto").inner_text() == "Gaveta 1 de 4"
+            progresso2 = json.loads(page.evaluate("(k) => localStorage.getItem(k)", STORAGE_KEY))
+            assert progresso2["atual"] == "cena-sintoma" and progresso2["completo"] is False
 
-            # Alterna abas Bancada / Historia
-            tab_historia = page.get_by_role("tab", name="História")
-            if tab_historia.count() == 0:
-                tab_historia = page.get_by_role("button", name="História")
-            if tab_historia.count() > 0:
-                tab_historia.first.click()
-                page.wait_for_timeout(150)
+            # 6. importador de snapshot (aba Kart), somente leitura
+            page.get_by_role("button", name="Kart").click()
+            page.wait_for_selector("#kart-arquivo", timeout=5000)
+            with tempfile.NamedTemporaryFile("w", suffix=".csv", delete=False,
+                                            encoding="utf-8", newline="") as f:
+                f.write(CSV_SNAPSHOT)
+                csv_path = f.name
+            try:
+                page.set_input_files("#kart-arquivo", csv_path)
+                page.wait_for_selector(".snapshot-resumo", timeout=5000)
+                resumo = page.locator(".snapshot-resumo").inner_text()
+                assert "Amostras: 3" in resumo, f"contagem de amostras errada: {resumo}"
+                assert "11500" in resumo and "12480" in resumo, f"faixa de bateria errada: {resumo}"
+                assert "queda" in resumo.lower(), f"anomalia de tensao nao destacada: {resumo}"
+                assert "nao foi enviado" in resumo, "aviso de leitura local ausente"
+
+                # malformado: rejeicao com mensagem, UI viva
+                with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False,
+                                                 encoding="utf-8") as f2:
+                    f2.write("{isso nao e json")
+                    ruim_path = f2.name
+                try:
+                    page.set_input_files("#kart-arquivo", ruim_path)
+                    page.wait_for_selector(".feedback-erro.snapshot-resumo", timeout=5000)
+                    assert "malformado" in page.locator(".snapshot-resumo").inner_text().lower()
+                    assert page.locator("#kart-arquivo").count() == 1, "UI quebrou apos arquivo ruim"
+                finally:
+                    os.unlink(ruim_path)
+            finally:
+                os.unlink(csv_path)
+
+            # o importador nao poluiu a chave do jogo nem a rede
+            assert page.evaluate("() => Object.keys(localStorage)") == [STORAGE_KEY]
+            assert not external_requests, f"importador fez rede: {external_requests}"
 
             assert not console_errors, f"Erros no console: {console_errors}"
             assert not page_errors, f"Erros nao tratados na pagina: {page_errors}"
 
-            print("OK — Manifest valido, SW v1 ativo (7 itens), offline funcional, localStorage limpo e zero erros.")
+            print("OK — Manifest valido, SW v2 ativo (7 itens), offline funcional, fluxo Alex x Devia "
+                  "clicado de ponta a ponta (erro + 4 blocos + reinicio), importador de snapshot resume "
+                  "anomalia e rejeita malformado sem quebrar, localStorage so com o progresso do jogo e "
+                  "zero erros de console.")
             browser.close()
     finally:
         server.shutdown()
