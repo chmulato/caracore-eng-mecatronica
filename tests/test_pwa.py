@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 STATE_KEY = "universo-rebeldia-state-v1"
 # Pino do gate: mudar app/** ou docs/app/** exige subir CACHE_NAME no service
 # worker e este pino no mesmo commit, ou os clientes ficam com cache velho.
-CACHE_VERSION = "v23"
+CACHE_VERSION = "v24"
 
 
 class QuietHandler(SimpleHTTPRequestHandler):
@@ -262,6 +262,46 @@ class JourneyTests(unittest.TestCase):
         expect(self.page.locator("#install-cta-status")).to_contain_text("instalado neste aparelho")
         expect(self.page.locator("#install-cta")).to_be_hidden()
 
+    def test_kart_telemetry_mvp_contract(self):
+        self.open("#/kart")
+        expect(self.page.get_by_role("heading", name="Telemetria de kart")).to_be_visible()
+        expect(self.page.locator(".primary-nav a[href=\"#/kart\"]")).to_have_count(1)
+        self.assertEqual([], self.page.evaluate("() => Kart.selfTest().failures"))
+        self.assertTrue(self.page.evaluate("""() => {
+          const serial = document.getElementById('kart-serial-btn');
+          return ('serial' in navigator) ? !serial.disabled : /indispon/.test(serial.textContent);
+        }"""), "O botao serial diz a verdade sobre o navegador")
+        self.page.locator("#kart-sim-btn").click()
+        expect(self.page.locator("#kart-received")).not_to_have_text("0", timeout=10000)
+        expect(self.page.locator('.kart-mission[data-missao="CAP03_RUIDO_IMU"][data-estado="concluida"]')).to_be_visible(timeout=20000)
+        expect(self.page.locator(".kart-mission[data-estado=\"concluida\"]")).to_have_count(4, timeout=20000)
+        expect(self.page.locator("#kart-crc")).not_to_have_text("0", timeout=20000)
+        expect(self.page.locator("#kart-laps")).to_contain_text("Melhor", timeout=20000)
+        expect(self.page.locator("#kart-ack")).to_contain_text("Sessão encerrada", timeout=20000)
+        stats = self.page.evaluate("async () => await Kart.replaySoak(12000)")
+        self.assertEqual(12000, stats["received"] + stats["crcErrors"], "replay nao pode perder frame")
+        self.assertGreater(stats["crcErrors"], 0, "frames podres devem ser contados")
+        self.assertEqual(stats["received"], stats["stored"], "cada frame bom tem de estar gravado")
+        self.assertEqual(120, stats["ringSize"], "ring buffer fica no tamanho de contrato")
+        closed = self.page.evaluate("async () => await Kart.closeSession()")
+        self.assertEqual("CLOSED", closed["status"])
+        bundle = json.loads(self.page.evaluate("async (id) => await Kart.exportSession(id, 'json')", stats["sessionId"]))
+        self.assertEqual(stats["stored"], len(bundle["amostras"]))
+        self.assertGreaterEqual(len(bundle["avaliacoes"]), 4)
+        self.assertTrue(any(a["passed"] for a in bundle["avaliacoes"]), "ao menos uma missao passou offline")
+        csv_a = self.page.evaluate("async (id) => await Kart.exportSession(id, 'csv')", stats["sessionId"])
+        csv_b = self.page.evaluate("async (id) => await Kart.exportSession(id, 'csv')", stats["sessionId"])
+        self.assertEqual(csv_a, csv_b, "exportacao e deterministica para a mesma sessao")
+        self.assertEqual(stats["stored"] + 1, len(csv_a.splitlines()))
+        self.assertTrue(csv_a.startswith("seq_ms,recorded_at_utc,rpm,temp_decidegc,batt_mv,ax_mg,ay_mg,az_mg,flags"))
+        self.page.reload()
+        expect(self.page.locator("#kart-sessions")).to_contain_text("SOAK01", timeout=20000)
+        for width in (320, 390):
+            self.page.set_viewport_size({"width": width, "height": 844})
+            self.assertTrue(self.page.evaluate(
+                "() => document.documentElement.scrollWidth <= innerWidth"
+            ), f"Overflow horizontal no kart em {width}px")
+
     def test_storage_failures_are_explicit(self):
         self.open("#/refletir?c=01_cascavel_z80")
         self.page.evaluate("""() => {
@@ -391,7 +431,8 @@ class LinkIntegrityTests(unittest.TestCase):
         mirror = ROOT / "docs" / "app"
         for rel in (
             "index.html", "service-worker.js", "pages/dashboard.html",
-            "pages/laboratorio.html", "assets/css/app.css",
+            "pages/laboratorio.html", "pages/kart.html",
+            "assets/css/app.css", "assets/js/kart.js",
         ):
             self.assertEqual((ROOT / "app" / rel).read_bytes(), (mirror / rel).read_bytes(), rel)
 

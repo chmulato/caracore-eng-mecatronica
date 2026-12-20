@@ -1,0 +1,74 @@
+<div id="kart-live">
+<section class="knowledge-heading">
+  <div>
+    <p class="eyebrow">MODO REBELDIA</p>
+    <h1>Telemetria de kart</h1>
+    <p>Encaixe o microcontrolador no cabo, ou abra o simulador, e veja a física do carro virar decisão — a mesma lógica do capítulo 13 cabe em cinco instrumentos.</p>
+  </div>
+</section>
+
+<section class="content-card kart-panel" aria-label="Controles da sessão">
+  <div class="kart-controls">
+    <label class="kart-field"><span>Etiqueta da sessão</span>
+      <input id="kart-tag" type="text" maxlength="16" pattern="[A-Za-z0-9_-]+" placeholder="TREINO01">
+    </label>
+    <button class="small-button" id="kart-sim-btn" type="button">Abrir simulador</button>
+    <button class="small-button" id="kart-serial-btn" type="button">Conectar porta serial</button>
+    <button class="small-button" id="kart-ping-btn" type="button">PING</button>
+    <label class="kart-field"><span>Taxa</span>
+      <select id="kart-rate"><option>10</option><option selected>20</option><option>50</option></select>
+    </label>
+    <button class="small-button" id="kart-rate-btn" type="button">RATE</button>
+    <label class="kart-field"><span>Marcador</span>
+      <input id="kart-mark-label" type="text" maxlength="32" placeholder="VOLTA1">
+    </label>
+    <button class="small-button" id="kart-mark-btn" type="button">Marcar volta</button>
+    <button class="small-button" id="kart-close-btn" type="button">Encerrar sessão</button>
+    <button class="small-button" id="kart-export-json" type="button">Exportar JSON</button>
+    <button class="small-button" id="kart-export-csv" type="button">Exportar CSV</button>
+  </div>
+  <p class="kart-status-line" role="status">
+    <span>Origem: <strong id="kart-mode">ocioso</strong></span>
+    <span>Frames bons: <strong id="kart-received">0</strong></span>
+    <span>Amostra atual (ms): <strong id="kart-seq">—</strong></span>
+    <span>Taxa real (Hz): <strong id="kart-hz">—</strong></span>
+    <span>Descartes por CRC: <strong id="kart-crc">0</strong></span>
+  </p>
+  <p class="kart-status-line" id="kart-ack" role="status"></p>
+</section>
+
+<section class="kart-grid" aria-label="Instrumentos">
+  <div class="stat-card kart-gauge">
+    <h2>RPM</h2><p class="kart-value"><span id="kart-rpm">—</span></p>
+    <div class="kart-bar-track"><div class="kart-bar" id="kart-rpm-bar"></div></div>
+  </div>
+  <div class="stat-card kart-gauge">
+    <h2>Temperatura (°C)</h2><p class="kart-value"><span id="kart-temp">—</span></p>
+    <div class="kart-bar-track"><div class="kart-bar kart-bar-heat" id="kart-temp-bar"></div></div>
+  </div>
+  <div class="stat-card kart-gauge">
+    <h2>Bateria (V)</h2><p class="kart-value"><span id="kart-batt">—</span></p>
+    <div class="kart-bar-track"><div class="kart-bar" id="kart-batt-bar"></div></div>
+  </div>
+  <div class="stat-card kart-gauge">
+    <h2>IMU (mg)</h2>
+    <p class="kart-value"><span>X <b id="kart-ax">—</b></span> <span>Y <b id="kart-ay">—</b></span> <span>Z <b id="kart-az">—</b></span></p>
+  </div>
+</section>
+
+<section class="content-card" aria-label="Voltas">
+  <h2>Voltas estimadas pelo relógio do micro</h2>
+  <p id="kart-laps">Nenhuma volta marcada.</p>
+</section>
+
+<section class="content-card" aria-label="Missões da rebeldia">
+  <h2>Missões de diagnóstico</h2>
+  <p class="lead">Cada regra abaixo é avaliada neste dispositivo, com os dados gravados aqui — sem nuvem.</p>
+  <ul class="kart-mission-list" id="kart-missions"></ul>
+</section>
+
+<section class="content-card" aria-label="Sessões gravadas">
+  <h2>Sessões neste dispositivo</h2>
+  <ul class="kart-session-list" id="kart-sessions"></ul>
+</section>
+</div>

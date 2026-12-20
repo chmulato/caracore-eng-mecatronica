@@ -1,5 +1,5 @@
 const CACHE_PREFIX = `universo-rebeldia:${self.registration.scope}:`;
-const CACHE_NAME = `${CACHE_PREFIX}v23`;
+const CACHE_NAME = `${CACHE_PREFIX}v24`;
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -7,6 +7,7 @@ const APP_SHELL = [
   "./assets/css/app.css",
   "./assets/js/db.js",
   "./assets/js/app.js",
+  "./assets/js/kart.js",
   "./assets/icons/icon.svg",
   "./assets/icons/icon-192.png",
   "./assets/icons/icon-512.png",
@@ -17,6 +18,7 @@ const APP_SHELL = [
   "./pages/conceitos.html",
   "./pages/enciclopedia.html",
   "./pages/desafios.html",
+  "./pages/kart.html",
   "./pages/timeline.html",
   "./pages/laboratorio.html",
   "./pages/configuracoes.html",

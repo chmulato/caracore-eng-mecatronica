@@ -19,6 +19,28 @@ livro <-> loja.
 
 ### Adicionado
 
+* **19/12/2026** (lote local, sem push): **MVP de Telemetria de Kart (Modo
+  Rebeldia)** — o app ganha a tela `#/kart` com o contrato serial CCK
+  canônico: frame `$CCK,<seq_ms>,<tag>,<rpm>,<temp>,<batt>,<ax>,<ay>,<az>,<flags>*<HH>`
+  com XOR de `$` a `*` (vetores do contrato `*43` e do PONG `*71` pinados no
+  gate), comandos `PING`/`RATE,<hz>`/`MARK,<label>` e política de resiliência
+  «linha podre fora, sessão inteira intacta» com contador `crc_errors`.
+  Ingestor **Web Serial direto na PWA** (115200 8N1) com botão honesto quando o
+  navegador não expõe a porta, mais **simulador determinístico** (seed 7, 520
+  passos, 1 frame podre a cada 97, marcos de volta a cada 120) como substituto
+  do microcontrolador. Persistência em IndexedDB com o **formato lógico 1:1**
+  das cinco tabelas do brief (sessions/samples/markers/missions/evaluations,
+  índice sessão+seq, lotes de 250 ms ou 100 amostras) — `sql.js`/WASM recusado
+  pela regra de zero dependência de execução. Quatro missões de diagnóstico
+  ligadas aos capítulos 3, 5, 8 e 13 (`CAP03_RUIDO_IMU`, `CAP05_QUEDA_TENSAO`,
+  `CAP08_SUPERAQUECIMENTO`, `CAP13_PONTE_H`) em `rule_json` próprio, avaliadas
+  100% offline com registro em `mission_evaluations`; painel com RPM,
+  temperatura, bateria, IMU, status do enlace, descartes por CRC e delta de
+  voltas estimado pelo relógio do micro; exportação **JSON e CSV**
+  determinística. Contrato canônico registrado em `PROTOCOLO_CCK.md` (raiz,
+  não publicado). Cache v23 -> v24; gate sobe para 20 com o soak de 12.000
+  frames (~10 min a 20 Hz) provando zero perda, anel de 120 intacto e
+  gravação conferida após recarga.
 * **20/12/2026** (lote local, sem push): o app ganha CTA de instalação próprio
   na barra lateral (`#install-cta`, botão com o visual do CTA da loja):
   invisível até o navegador oferecer a instalação; some se o app já roda
@@ -85,6 +107,12 @@ livro <-> loja.
   em português — «1 marco» quando o filtro deixa um único evento (antes,
   «1 marcos»); cache v21 -> v22 com o pino no gate, e o contrato da tela
   passa a exigir «10 marcos» na abertura e «1 marco» no filtro Robótica.
+
+### Nota de migração de cache (v23 -> v24)
+
+* O cache sobe de `v23` para `v24` pela tela de telemetria (`pages/kart.html`
+  e `assets/js/kart.js` entram no precache, 26 arquivos no total). Com
+  `SKIP_WAITING` ativo, a troca se aplica **sem fechar e reabrir**.
 
 ### Nota de migração de cache (v22 -> v23)
 
