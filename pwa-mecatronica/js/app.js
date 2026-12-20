@@ -218,6 +218,27 @@
     };
   }
 
+  /* ----------------------------- retratos ------------------------------- */
+  /* Bustos de dialogo (icons/portraits/, WebP 256px, precacheados). Se o
+     retrato nao carregar, o selo de letra volta a aparecer como fallback. */
+
+  var RETRATOS = {
+    alex: { foco: "alex-foco", alerta: "alex-alerta", fechado: "alex-fechado" },
+    devia: { contrato: "devia-contrato", objecao: "devia-objecao", ok: "devia-ok" }
+  };
+  var RETRATOS_BLOCO = {
+    "cena-sintoma": { alex: "foco", devia: "contrato" },
+    "cena-mangueira": { alex: "alerta", devia: "objecao" },
+    "cena-sensor": { alex: "alerta", devia: "contrato" },
+    "cena-diagnostico": { alex: "foco", devia: "objecao" }
+  };
+  var RETRATOS_FIM = { alex: "fechado", devia: "ok" };
+
+  function retratoArquivo(personagemId, expressao) {
+    var mapa = RETRATOS[personagemId] || {};
+    return mapa[expressao] || mapa.foco || mapa.contrato || personagemId + "-foco";
+  }
+
   /* ----------------------------- interface ------------------------------ */
 
   function boot() {
@@ -239,14 +260,25 @@
       return lista[0] || { id: id, nome: id };
     }
 
-    function fala(personagemId, texto) {
+    function fala(personagemId, texto, expressao) {
       var p = personagem(personagemId);
       var cartao = el("article", "fala fala-" + personagemId);
+      var caixa = el("div", "retrato-caixa");
       var selo = el("span", "selo", personagemId === "alex" ? "A" : "D");
+      selo.hidden = true;
+      var img = document.createElement("img");
+      img.className = "retrato";
+      img.alt = "";
+      img.width = 56;
+      img.height = 56;
+      img.addEventListener("error", function () { img.hidden = true; selo.hidden = false; });
+      img.src = "icons/portraits/" + retratoArquivo(personagemId, expressao) + ".webp";
+      caixa.appendChild(img);
+      caixa.appendChild(selo);
       var corpo = el("div", "fala-corpo");
       corpo.appendChild(el("strong", "fala-nome", p.nome));
       corpo.appendChild(el("p", "fala-texto", texto));
-      cartao.appendChild(selo);
+      cartao.appendChild(caixa);
       cartao.appendChild(corpo);
       return cartao;
     }
@@ -269,8 +301,8 @@
 
       if (progresso.completo) {
         raiz.appendChild(el("h2", "cartao-titulo", "Caso encerrado"));
-        raiz.appendChild(fala("alex", cenario.fim.alex));
-        raiz.appendChild(fala("devia", cenario.fim.devia));
+        raiz.appendChild(fala("alex", cenario.fim.alex, RETRATOS_FIM.alex));
+        raiz.appendChild(fala("devia", cenario.fim.devia, RETRATOS_FIM.devia));
         var morais = el("ul", "morais");
         cenario.fim.morais.forEach(function (m) { morais.appendChild(el("li", null, m)); });
         raiz.appendChild(morais);
@@ -279,9 +311,10 @@
       }
 
       var bloco = cenario.blocos[progresso.atual];
+      var expressoes = RETRATOS_BLOCO[progresso.atual] || {};
       raiz.appendChild(el("h2", "cartao-titulo", bloco.titulo));
-      raiz.appendChild(fala("alex", bloco.alex));
-      raiz.appendChild(fala("devia", bloco.devia));
+      raiz.appendChild(fala("alex", bloco.alex, expressoes.alex || "foco"));
+      raiz.appendChild(fala("devia", bloco.devia, expressoes.devia || "contrato"));
       raiz.appendChild(el("p", "pergunta", bloco.pergunta));
       var gavetas = el("div", "gavetas");
       bloco.opciones.forEach(function (o) {

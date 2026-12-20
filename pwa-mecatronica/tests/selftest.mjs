@@ -65,14 +65,14 @@ checar("os arquivos prometidos pelo service worker existem no disco", () => {
   const bloco = sw.match(/var PRECACHE = \[([\s\S]*?)\];/);
   assert(bloco, "sw.js sem lista PRECACHE");
   const entradas = [...bloco[1].matchAll(/"(\.\/[^"]*)"/g)].map((m) => m[1]);
-  assert(entradas.length >= 7, "precache com poucas entradas: " + entradas.length);
+  assert(entradas.length >= 13, "precache com poucas entradas: " + entradas.length);
   entradas.forEach((e) => {
     assert(existsSync(path.resolve(base, e)), "precache promete " + e + ", que nao existe");
   });
 });
-checar("o cache do service worker comeca em v2", () => {
+checar("o cache do service worker comeca em v3", () => {
   const sw = readFileSync(path.join(base, "sw.js"), "utf8");
-  assert(/var CACHE_VERSION = "v2";/.test(sw), "CACHE_VERSION explicito v2 nao encontrado");
+  assert(/var CACHE_VERSION = "v3";/.test(sw), "CACHE_VERSION explicito v3 nao encontrado");
 });
 
 console.log("Grupo 2 — personagens Alex e Devia");
@@ -228,6 +228,36 @@ checar("o importador e so leitura: nao toca o armazenamento do jogo", () => {
   API.lerSnapshot("}{ lixo", "ruim.json");
   assert(Object.keys(gaveta).length === 1 && gaveta[API.PROGRESSO_KEY] === antes,
     "o importador mexeu no armazenamento");
+});
+
+console.log("Grupo 5 — retratos de dialogo (bustos WebP)");
+const retratos = ["alex-foco", "alex-alerta", "alex-fechado", "devia-contrato", "devia-objecao", "devia-ok"];
+checar("os seis retratos existem, sao WebP reais e cabem no orcamento de peso", () => {
+  let totalB = 0;
+  retratos.forEach((n) => {
+    const p = path.join(base, "icons", "portraits", n + ".webp");
+    assert(existsSync(p), "falta " + n + ".webp");
+    const buf = readFileSync(p);
+    assert(buf.slice(0, 4).toString("latin1") === "RIFF" && buf.slice(8, 12).toString("latin1") === "WEBP",
+      n + ".webp nao e WebP");
+    assert(buf.length > 1000 && buf.length < 40960, n + ".webp fora do orcamento: " + buf.length + " B");
+    totalB += buf.length;
+  });
+  assert(totalB < 122880, "conjunto de retratos pesado demais: " + totalB + " B");
+});
+checar("o precache do service worker lista os seis retratos", () => {
+  const sw = readFileSync(path.join(base, "sw.js"), "utf8");
+  retratos.forEach((n) => {
+    assert(sw.includes('"./icons/portraits/' + n + '.webp"'), "sw.js nao precacheia " + n);
+  });
+});
+checar("o motor mapeia expressao por bloco e mantem fallback textual", () => {
+  const src = readFileSync(path.join(base, "js", "app.js"), "utf8");
+  ["cena-sintoma", "cena-mangueira", "cena-sensor", "cena-diagnostico"].forEach((id) => {
+    assert(src.includes('"' + id + '"'), "sem expressoes de retrato para " + id);
+  });
+  assert(/img\.addEventListener\("error"/.test(src), "retrato sem fallback quando a imagem falha");
+  assert(/selo\.hidden = false/.test(src), "selo de letra nao e devolvido no fallback");
 });
 
 console.log("");

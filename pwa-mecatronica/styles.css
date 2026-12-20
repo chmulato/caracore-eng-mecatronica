@@ -111,6 +111,17 @@ main {
 
 .fala-alex .selo { color: #ffd9c4; background: var(--alex); }
 .fala-devia .selo { color: #d9f0fb; background: var(--devia); }
+
+.retrato-caixa { flex: 0 0 auto; display: grid; place-items: center; width: 56px; }
+.retrato {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--cartao);
+}
+.fala-alex .retrato { border: 2px solid var(--alex); }
+.fala-devia .retrato { border: 2px solid var(--devia); }
 .fala-nome { display: block; margin-bottom: 2px; }
 .fala-texto { margin: 0; color: var(--tinta); }
 

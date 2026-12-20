@@ -3,7 +3,7 @@
    respostas de outra origem ou de métodos que não sejam GET. */
 "use strict";
 
-var CACHE_VERSION = "v2";
+var CACHE_VERSION = "v3";
 var CACHE_NAME = "mecatronica-tres-dedos-" + CACHE_VERSION;
 
 var PRECACHE = [
@@ -13,7 +13,13 @@ var PRECACHE = [
   "./manifest.webmanifest",
   "./js/app.js",
   "./data/cenario-tres-dedos.json",
-  "./icons/icone.svg"
+  "./icons/icone.svg",
+  "./icons/portraits/alex-foco.webp",
+  "./icons/portraits/alex-alerta.webp",
+  "./icons/portraits/alex-fechado.webp",
+  "./icons/portraits/devia-contrato.webp",
+  "./icons/portraits/devia-objecao.webp",
+  "./icons/portraits/devia-ok.webp"
 ];
 
 self.addEventListener("install", function (evento) {

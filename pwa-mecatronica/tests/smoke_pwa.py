@@ -7,11 +7,13 @@ com `python -c "from importlib.metadata import version; print(version('playwrigh
 
 Cobre o roteiro do dono como portoes medidos:
   1. servidor HTTP estatico temporario (stdlib, sem npx) e abertura da cerca;
-  2. manifest e Service Worker v2 com os 7 itens do precache;
+  2. manifest e Service Worker v3 com os 13 itens do precache
+     (7 nucleos + 6 retratos de dialogo);
   3. offline real com recarga;
   4. fluxo Alex x Devia COM CLIKES: 1 erro propositado (contradicao sem
      avancar), os 4 blocos corretos ate 'Caso encerrado', alternancia de abas
-     e reinicio;
+     e reinicio; os retratos decodificam e o selo de letra volta como
+     fallback textual se um retrato falhar;
   5. importador local de snapshot (aba Kart): CSV valido resume anomalia e
      arquivo malformado e rejeitado sem quebrar a UI;
   6. localStorage conferido DEPOIS da interacao: so a chave do jogo, sem
@@ -33,7 +35,7 @@ PWA_DIR = ROOT_DIR / "pwa-mecatronica"
 PORT = 4173
 BASE_URL = f"http://localhost:{PORT}/pwa-mecatronica/"
 STORAGE_KEY = "mecatronica-tres-dedos:progresso-v1"
-CACHE_ESPERADO = "mecatronica-tres-dedos-v2"
+CACHE_ESPERADO = "mecatronica-tres-dedos-v3"
 
 CSV_SNAPSHOT = "\n".join([
     "id,seq_ms,recorded_at_utc,rpm,temp_decidegc,batt_mv,ax_mg,ay_mg,az_mg,flags,raw_frame",
@@ -85,6 +87,11 @@ def main():
             page.goto(BASE_URL, wait_until="networkidle")
             assert not external_requests, f"Requisicoes externas detectadas: {external_requests}"
             page.wait_for_selector(".gaveta", timeout=8000)
+            page.wait_for_function(
+                "() => Array.from(document.querySelectorAll('img.retrato'))"
+                ".every(i => i.complete && i.naturalWidth >= 64)", timeout=8000)
+            assert page.locator("img.retrato").count() == 2, \
+                f"esperado 2 retratos na bancada, achado {page.locator('img.retrato').count()}"
 
             # 2. Manifest
             manifest_href = page.locator('link[rel="manifest"]').get_attribute("href")
@@ -96,25 +103,25 @@ def main():
                 assert manifest.get(campo), f"Campo '{campo}' ausente no manifest"
             assert manifest["display"] == "standalone", f"display inesperado: {manifest['display']}"
 
-            # 3. Service Worker e Cache Storage v2 (7 itens)
+            # 3. Service Worker e Cache Storage v3 (13 itens: 7 nucleos + 6 retratos)
             page.wait_for_function("() => navigator.serviceWorker && navigator.serviceWorker.ready")
             sw_info = page.evaluate("""async () => {
                 const reg = await navigator.serviceWorker.ready;
                 const keys = await caches.keys();
-                const v2Key = keys.find(k => k.includes('v2'));
-                const cachedUrls = v2Key ? (await (await caches.open(v2Key)).keys()).map(r => r.url) : [];
+                const v3Key = keys.find(k => k.includes('v3'));
+                const cachedUrls = v3Key ? (await (await caches.open(v3Key)).keys()).map(r => r.url) : [];
                 return {
                     active: Boolean(reg.active),
                     cacheKeys: keys,
-                    v2Key,
+                    v3Key,
                     cachedCount: cachedUrls.length,
                 };
             }""")
             assert sw_info["active"], "Service Worker nao esta ativo"
-            assert sw_info["v2Key"] == CACHE_ESPERADO, \
-                f"Cache v2 nao encontrado. Chaves: {sw_info['cacheKeys']}"
-            assert sw_info["cachedCount"] == 7, \
-                f"Esperado 7 itens no precache v2, achado {sw_info['cachedCount']}"
+            assert sw_info["v3Key"] == CACHE_ESPERADO, \
+                f"Cache v3 nao encontrado. Chaves: {sw_info['cacheKeys']}"
+            assert sw_info["cachedCount"] == 13, \
+                f"Esperado 13 itens no precache v3, achado {sw_info['cachedCount']}"
 
             # 4. Offline real
             context.set_offline(True)
@@ -149,6 +156,23 @@ def main():
             assert page.locator(".cartao-titulo").inner_text() == "Caso encerrado"
             assert page.locator(".gaveta").count() == 0, "caso fechado ainda oferece jogadas"
             assert page.locator(".morais li").count() == 3, "numero de morais inesperado"
+
+            # retratos do encerramento: alex fechado + devia ok, decodificados
+            srcs_fim = page.evaluate("() => Array.from(document.querySelectorAll('img.retrato')).map(i => i.getAttribute('src'))")
+            assert len(srcs_fim) == 2 and any("alex-fechado" in s for s in srcs_fim) \
+                and any("devia-ok" in s for s in srcs_fim), f"retratos do caso encerrado errados: {srcs_fim}"
+            page.wait_for_function(
+                "() => Array.from(document.querySelectorAll('img.retrato'))"
+                ".every(i => i.complete && i.naturalWidth >= 64)", timeout=8000)
+
+            # fallback textual: retrato quebrado devolve o selo de letra
+            fallback_ok = page.evaluate("""() => {
+                const caixa = document.querySelector('.retrato-caixa');
+                const img = caixa.querySelector('img.retrato');
+                img.dispatchEvent(new Event('error'));
+                return caixa.querySelector('.selo').hidden === false && img.hidden === true;
+            }""")
+            assert fallback_ok, "o selo de letra nao voltou quando o retrato falhou"
 
             # 5c. localStorage CONFERIDO DEPOIS da interacao: so a chave do jogo
             ls_keys = page.evaluate("() => Object.keys(localStorage)")
@@ -208,10 +232,11 @@ def main():
             assert not console_errors, f"Erros no console: {console_errors}"
             assert not page_errors, f"Erros nao tratados na pagina: {page_errors}"
 
-            print("OK — Manifest valido, SW v2 ativo (7 itens), offline funcional, fluxo Alex x Devia "
-                  "clicado de ponta a ponta (erro + 4 blocos + reinicio), importador de snapshot resume "
-                  "anomalia e rejeita malformado sem quebrar, localStorage so com o progresso do jogo e "
-                  "zero erros de console.")
+            print("OK — Manifest valido, SW v3 ativo (13 itens: 7 nucleos + 6 retratos), offline "
+                  "funcional, fluxo Alex x Devia clicado de ponta a ponta (erro + 4 blocos + retrato do "
+                  "encerramento + fallback textual + reinicio), importador de snapshot resume anomalia e "
+                  "rejeita malformado sem quebrar, localStorage so com o progresso do jogo e zero erros "
+                  "de console.")
             browser.close()
     finally:
         server.shutdown()
