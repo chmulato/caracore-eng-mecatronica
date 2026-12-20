@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 STATE_KEY = "universo-rebeldia-state-v1"
 # Pino do gate: mudar app/** ou docs/app/** exige subir CACHE_NAME no service
 # worker e este pino no mesmo commit, ou os clientes ficam com cache velho.
-CACHE_VERSION = "v20"
+CACHE_VERSION = "v21"
 
 
 class QuietHandler(SimpleHTTPRequestHandler):
@@ -214,6 +214,23 @@ class JourneyTests(unittest.TestCase):
         expect(self.page.locator("#badge-list .badge-item")).to_have_count(6)
         expect(self.page.locator(".primary-nav a[href=\"#/desafios\"]")).to_have_count(1)
         expect(self.page.locator("#challenge-list .challenge-item").first).to_be_visible()
+
+    def test_concepts_and_timeline_pages_are_live(self):
+        for rel in ("app/pages/timeline.html", "docs/app/pages/timeline.html",
+                    "app/pages/desafios.html", "docs/app/pages/desafios.html"):
+            self.assertNotIn("FASE", (ROOT / rel).read_text(encoding="utf-8"))
+        self.open("#/conceitos")
+        expect(self.page.locator("#concept-categories .concept-category")).to_have_count(5)
+        expect(self.page.locator("#concepts-count")).to_contain_text("16 conexões")
+        expect(self.page.locator("#concept-node-list .concept-node").first).to_be_visible()
+        expect(self.page.locator(".primary-nav a[href=\"#/conceitos\"]")).to_have_count(1)
+        self.open("#/timeline")
+        expect(self.page.locator("#technology-timeline .timeline-event")).to_have_count(10)
+        expect(self.page.locator("#timeline-filters button")).to_have_count(7)
+        expect(self.page.locator(".primary-nav a[href=\"#/timeline\"]")).to_have_count(1)
+        self.page.locator('#timeline-filters button[data-timeline-category="robotica"]').click()
+        expect(self.page.locator("#technology-timeline .timeline-event")).to_have_count(1)
+        expect(self.page.locator("#timeline-count")).to_have_text("1 marcos")
 
     def test_storage_failures_are_explicit(self):
         self.open("#/refletir?c=01_cascavel_z80")

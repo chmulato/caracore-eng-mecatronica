@@ -233,7 +233,7 @@
     const [routePart, queryPart = ""] = raw.split("?");
     const params = new URLSearchParams(queryPart);
     return {
-      page: ["livro", "refletir", "conectar", "enciclopedia", "desafios", "laboratorio", "configuracoes"].includes(routePart)
+      page: ["livro", "refletir", "conectar", "conceitos", "enciclopedia", "desafios", "laboratorio", "timeline", "configuracoes"].includes(routePart)
         ? routePart
         : "dashboard",
       chapter: params.get("c") || "",
@@ -1460,6 +1460,22 @@
         throw new Error("Os desafios do livro possuem um formato inválido.");
       }
       challengeData = challengeFile;
+      const conceptResponse = await fetch("data/conceitos.json");
+      if (!conceptResponse.ok) throw new Error("Falha ao carregar o mapa de conceitos do livro.");
+      const conceptFile = await conceptResponse.json();
+      if (!Array.isArray(conceptFile.categories) || !Array.isArray(conceptFile.connections)
+        || conceptFile.categories.some((category) => typeof category.id !== "string" || !Array.isArray(category.concepts))) {
+        throw new Error("O mapa de conceitos do livro possui um formato inválido.");
+      }
+      conceptMap = conceptFile;
+      const timelineResponse = await fetch("data/timeline.json");
+      if (!timelineResponse.ok) throw new Error("Falha ao carregar a linha do tempo do livro.");
+      const timelineFile = await timelineResponse.json();
+      if (!Array.isArray(timelineFile) || timelineFile.some((event) => typeof event.year !== "number"
+        || typeof event.title !== "string" || typeof event.category !== "string" || typeof event.description !== "string")) {
+        throw new Error("A linha do tempo do livro possui um formato inválido.");
+      }
+      timeline = timelineFile;
       window.addEventListener("hashchange", renderRoute);
       document.querySelector("#global-search").addEventListener("submit", runGlobalSearch);
       searchInput.addEventListener("input", () => {

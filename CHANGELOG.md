@@ -17,6 +17,18 @@ O projeto reúne duas frentes:
 Fechamento da operação «A Rebeldia da Mecatrônica» e sincronização do par
 livro <-> loja.
 
+### Adicionado
+
+* **19/12/2026** (lote local, sem push): o Mapa de conceitos e a Linha do
+  tempo saem do ostracismo — `conceitos` e `timeline` entram na whitelist do
+  roteador, `start()` passa a carregar e validar `data/conceitos.json` (5
+  áreas, 16 conexões) e `data/timeline.json` (10 marcos), o menu lateral
+  ganha as duas entradas e o precache absorve as 4 superfícies novas (cache
+  v20 -> v21); os dois rótulos «FASE 3/5» saem das páginas.
+* O gate sobe para 18 testes com o contrato das duas telas reativadas e a
+  varredura «0 FASE» nos quatro espelhos; o filtro da timeline é exercitado
+  em execução.
+
 ### Alterado
 
 * **12/12/2026** (`22c1054`, `462e8bf`, `8bf8205`): varredura de gênero canônico
@@ -54,6 +66,12 @@ livro <-> loja.
   `1c078b985d041cc3480a10a157ad8b08ff1d345c4a4a2dedbbe403966c375744`**
   (`d94f08db…` aposentado); o gate pina os valores novos e `caracore-loja`
   repina os mesmos em `ba8d954` (cartão, JSON do catálogo, memória).
+
+### Nota de migração de cache (v20 -> v21)
+
+* O cache sobe de `v20` para `v21` pela reativação das duas telas. Com
+  `SKIP_WAITING` ativo desde `14c3cce`, a troca se aplica **sem fechar e
+  reabrir**.
 
 ### Nota de migração de cache (v19 -> v20)
 

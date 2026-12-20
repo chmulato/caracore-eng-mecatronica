@@ -1,5 +1,5 @@
 const CACHE_PREFIX = `universo-rebeldia:${self.registration.scope}:`;
-const CACHE_NAME = `${CACHE_PREFIX}v20`;
+const CACHE_NAME = `${CACHE_PREFIX}v21`;
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -14,13 +14,17 @@ const APP_SHELL = [
   "./pages/livro.html",
   "./pages/refletir.html",
   "./pages/conectar.html",
+  "./pages/conceitos.html",
   "./pages/enciclopedia.html",
   "./pages/desafios.html",
+  "./pages/timeline.html",
   "./pages/laboratorio.html",
   "./pages/configuracoes.html",
   "./data/capitulos.json",
   "./data/glossario.json",
-  "./data/desafios.json"
+  "./data/desafios.json",
+  "./data/conceitos.json",
+  "./data/timeline.json"
 ];
 
 self.addEventListener("install", (event) => {
