@@ -684,6 +684,7 @@
       cenario.personagens.forEach(function (p) {
         var cartao = el("div", "ficha ficha-" + p.id);
         cartao.appendChild(el("strong", null, p.nome));
+        if (p.titulo) cartao.appendChild(el("p", "titulo", p.titulo));
         cartao.appendChild(el("p", null, p.papel));
         if (p.nota) cartao.appendChild(el("p", "nota", p.nota));
         if (p.reino) {
@@ -718,7 +719,10 @@
     }
 
     fetch("data/cenario-tres-dedos.json")
-      .then(function (resposta) { return resposta.json(); })
+      .then(function (resposta) {
+        if (!resposta.ok) throw new Error("a carga respondeu HTTP " + resposta.status);
+        return resposta.json();
+      })
       .then(function (dados) {
         cenario = dados;
         progresso = carregarProgresso(cenario);

@@ -30,6 +30,14 @@ livro <-> loja.
   tipos aceitos; a régua externa deu **14/14 vereditos idênticos** entre Python
   e Node no mesmo lote de quadros (antes: 6 divergências em 12). Suíte do
   módulo: 17/17.
+* **20/12/2026** (lote local, sem push): **dois acabamentos da missão Três Dedos**
+  — a cena só abre depois de `resposta.ok` (um 404 na carga agora nomeia o HTTP
+  em vez de quebrar em JSON), e a ficha da aba História imprime o título canônico
+  do personagem: a Devia passa a exibir «Integradora Suprema do Reino OIDC»,
+  campo que o roteiro carregava e a tela nunca mostrava. `styles.css` ganha
+  `.ficha .titulo`; o espelho `docs/pwa-mecatronica/` recebe os mesmos blobs;
+  cache da missão **v13 -> v14**, com o pino do selftest e do smoke no mesmo
+  commit. Selftest **53/53** e smoke **rc 0** (Playwright 1.48.0) na ponta.
 * **20/12/2026** (lote local, sem push): **reciprocidade com a loja da escola —
   a vitrine nomeia o Caracol Lab e devolve o link da ficha** — `compile_html.py`
   (+5/−1) e `docs/index.html` regenerado (+3/−1): a frase do ápice passa a

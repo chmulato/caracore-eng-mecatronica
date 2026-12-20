@@ -71,9 +71,9 @@ checar("os arquivos prometidos pelo service worker existem no disco", () => {
     assert(existsSync(path.resolve(base, e)), "precache promete " + e + ", que nao existe");
   });
 });
-checar("o cache do service worker comeca em v13", () => {
+checar("o cache do service worker comeca em v14", () => {
   const sw = readFileSync(path.join(base, "sw.js"), "utf8");
-  assert(/var CACHE_VERSION = "v13";/.test(sw), "CACHE_VERSION explicito v13 nao encontrado");
+  assert(/var CACHE_VERSION = "v14";/.test(sw), "CACHE_VERSION explicito v14 nao encontrado");
 });
 
 console.log("Grupo 2 — personagens Alex e Devia");
@@ -111,6 +111,16 @@ checar("o app renderiza o convite como link noopener sem pedir nada de fora", ()
   assert(src.includes('link.rel = "noopener noreferrer"'), "link do reino sem noopener");
   assert(src.includes('link.target = "_blank"'), "link do reino sem _blank");
   assert(!/fetch\(\s*["']https?:/.test(src), "a pagina pede algo a uma origem externa so de abrir");
+});
+checar("a ficha imprime o titulo canonico do personagem quando ele existe", () => {
+  const src = readFileSync(path.join(base, "js", "app.js"), "utf8");
+  assert(src.includes('el("p", "titulo", p.titulo)'), "renderHistoria nao imprime p.titulo");
+  const comTitulo = cenario.personagens.filter((p) => typeof p.titulo === "string" && p.titulo);
+  assert(comTitulo.length >= 1, "roteiro sem nenhum titulo para provar o ramo");
+});
+checar("a cena so abre depois de resposta ok do proprio servidor", () => {
+  const src = readFileSync(path.join(base, "js", "app.js"), "utf8");
+  assert(src.includes("if (!resposta.ok)"), "boot nao confere resposta.ok antes do .json()");
 });
 
 console.log("Grupo 3 — fluxo principal de diagnostico (acerto e erro)");

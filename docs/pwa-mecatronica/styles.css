@@ -585,6 +585,7 @@ main {
 .ficha-alex { border-top: 4px solid var(--alex); }
 .ficha-devia { border-top: 4px solid var(--devia); }
 .ficha p { margin: 6px 0 0; }
+.ficha .titulo { font-weight: 600; }
 .ficha .nota { font-size: 0.82rem; color: var(--tinta-suave); }
 .ficha .reino-convite { font-size: 0.9rem; color: var(--tinta); }
 
