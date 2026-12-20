@@ -3,8 +3,9 @@
    respostas de outra origem ou de métodos que não sejam GET. */
 "use strict";
 
-var CACHE_VERSION = "v4";
+var CACHE_VERSION = "v5";
 var CACHE_NAME = "mecatronica-tres-dedos-" + CACHE_VERSION;
+var CACHE_PREFIX = "mecatronica-tres-dedos-";
 
 var PRECACHE = [
   "./",
@@ -14,6 +15,10 @@ var PRECACHE = [
   "./js/app.js",
   "./data/cenario-tres-dedos.json",
   "./icons/icone.svg",
+  "./icons/icon-192.png",
+  "./icons/icon-512.png",
+  "./icons/icon-maskable-512.png",
+  "./icons/apple-touch-icon.png",
   "./icons/portraits/alex-foco.webp",
   "./icons/portraits/alex-alerta.webp",
   "./icons/portraits/alex-fechado.webp",
@@ -36,7 +41,7 @@ self.addEventListener("activate", function (evento) {
   evento.waitUntil(
     caches.keys().then(function (chaves) {
       return Promise.all(chaves.map(function (chave) {
-        if (chave !== CACHE_NAME) return caches.delete(chave);
+        if (chave.startsWith(CACHE_PREFIX) && chave !== CACHE_NAME) return caches.delete(chave);
         return null;
       }));
     }).then(function () {
@@ -51,6 +56,7 @@ self.addEventListener("fetch", function (evento) {
 
   var url = new URL(pedido.url);
   if (url.origin !== self.location.origin) return;
+  if (!pedido.url.startsWith(self.registration.scope)) return;
 
   if (pedido.mode === "navigate") {
     evento.respondWith(

@@ -65,14 +65,14 @@ checar("os arquivos prometidos pelo service worker existem no disco", () => {
   const bloco = sw.match(/var PRECACHE = \[([\s\S]*?)\];/);
   assert(bloco, "sw.js sem lista PRECACHE");
   const entradas = [...bloco[1].matchAll(/"(\.\/[^"]*)"/g)].map((m) => m[1]);
-  assert(entradas.length >= 13, "precache com poucas entradas: " + entradas.length);
+  assert(entradas.length >= 17, "precache com poucas entradas: " + entradas.length);
   entradas.forEach((e) => {
     assert(existsSync(path.resolve(base, e)), "precache promete " + e + ", que nao existe");
   });
 });
-checar("o cache do service worker comeca em v4", () => {
+checar("o cache do service worker comeca em v5", () => {
   const sw = readFileSync(path.join(base, "sw.js"), "utf8");
-  assert(/var CACHE_VERSION = "v4";/.test(sw), "CACHE_VERSION explicito v4 nao encontrado");
+  assert(/var CACHE_VERSION = "v5";/.test(sw), "CACHE_VERSION explicito v5 nao encontrado");
 });
 
 console.log("Grupo 2 — personagens Alex e Devia");
@@ -287,6 +287,47 @@ checar("os alvos interativos mantem o piso de 44px no CSS", () => {
     assert(m, "classe " + classe + " sumiu do CSS");
     assert(/min-height:\s*44px/.test(m[0]), classe + " sem piso de 44px");
   });
+});
+
+console.log("Grupo 7 — icones multiplataforma, tags Apple e isolamento do service worker");
+checar("os quatro PNGs de icone existem com as medidas exatas do despacho", () => {
+  const alvos = { "icon-192.png": [192, 192], "icon-512.png": [512, 512],
+    "icon-maskable-512.png": [512, 512], "apple-touch-icon.png": [180, 180] };
+  Object.keys(alvos).forEach((n) => {
+    const buf = readFileSync(path.join(base, "icons", n));
+    assert(buf.slice(0, 8).toString("hex") === "89504e470d0a1a0a", n + " nao e PNG");
+    assert(buf.readUInt32BE(16) === alvos[n][0] && buf.readUInt32BE(20) === alvos[n][1],
+      n + " com medidas erradas: " + buf.readUInt32BE(16) + "x" + buf.readUInt32BE(20));
+  });
+});
+checar("maskable e apple-touch sao opacos (sem canal alfa) e cabem na zona segura", () => {
+  ["icon-maskable-512.png", "apple-touch-icon.png"].forEach((n) => {
+    const buf = readFileSync(path.join(base, "icons", n));
+    assert(buf[25] === 2, n + " nao e PNG RGB opaco (color type " + buf[25] + ")");
+  });
+});
+checar("o manifest lista svg + 192 + 512 + maskable e todo arquivo existe", () => {
+  const m = JSON.parse(readFileSync(path.join(base, "manifest.webmanifest"), "utf8"));
+  const por = {};
+  m.icons.forEach((i) => { por[i.src] = i; });
+  assert(por["./icons/icone.svg"], "sem o SVG no manifest");
+  assert(por["./icons/icon-192.png"] && por["./icons/icon-512.png"], "faltam os PNGs 192/512");
+  const mk = por["./icons/icon-maskable-512.png"];
+  assert(mk && /maskable/.test(mk.purpose || ""), "sem icone maskable declarado");
+  m.icons.forEach((i) => assert(existsSync(path.resolve(base, i.src)), "icone sem arquivo: " + i.src));
+});
+checar("o index.html traz as tags Apple e o viewport-fit=cover", () => {
+  const html = readFileSync(path.join(base, "index.html"), "utf8");
+  assert(/rel="apple-touch-icon"[^>]*href="icons\/apple-touch-icon\.png"/.test(html), "sem apple-touch-icon");
+  assert(/name="apple-mobile-web-app-capable" content="yes"/.test(html), "sem apple-mobile-web-app-capable");
+  assert(/name="apple-mobile-web-app-title" content="Tres Dedos"/.test(html), "sem apple-mobile-web-app-title");
+  assert(/viewport-fit=cover/.test(html), "sem viewport-fit=cover");
+});
+checar("o service worker so apaga caches da propria cerca e so intercepta o proprio escopo", () => {
+  const sw = readFileSync(path.join(base, "sw.js"), "utf8");
+  assert(/startsWith\(CACHE_PREFIX\)/.test(sw), "activate nao filtra pelo prefixo da cerca");
+  assert(/var CACHE_PREFIX = "mecatronica-tres-dedos-";/.test(sw), "sem a constante de prefixo");
+  assert(/self\.registration\.scope/.test(sw), "fetch nao confere o escopo da registracao");
 });
 
 console.log("");

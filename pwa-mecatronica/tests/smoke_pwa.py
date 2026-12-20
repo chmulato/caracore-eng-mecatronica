@@ -7,8 +7,9 @@ com `python -c "from importlib.metadata import version; print(version('playwrigh
 
 Cobre o roteiro do dono como portoes medidos:
   1. servidor HTTP estatico temporario (stdlib, sem npx) e abertura da cerca;
-  2. manifest instalavel (id, start_url, scope, standalone) e Service Worker
-     v4 com os 13 itens do precache (7 nucleos + 6 retratos de dialogo);
+  2. manifest instalavel (id, start_url, scope, standalone, icones 192/512/
+     maskable) e Service Worker v5 com os 17 itens do precache (7 nucleos +
+     6 retratos + 4 icones);
   3. offline real com recarga;
   4. fluxo Alex x Devia COM CLIKES: 1 erro propositado (contradicao sem
      avancar), os 4 blocos corretos ate 'Caso encerrado', alternancia de abas
@@ -37,7 +38,7 @@ PWA_DIR = ROOT_DIR / "pwa-mecatronica"
 PORT = 4173
 BASE_URL = f"http://localhost:{PORT}/pwa-mecatronica/"
 STORAGE_KEY = "mecatronica-tres-dedos:progresso-v1"
-CACHE_ESPERADO = "mecatronica-tres-dedos-v4"
+CACHE_ESPERADO = "mecatronica-tres-dedos-v5"
 
 CSV_SNAPSHOT = "\n".join([
     "id,seq_ms,recorded_at_utc,rpm,temp_decidegc,batt_mv,ax_mg,ay_mg,az_mg,flags,raw_frame",
@@ -109,26 +110,34 @@ def main():
             assert manifest["display"] == "standalone", f"display inesperado: {manifest['display']}"
             assert manifest.get("id"), "manifest sem id explicito"
             assert manifest.get("scope") == "./", f"scope inesperada: {manifest.get('scope')}"
+            icon_srcs = [i.get("src", "") for i in manifest.get("icons", [])]
+            for esperado in ("icon-192.png", "icon-512.png", "icon-maskable-512.png"):
+                assert any(esperado in s for s in icon_srcs), f"manifest sem icone {esperado}: {icon_srcs}"
+            assert any("maskable" in i.get("purpose", "") for i in manifest.get("icons", [])), \
+                "manifest sem purpose maskable"
 
-            # 3. Service Worker e Cache Storage v4 (13 itens: 7 nucleos + 6 retratos)
+            # 3. Service Worker e Cache Storage v5 (17 itens: 7 nucleos + 6 retratos + 4 icones)
             page.wait_for_function("() => navigator.serviceWorker && navigator.serviceWorker.ready")
             sw_info = page.evaluate("""async () => {
                 const reg = await navigator.serviceWorker.ready;
                 const keys = await caches.keys();
-                const v4Key = keys.find(k => k.includes('v4'));
-                const cachedUrls = v4Key ? (await (await caches.open(v4Key)).keys()).map(r => r.url) : [];
+                const v5Key = keys.find(k => k.includes('v5'));
+                const cachedUrls = v5Key ? (await (await caches.open(v5Key)).keys()).map(r => r.url) : [];
                 return {
                     active: Boolean(reg.active),
                     cacheKeys: keys,
-                    v4Key,
+                    v5Key,
                     cachedCount: cachedUrls.length,
+                    scope: reg.scope,
                 };
             }""")
             assert sw_info["active"], "Service Worker nao esta ativo"
-            assert sw_info["v4Key"] == CACHE_ESPERADO, \
-                f"Cache v4 nao encontrado. Chaves: {sw_info['cacheKeys']}"
-            assert sw_info["cachedCount"] == 13, \
-                f"Esperado 13 itens no precache v4, achado {sw_info['cachedCount']}"
+            assert sw_info["v5Key"] == CACHE_ESPERADO, \
+                f"Cache v5 nao encontrado. Chaves: {sw_info['cacheKeys']}"
+            assert sw_info["cachedCount"] == 17, \
+                f"Esperado 17 itens no precache v5, achado {sw_info['cachedCount']}"
+            assert sw_info["scope"].endswith("/pwa-mecatronica/"), \
+                f"escopo do SW fora da cerca: {sw_info['scope']}"
 
             # 4. Offline real
             context.set_offline(True)
@@ -260,12 +269,12 @@ def main():
             assert not console_errors, f"Erros no console: {console_errors}"
             assert not page_errors, f"Erros nao tratados na pagina: {page_errors}"
 
-            print("OK — Manifest instalavel (id/scope/standalone), SW v4 ativo (13 itens: 7 nucleos + "
-                  "6 retratos), offline funcional, fluxo Alex x Devia clicado de ponta a ponta (erro + "
-                  "4 blocos + retrato do encerramento + fallback textual + reinicio), 390x844/768x1024/"
-                  "1280x800 sem overflow horizontal com alvos >= 44 px, importador de snapshot resume "
-                  "anomalia e rejeita malformado sem quebrar, localStorage so com o progresso do jogo e "
-                  "zero erros de console.")
+            print("OK — Manifest instalavel (id/scope/standalone + icones 192/512/maskable), SW v5 ativo "
+                  "(17 itens: 7 nucleos + 6 retratos + 4 icones) e escopo dentro da cerca, offline "
+                  "funcional, fluxo Alex x Devia clicado de ponta a ponta (erro + 4 blocos + retrato do "
+                  "encerramento + fallback textual + reinicio), 390x844/768x1024/1280x800 sem overflow "
+                  "horizontal com alvos >= 44 px, importador de snapshot resume anomalia e rejeita "
+                  "malformado sem quebrar, localStorage so com o progresso do jogo e zero erros de console.")
             browser.close()
     finally:
         server.shutdown()
