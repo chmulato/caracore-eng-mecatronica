@@ -19,6 +19,9 @@ livro <-> loja.
 
 ### Adicionado
 
+* **19/12/2026** (lote local, sem push): `docs/robots.txt` — o site respondia
+  404 para robôs de busca; política mínima `User-agent: * / Allow: /`, sem
+  sitemap porque o site tem duas URLs-réguia (`/` e `/app/`).
 * **19/12/2026** (lote local, sem push): o Mapa de conceitos e a Linha do
   tempo saem do ostracismo — `conceitos` e `timeline` entram na whitelist do
   roteador, `start()` passa a carregar e validar `data/conceitos.json` (5
