@@ -617,18 +617,37 @@ main {
 .rodape p { margin: 2px 0; }
 .rodape-nota { font-size: 0.78rem; }
 
-/* Reserva de altura do slot de anuncio (proporcao de leaderboard 728x90): o espaco
-   fica ocupado antes do conteudo entrar, para nao empurrar o rodape e gerar CLS.
-   Vazio por decisao do dono em 20/12/2026: nenhum <script> do AdSense no PWA. */
+/* Reserva de anuncio · componente canonico PR/SC (onda 2, 21/12/2026): mesmas
+   medidas, tipografia e pub das outras quatro frentes; cores do tema escuro da
+   casa. Nenhum <script> do AdSense entra aqui sem decisao do Dono. */
 .cc-reserva {
+  box-sizing: border-box;
   width: 100%;
-  max-width: 860px;
-  margin: 24px auto 0;
-  aspect-ratio: 8 / 1;
-  min-height: 90px;
-  background: var(--cartao);
+  min-height: 90px; /* piso anti-CLS: a troca futura por iframe cabe na reserva */
+  max-width: 900px;
+  margin: 1.25rem auto 0;
+  padding: 0.9rem 1.1rem;
   border: 1px dashed var(--linha);
-  border-radius: 8px;
+  border-radius: 10px;
+  background: var(--cartao);
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--tinta-suave);
+  opacity: 1;
+}
+.cc-reserva-rotulo {
+  margin: 0 0 0.35rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--tinta);
+}
+.cc-reserva-corpo {
+  margin: 0;
+  color: var(--tinta-suave);
+}
+.cc-reserva-link {
+  color: #93c5fd;
 }
 
 .aviso {
