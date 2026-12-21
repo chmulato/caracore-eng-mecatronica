@@ -3,16 +3,18 @@
    respostas de outra origem ou de métodos que não sejam GET. */
 "use strict";
 
-var CACHE_VERSION = "v18";
+var CACHE_VERSION = "v19";
 var CACHE_NAME = "mecatronica-tres-dedos-" + CACHE_VERSION;
 var CACHE_PREFIX = "mecatronica-tres-dedos-";
 
+/* A query dos assets casa com CACHE_VERSION: quando a casca sobe, sobem juntas
+   as duas entradas do PRECACHE e os dois href/src de index.html. */
 var PRECACHE = [
   "./",
   "./index.html",
-  "./styles.css",
+  "./styles.css?v=19",
   "./manifest.webmanifest",
-  "./js/app.js",
+  "./js/app.js?v=19",
   "./data/cenario-tres-dedos.json",
   "./icons/icone.svg",
   "./icons/icon-192.png",

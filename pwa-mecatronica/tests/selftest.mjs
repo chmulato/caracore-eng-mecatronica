@@ -68,12 +68,22 @@ checar("os arquivos prometidos pelo service worker existem no disco", () => {
   const entradas = [...bloco[1].matchAll(/"(\.\/[^"]*)"/g)].map((m) => m[1]);
   assert(entradas.length >= 17, "precache com poucas entradas: " + entradas.length);
   entradas.forEach((e) => {
-    assert(existsSync(path.resolve(base, e)), "precache promete " + e + ", que nao existe");
+    const arquivo = e.split("?")[0];
+    assert(existsSync(path.resolve(base, arquivo)), "precache promete " + e + ", que nao existe");
   });
 });
-checar("o cache do service worker comeca em v18", () => {
+checar("o cache do service worker comeca em v19", () => {
   const sw = readFileSync(path.join(base, "sw.js"), "utf8");
-  assert(/var CACHE_VERSION = "v18";/.test(sw), "CACHE_VERSION explicito v18 nao encontrado");
+  assert(/var CACHE_VERSION = "v19";/.test(sw), "CACHE_VERSION explicito v19 nao encontrado");
+});
+checar("a query dos assets casa com a casca", () => {
+  const sw = readFileSync(path.join(base, "sw.js"), "utf8");
+  const ver = sw.match(/var CACHE_VERSION = "v(\d+)";/)[1];
+  const html = readFileSync(path.join(base, "index.html"), "utf8");
+  assert(html.includes('href="styles.css?v=' + ver + '"'), "index.html sem styles.css?v=" + ver);
+  assert(html.includes('src="js/app.js?v=' + ver + '"'), "index.html sem js/app.js?v=" + ver);
+  assert(sw.includes('"./styles.css?v=' + ver + '"'), "precache sem styles.css?v=" + ver);
+  assert(sw.includes('"./js/app.js?v=' + ver + '"'), "precache sem js/app.js?v=" + ver);
 });
 
 console.log("Grupo 2 — personagens Alex e Devia");
