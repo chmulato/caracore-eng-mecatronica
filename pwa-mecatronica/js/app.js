@@ -1,5 +1,5 @@
 /* Tres Dedos: o Vazamento — motor de missao + interface da bancada.
-   100% estatico: sem backend, sem anuncios, sem telemetria externa.
+   100% estatico: sem backend, sem script de anuncio, sem telemetria externa.
    O armazenamento local guarda apenas o estado do jogo (nunca segredos). */
 (function (root) {
   "use strict";
@@ -729,7 +729,7 @@
         ligarAbas();
         renderBancada();
         var status = document.getElementById("status-app");
-        if (status) status.textContent = "Progresso salvo neste aparelho. Sem rede, sem contas, sem anuncios.";
+        if (status) status.textContent = "Progresso salvo neste aparelho. Sem rede, sem contas.";
       })
       .catch(function (erro) {
         raiz.appendChild(el("p", "feedback feedback-erro", "A cena nao abriu: " + erro.message));

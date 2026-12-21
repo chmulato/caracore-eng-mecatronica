@@ -8,7 +8,7 @@ com `python -c "from importlib.metadata import version; print(version('playwrigh
 Cobre o roteiro do dono como portoes medidos:
   1. servidor HTTP estatico temporario (stdlib, sem npx) e abertura da cerca;
   2. manifest instalavel (id, start_url, scope, standalone, icones 192/512/
-     maskable) e Service Worker v15 com os 17 itens do precache (7 nucleos +
+     maskable) e Service Worker v16 com os 17 itens do precache (7 nucleos +
      6 retratos + 4 icones);
   3. offline real com recarga;
   4. fluxo Alex x Devia COM CLIKES: 1 erro propositado (contradicao sem
@@ -43,7 +43,7 @@ PWA_DIR = ROOT_DIR / "pwa-mecatronica"
 PORT = 4173
 BASE_URL = f"http://localhost:{PORT}/pwa-mecatronica/"
 STORAGE_KEY = "mecatronica-tres-dedos:progresso-v1"
-CACHE_ESPERADO = "mecatronica-tres-dedos-v15"
+CACHE_ESPERADO = "mecatronica-tres-dedos-v16"
 HABILIDADES = ["Observar", "Relacionar", "Verificar", "Concluir"]
 PECAS_CENA = ["garra", "mangueira", "sensor", "registro"]
 SELOS = ["Selo da Observação", "Selo da Comparação", "Selo da Prova Direta", "Selo do Registro"]
@@ -143,12 +143,12 @@ def main():
             assert any("maskable" in i.get("purpose", "") for i in manifest.get("icons", [])), \
                 "manifest sem purpose maskable"
 
-            # 3. Service Worker e Cache Storage v15 (17 itens: 7 nucleos + 6 retratos + 4 icones)
+            # 3. Service Worker e Cache Storage v16 (17 itens: 7 nucleos + 6 retratos + 4 icones)
             page.wait_for_function("() => navigator.serviceWorker && navigator.serviceWorker.ready")
             sw_info = page.evaluate("""async () => {
                 const reg = await navigator.serviceWorker.ready;
                 const keys = await caches.keys();
-                const chaveCache = keys.find(k => k.includes('v15'));
+                const chaveCache = keys.find(k => k.includes('v16'));
                 const cachedUrls = chaveCache ? (await (await caches.open(chaveCache)).keys()).map(r => r.url) : [];
                 return {
                     active: Boolean(reg.active),
@@ -160,9 +160,9 @@ def main():
             }""")
             assert sw_info["active"], "Service Worker nao esta ativo"
             assert sw_info["chaveCache"] == CACHE_ESPERADO, \
-                f"Cache v15 nao encontrado. Chaves: {sw_info['cacheKeys']}"
+                f"Cache v16 nao encontrado. Chaves: {sw_info['cacheKeys']}"
             assert sw_info["cachedCount"] == 17, \
-                f"Esperado 17 itens no precache v15, achado {sw_info['cachedCount']}"
+                f"Esperado 17 itens no precache v16, achado {sw_info['cachedCount']}"
             assert sw_info["scope"].endswith("/pwa-mecatronica/"), \
                 f"escopo do SW fora da cerca: {sw_info['scope']}"
 
@@ -470,7 +470,7 @@ def main():
             assert not console_errors, f"Erros no console: {console_errors}"
             assert not page_errors, f"Erros nao tratados na pagina: {page_errors}"
 
-            print("OK — Manifest instalavel (id/scope/standalone + icones 192/512/maskable), SW v15 ativo "
+            print("OK — Manifest instalavel (id/scope/standalone + icones 192/512/maskable), SW v16 ativo "
                   "(17 itens: 7 nucleos + 6 retratos + 4 icones) e escopo dentro da cerca, offline "
                   "funcional, fluxo Alex x Devia clicado de ponta a ponta (erro + 4 blocos + retrato do "
                   "encerramento + fallback textual + reinicio), mapa grafico do caso conferido no inicio, "

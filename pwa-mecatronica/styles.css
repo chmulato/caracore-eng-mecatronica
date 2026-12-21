@@ -617,6 +617,20 @@ main {
 .rodape p { margin: 2px 0; }
 .rodape-nota { font-size: 0.78rem; }
 
+/* Reserva de altura do slot de anuncio (proporcao de leaderboard 728x90): o espaco
+   fica ocupado antes do conteudo entrar, para nao empurrar o rodape e gerar CLS.
+   Vazio por decisao do dono em 20/12/2026: nenhum <script> do AdSense no PWA. */
+.cc-reserva {
+  width: 100%;
+  max-width: 860px;
+  margin: 24px auto 0;
+  aspect-ratio: 8 / 1;
+  min-height: 90px;
+  background: var(--cartao);
+  border: 1px dashed var(--linha);
+  border-radius: 8px;
+}
+
 .aviso {
   position: relative;
   max-width: 860px;
