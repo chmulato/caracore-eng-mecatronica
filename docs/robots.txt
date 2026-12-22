@@ -1,2 +1,5 @@
 User-agent: *
 Allow: /
+# Sitemap da vitrine do livro (Três Dedos)
+# as telas internas do PWA (app/pages/) ficam fora por nao terem canonical proprio.
+Sitemap: https://eng.caracore.com.br/sitemap.xml
