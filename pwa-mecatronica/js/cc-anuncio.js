@@ -15,7 +15,7 @@
     var ADSENSE_CLIENT = 'pub-1497735070111109';
     /* Cola aqui o data-ad-slot da unidade responsiva criada no console do AdSense.
        Enquanto for zeros, nenhuma unidade é montada e nenhum pedido de unidade sai. */
-    var ADSENSE_SLOT = '0000000000';
+    var ADSENSE_SLOT = '9818976119';
 
     var URL_ADS = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=';
     var carregando = false;

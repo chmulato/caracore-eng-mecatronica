@@ -636,6 +636,12 @@ main {
   color: var(--tinta-suave);
   opacity: 1;
 }
+/* Slot real colado em 24/12/2026: o motor monta o frame num invólucro absoluto que não
+   refluxa quando a janela encolhe depois de o anúncio subir — medido nas cinco casas como
+   863 px de quadro numa página de 320 px. O clamp prende o invólucro e o corte é o piso. */
+.cc-reserva { overflow-x: hidden; }
+.cc-reserva ins.adsbygoogle > div,
+.cc-reserva ins.adsbygoogle iframe { max-width: 100% !important; }
 .cc-reserva-rotulo {
   margin: 0 0 0.35rem;
   font-size: 0.85rem;

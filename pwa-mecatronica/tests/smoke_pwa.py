@@ -27,8 +27,9 @@ Cobre o roteiro do dono como portoes medidos:
      vazio), no meio (2 de 4, 1 selo na fila) e no caso fechado (4 licoes, sem
      desafio aberto), com botao que devolve a bancada e o painel cabendo nos
      cinco viewports;
-  5. localStorage conferido DEPOIS da interacao: so a chave do jogo, sem
-     segredo.
+  5. localStorage conferido DEPOIS da interacao: a chave do jogo e, como unica excecao
+     declarada e medida em 24/12/2026, o ajuste que o motor do anuncio escreve; nada de
+     segredo e nenhuma outra chave entra.
 
 Rodar da raiz do repositorio:  python pwa-mecatronica/tests/smoke_pwa.py
 """
@@ -49,6 +50,7 @@ FONTES_DE_ANUNCIO = ("googlesyndication.com", "doubleclick.net", "googleadservic
                      "adservice.google", "googletagservices", "adtrafficquality.google",
                      "www.google.com/recaptcha/api2/aframe")
 de_anuncio = lambda url: any(d in url for d in FONTES_DE_ANUNCIO)
+CHAVES_DO_MOTOR = ("google_adsense_settings",)   # medida 24/12/2026 com a unidade real colada
 
 HABILIDADES = ["Observar", "Relacionar", "Verificar", "Concluir"]
 PECAS_CENA = ["garra", "mangueira", "sensor", "registro"]
@@ -320,9 +322,14 @@ def main():
             }""")
             assert fallback_ok, "o selo de letra nao voltou quando o retrato falhou"
 
-            # 5c. localStorage CONFERIDO DEPOIS da interacao: so a chave do jogo
             ls_keys = page.evaluate("() => Object.keys(localStorage)")
-            assert ls_keys == [STORAGE_KEY], f"Chaves inesperadas no localStorage: {ls_keys}"
+            # 5c. localStorage CONFERIDO DEPOIS da interacao: a chave do jogo e nada
+            #     de dado pessoal. A unica excecao declarada e o ajuste que o proprio
+            #     motor do anuncio escreve, medido em 24/12/2026 com a unidade real
+            #     colada (google_adsense_settings, 61 B, sem texto do jogador).
+            estranhas = [k for k in ls_keys if k != STORAGE_KEY and k not in CHAVES_DO_MOTOR]
+            assert not estranhas, f"Chaves inesperadas no localStorage: {estranhas}"
+            assert STORAGE_KEY in ls_keys, f"a chave do jogo sumiu do localStorage: {ls_keys}"
             progresso = json.loads(page.evaluate("(k) => localStorage.getItem(k)", STORAGE_KEY))
             assert progresso["completo"] is True and len(progresso["resolvidos"]) == 4, \
                 f"progresso salvo incorreto: {progresso}"
