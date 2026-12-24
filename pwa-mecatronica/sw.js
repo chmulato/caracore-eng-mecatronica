@@ -3,7 +3,7 @@
    respostas de outra origem ou de métodos que não sejam GET. */
 "use strict";
 
-var CACHE_VERSION = "v19";
+var CACHE_VERSION = "v20";
 var CACHE_NAME = "mecatronica-tres-dedos-" + CACHE_VERSION;
 var CACHE_PREFIX = "mecatronica-tres-dedos-";
 
@@ -12,9 +12,10 @@ var CACHE_PREFIX = "mecatronica-tres-dedos-";
 var PRECACHE = [
   "./",
   "./index.html",
-  "./styles.css?v=19",
+  "./styles.css?v=20",
   "./manifest.webmanifest",
-  "./js/app.js?v=19",
+  "./js/app.js?v=20",
+  "./js/cc-anuncio.js?v=20",
   "./data/cenario-tres-dedos.json",
   "./icons/icone.svg",
   "./icons/icon-192.png",

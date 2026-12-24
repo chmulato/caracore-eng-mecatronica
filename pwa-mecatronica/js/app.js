@@ -1,5 +1,5 @@
 /* Tres Dedos: o Vazamento — motor de missao + interface da bancada.
-   100% estatico: sem backend, sem script de anuncio, sem telemetria externa.
+   100% estatico: sem backend e sem telemetria externa. O unico script de terceiro da   pagina e o do espaco de anuncio (js/cc-anuncio.js), e ele so entra quando online.
    O armazenamento local guarda apenas o estado do jogo (nunca segredos). */
 (function (root) {
   "use strict";

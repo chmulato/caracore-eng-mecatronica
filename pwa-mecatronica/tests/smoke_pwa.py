@@ -8,9 +8,10 @@ com `python -c "from importlib.metadata import version; print(version('playwrigh
 Cobre o roteiro do dono como portoes medidos:
   1. servidor HTTP estatico temporario (stdlib, sem npx) e abertura da cerca;
   2. manifest instalavel (id, start_url, scope, standalone, icones 192/512/
-     maskable) e Service Worker v19 com os 17 itens do precache (7 nucleos +
-     6 retratos + 4 icones);
-  3. offline real com recarga;
+     maskable) e Service Worker v20 com os 18 itens do precache (7 nucleos +
+     6 retratos + 4 icones + 1 loader de anuncio);
+  3. offline real com recarga; o motor do anuncio liga online (pagead2) e nao
+     faz pedido nenhum novo depois de cortar a rede;
   4. fluxo Alex x Devia COM CLIKES: 1 erro propositado (contradicao sem
      avancar), os 4 blocos corretos ate 'Caso encerrado', alternancia de abas
      e reinicio; o mapa grafico do caso e conferido em tres momentos (atual
@@ -43,7 +44,12 @@ PWA_DIR = ROOT_DIR / "pwa-mecatronica"
 PORT = 4173
 BASE_URL = f"http://localhost:{PORT}/pwa-mecatronica/"
 STORAGE_KEY = "mecatronica-tres-dedos:progresso-v1"
-CACHE_ESPERADO = "mecatronica-tres-dedos-v19"
+CACHE_ESPERADO = "mecatronica-tres-dedos-v20"
+FONTES_DE_ANUNCIO = ("googlesyndication.com", "doubleclick.net", "googleadservices",
+                     "adservice.google", "googletagservices", "adtrafficquality.google",
+                     "www.google.com/recaptcha/api2/aframe")
+de_anuncio = lambda url: any(d in url for d in FONTES_DE_ANUNCIO)
+
 HABILIDADES = ["Observar", "Relacionar", "Verificar", "Concluir"]
 PECAS_CENA = ["garra", "mangueira", "sensor", "registro"]
 SELOS = ["Selo da Observação", "Selo da Comparação", "Selo da Prova Direta", "Selo do Registro"]
@@ -72,6 +78,7 @@ def main():
     console_errors = []
     page_errors = []
     external_requests = []
+    ad_requests = []
 
     try:
         with sync_playwright() as p:
@@ -81,16 +88,18 @@ def main():
 
             page.on("console", lambda msg: console_errors.append(msg.text) if msg.type == "error" else None)
             page.on("pageerror", lambda err: page_errors.append(str(err)))
-            page.on(
-                "request",
-                lambda req: external_requests.append(req.url)
-                if not req.url.startswith(f"http://localhost:{PORT}") and not req.url.startswith("data:")
-                else None,
-            )
+            def registrar_pedido(req):
+                if req.url.startswith(f"http://localhost:{PORT}") or req.url.startswith("data:"):
+                    return
+                (ad_requests if de_anuncio(req.url) else external_requests).append(req.url)
+
+            page.on("request", registrar_pedido)
 
             # 1. Abertura e higiene de rede/console
             page.goto(BASE_URL, wait_until="networkidle")
             assert not external_requests, f"Requisicoes externas detectadas: {external_requests}"
+            assert any("pagead2.googlesyndication.com" in u for u in ad_requests), \
+                f"o espaco de anuncio nao ligou o motor: {ad_requests}"
             page.wait_for_selector(".gaveta", timeout=8000)
             page.wait_for_function(
                 "() => Array.from(document.querySelectorAll('img.retrato'))"
@@ -143,12 +152,12 @@ def main():
             assert any("maskable" in i.get("purpose", "") for i in manifest.get("icons", [])), \
                 "manifest sem purpose maskable"
 
-            # 3. Service Worker e Cache Storage v18 (17 itens: 7 nucleos + 6 retratos + 4 icones)
+            # 3. Service Worker e Cache Storage v20 (18 itens: 7 nucleos + 6 retratos + 4 icones + 1 loader)
             page.wait_for_function("() => navigator.serviceWorker && navigator.serviceWorker.ready")
             sw_info = page.evaluate("""async () => {
                 const reg = await navigator.serviceWorker.ready;
                 const keys = await caches.keys();
-                const chaveCache = keys.find(k => k.includes('v19'));
+                const chaveCache = keys.find(k => k.includes('v20'));
                 const cachedUrls = chaveCache ? (await (await caches.open(chaveCache)).keys()).map(r => r.url) : [];
                 return {
                     active: Boolean(reg.active),
@@ -160,15 +169,18 @@ def main():
             }""")
             assert sw_info["active"], "Service Worker nao esta ativo"
             assert sw_info["chaveCache"] == CACHE_ESPERADO, \
-                f"Cache v19 nao encontrado. Chaves: {sw_info['cacheKeys']}"
-            assert sw_info["cachedCount"] == 17, \
-                f"Esperado 17 itens no precache v19, achado {sw_info['cachedCount']}"
+                f"Cache v20 nao encontrado. Chaves: {sw_info['cacheKeys']}"
+            assert sw_info["cachedCount"] == 18, \
+                f"Esperado 18 itens no precache v20, achado {sw_info['cachedCount']}"
             assert sw_info["scope"].endswith("/pwa-mecatronica/"), \
                 f"escopo do SW fora da cerca: {sw_info['scope']}"
 
             # 4. Offline real
+            pedidos_antes_do_offline = len(ad_requests)
             context.set_offline(True)
             page.reload(wait_until="domcontentloaded")
+            assert len(ad_requests) == pedidos_antes_do_offline, \
+                f"offline pediu anuncio de novo: {ad_requests[pedidos_antes_do_offline:]}"
             assert page.locator("body").inner_text().strip(), "Pagina vazia em modo offline"
             context.set_offline(False)
             page.wait_for_selector(".gaveta", timeout=8000)
@@ -467,11 +479,12 @@ def main():
 
             # 6. rede e console limpos depois de tudo
             assert not external_requests, f"requisicoes externas durante a sessao: {external_requests}"
+            print("Pedidos ao AdSense na sessao:", len(ad_requests))
             assert not console_errors, f"Erros no console: {console_errors}"
             assert not page_errors, f"Erros nao tratados na pagina: {page_errors}"
 
-            print("OK — Manifest instalavel (id/scope/standalone + icones 192/512/maskable), SW v19 ativo "
-                  "(17 itens: 7 nucleos + 6 retratos + 4 icones) e escopo dentro da cerca, offline "
+            print("OK — Manifest instalavel (id/scope/standalone + icones 192/512/maskable), SW v20 ativo "
+                  "(18 itens: 7 nucleos + 6 retratos + 4 icones + 1 loader) e escopo dentro da cerca, offline "
                   "funcional, fluxo Alex x Devia clicado de ponta a ponta (erro + 4 blocos + retrato do "
                   "encerramento + fallback textual + reinicio), mapa grafico do caso conferido no inicio, "
                   "no encerramento (estrelas e tropeco) e apos reinicio, painel de desafio com cena SVG "

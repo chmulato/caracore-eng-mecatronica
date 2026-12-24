@@ -134,6 +134,14 @@ Débitos conhecidos:
 9. Não editar `docs/app/` manualmente; regenerar com o pipeline.
 10. Não apagar ou reverter alterações de outras pessoas sem entender sua
     origem.
+11. Exceção de 24/12/2026, por ordem do Dono: o cartão «Espaço de anúncio» carrega a
+    publicidade gerenciada pelo Google AdSense quando o visitante está online. Além do
+    script (`pagead2.googlesyndication.com`), o próprio motor puxa o pedido do anúncio
+    (`googleads.g.doubleclick.net`), a verificação de tráfego (`ep1` e
+    `ep2.adtrafficquality.google`) e um quadro de verificação em
+    `www.google.com/recaptcha/api2/aframe` — medido em Chromium, 24/12/2026. Nada de
+    terceiros entra por outro caminho, o `smoke_pwa.py` vigia a lista, e a missão
+    continua funcionando offline com o aviso da casa no lugar.
 
 ---
 

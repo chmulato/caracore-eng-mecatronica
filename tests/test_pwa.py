@@ -535,7 +535,7 @@ class MecatronicaMirrorTests(unittest.TestCase):
         src = ROOT / self.SRC
         mirror = ROOT / self.MIRROR
         rels = self._source_files()
-        self.assertEqual(17, len(rels), f"esperado 17 arquivos na cerca, veio {len(rels)}")
+        self.assertEqual(18, len(rels), f"esperado 18 arquivos na cerca, veio {len(rels)}")
         for rel in rels:
             self.assertTrue((mirror / rel).is_file(), f"espelho sem {rel}")
             self.assertEqual(

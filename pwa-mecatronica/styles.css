@@ -618,8 +618,8 @@ main {
 .rodape-nota { font-size: 0.78rem; }
 
 /* Reserva de anuncio · componente canonico PR/SC (onda 2, 21/12/2026): mesmas
-   medidas, tipografia e pub das outras quatro frentes; cores do tema escuro da
-   casa. Nenhum <script> do AdSense entra aqui sem decisao do Dono. */
+   medidas e tipografia das outras quatro frentes; cores do tema escuro da casa.
+   O script do Google AdSense entra quando online, por ordem do Dono em 24/12/2026. */
 .cc-reserva {
   box-sizing: border-box;
   width: 100%;

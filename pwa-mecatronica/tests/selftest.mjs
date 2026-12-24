@@ -72,9 +72,9 @@ checar("os arquivos prometidos pelo service worker existem no disco", () => {
     assert(existsSync(path.resolve(base, arquivo)), "precache promete " + e + ", que nao existe");
   });
 });
-checar("o cache do service worker comeca em v19", () => {
+checar("o cache do service worker comeca em v20", () => {
   const sw = readFileSync(path.join(base, "sw.js"), "utf8");
-  assert(/var CACHE_VERSION = "v19";/.test(sw), "CACHE_VERSION explicito v19 nao encontrado");
+  assert(/var CACHE_VERSION = "v20";/.test(sw), "CACHE_VERSION explicito v20 nao encontrado");
 });
 checar("a query dos assets casa com a casca", () => {
   const sw = readFileSync(path.join(base, "sw.js"), "utf8");
